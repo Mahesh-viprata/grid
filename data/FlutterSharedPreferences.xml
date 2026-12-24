@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="flutter.is_logged_in" value="true" />
+    <boolean name="flutter.has_seen_walkthrough" value="true" />
+    <boolean name="flutter.is_setup_completed" value="true" />
+</map>

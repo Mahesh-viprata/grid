@@ -1,0 +1,39 @@
+appId: com.hostelgrid.hostelgrid
+name: Vacating Pipeline & Checkout Flow
+---
+- launchApp:
+    clearState: false
+
+- tapOn: ".*Dashboard.*"
+- tapOn: ".*Notice Pipeline.*"
+- assertVisible: ".*Vacating.*"
+
+# Scroll until Complete Vacate button is visible
+- scrollUntilVisible:
+    element: ".*Complete Vacate.*"
+    direction: DOWN
+
+- takeScreenshot: "15_vacating_card_visible"
+
+# Tap Complete Vacate to open the checkout settlement sheet
+- tapOn:
+    text: ".*Complete Vacate.*"
+    index: 0
+- assertVisible: ".*Checkout & Settlement Sheet.*"
+- assertVisible: ".*Reconciliation Ledger.*"
+- assertVisible: ".*Security Deposit Held.*"
+- takeScreenshot: "16_checkout_settlement_dialog"
+- back
+
+# Return from Vacating Pipeline to Dashboard
+- back
+- assertVisible: ".*Sri Balaji.*"
+
+# Navigate to Dues & Collections and check Paid tab
+- tapOn: ".*Dues.*"
+- assertVisible: ".*Dues & Collections.*"
+- scrollUntilVisible:
+    element: ".*Paid.*"
+    direction: RIGHT
+- tapOn: ".*Paid.*"
+- takeScreenshot: "17_dues_paid_ledger_refunds"

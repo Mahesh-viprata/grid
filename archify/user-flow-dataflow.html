@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HostelGrid — Architecture & Signal-Flow Visualizer (Phase 2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #090d16;
+      --bg-card: #0f172a;
+      --bg-card-hover: #162238;
+      --bg-subtle: #1e293b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(13, 148, 136, 0.6);
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-light: #2dd4bf;
+      --primary-glow: rgba(13, 148, 136, 0.25);
+      --indigo: #6366f1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
+      --orange: #f97316;
+      --purple: #a855f7;
+      --slate: #64748b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(9, 13, 22, 0.8); }
+    ::-webkit-scrollbar-thumb { background: rgba(13, 148, 136, 0.35); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(13, 148, 136, 0.7); }
+
+    /* Top Bar */
+    .top-header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-family: var(--font-display);
+      color: white;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-badge {
+      background: rgba(13, 148, 136, 0.15);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--primary-light);
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .status-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    /* Main Navigation Tabs */
+    .nav-tabs-bar {
+      background: rgba(15, 23, 42, 0.7);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 2rem;
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.9rem 0.2rem;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-tab-btn:hover {
+      color: var(--text-main);
+    }
+    .nav-tab-btn.active {
+      color: var(--primary-light);
+    }
+    .nav-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary-light);
+      box-shadow: 0 0 10px var(--primary-light);
+    }
+
+    /* Content Area */
+    .tab-content {
+      display: none;
+      padding: 2rem;
+      flex: 1;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Page Intro */
+    .view-hero {
+      margin-bottom: 2rem;
+    }
+    .view-hero h1 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .view-hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 900px;
+    }
+
+    /* Simulator Panel */
+    .sim-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .sim-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .sim-btn {
+      background: var(--bg-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+    .sim-btn:hover {
+      background: var(--primary-glow);
+      border-color: var(--primary-light);
+      color: var(--primary-light);
+      transform: translateY(-1px);
+    }
+    .sim-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-light);
+      color: white;
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    /* SVG Canvas Container */
+    .canvas-container {
+      background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.8) 0%, rgba(9, 13, 22, 0.95) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+    }
+    svg.signal-canvas {
+      width: 100%;
+      height: 680px;
+      display: block;
+    }
+
+    /* SVG Elements */
+    .node-box {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .node-box:hover rect {
+      stroke: var(--primary-light);
+      stroke-width: 2.5px;
+      filter: drop-shadow(0 0 8px var(--primary-glow));
+    }
+    .wire-path {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 2;
+      stroke-dasharray: 4 4;
+      transition: all 0.3s ease;
+    }
+    .wire-path.active {
+      stroke: var(--primary-light);
+      stroke-width: 3;
+      stroke-dasharray: none;
+      filter: drop-shadow(0 0 6px var(--primary));
+    }
+    .signal-pulse {
+      fill: var(--primary-light);
+      filter: drop-shadow(0 0 8px #2dd4bf);
+      r: 6;
+      opacity: 0;
+    }
+    .signal-pulse.animate {
+      opacity: 1;
+    }
+
+    /* Node Inspector Drawer */
+    .inspector-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .inspector-box h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--primary-light);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .json-code {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      max-height: 240px;
+      line-height: 1.4;
+    }
+
+    /* Journey Grid */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .journey-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .journey-card:hover {
+      border-color: var(--primary-light);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      transform: translateY(-2px);
+    }
+    .journey-step-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      width: fit-content;
+      text-transform: uppercase;
+    }
+    .badge-teal { background: rgba(13, 148, 136, 0.2); color: var(--primary-light); border: 1px solid rgba(45, 212, 191, 0.3); }
+    .badge-indigo { background: rgba(99, 102, 241, 0.2); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.3); }
+    .badge-amber { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .badge-rose { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+    .badge-purple { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.3); }
+
+    .journey-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .journey-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .rule-box {
+      background: rgba(239, 68, 68, 0.08);
+      border-left: 3px solid var(--rose);
+      padding: 0.65rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: #fca5a5;
+    }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .check-list li::before {
+      content: '✓';
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Screen Sandbox / Wireframe Interactive Mockups */
+    .sandbox-container {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .sandbox-container { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile Phone Shell */
+    .phone-mockup {
+      background: #020617;
+      border: 8px solid #1e293b;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.1);
+      width: 100%;
+      max-width: 380px;
+      height: 720px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .phone-notch {
+      width: 140px;
+      height: 18px;
+      background: #1e293b;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      margin: 0 auto;
+      z-index: 10;
+    }
+    .phone-screen {
+      flex: 1;
+      overflow-y: auto;
+      background: #090d16;
+      display: flex;
+      flex-direction: column;
+    }
+    .app-appbar {
+      background: #0f172a;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .app-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: white;
+    }
+    .app-sync-pill {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.15);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .app-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    /* Interactive Wireframe Controls */
+    .kpi-card {
+      background: #0f172a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .kpi-card:hover {
+      border-color: var(--primary-light);
+      background: #162238;
+    }
+    .kpi-title {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 0.2rem 0;
+    }
+    .kpi-hint {
+      font-size: 0.7rem;
+      color: var(--primary-light);
+    }
+    .quick-action-btn {
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      border: none;
+      color: white;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    }
+
+    /* Sandbox Configurator Side */
+    .sandbox-side {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .control-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+    }
+    .slider-input {
+      width: 100%;
+      accent-color: var(--primary-light);
+      height: 6px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .template-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #93c5fd;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+    .test-alert-banner {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      color: #fbbf24;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* State Machine Tab */
+    .state-nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .state-machine-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .state-machine-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .state-flow-step {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--primary);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 0.65rem;
+      font-size: 0.82rem;
+    }
+    .state-flow-step.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .state-flow-step b {
+      color: white;
+    }
+
+    /* Schema Explorer */
+    .schema-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .schema-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+    .schema-pill.active {
+      background: var(--indigo);
+      border-color: #818cf8;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="top-header">
+    <div class="brand-group">
+      <div class="brand-logo">HG</div>
+      <div>
+        <div class="brand-title">
+          HostelGrid Architecture Visualizer
+          <span class="brand-badge">Phase 2 Spec</span>
+        </div>
+        <div style="font-size: 0.75rem; color: var(--text-muted);">
+          Flutter + SQLite (Drift) + GAS Gateway + Google Sheets ($0 / ₹0 Cloud)
+        </div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>GATE 2 REVIEW CANDIDATE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs-bar">
+    <button class="nav-tab-btn active" onclick="switchTab('signal-flow')">
+      ⚡ Signal-Flow Topology
+    </button>
+    <button class="nav-tab-btn" onclick="switchTab('user-journey')">
+      🗺️ End-to-End User Flow
+    </button>
+    <button class="nav-tab-btn" onclick="switchTab('screen-sandbox')">
+      📱 Screen & Follow-up Sandbox
+    </button>
+    <button class="nav-tab-btn" onclick="switchTab('state-machines')">
+      🔄 State Machines
+    </button>
+    <button class="nav-tab-btn" onclick="switchTab('data-schema')">
+      🗄️ Relational Schemas & DDL
+    </button>
+  </nav>
+
+  <!-- TAB 1: SIGNAL-FLOW TOPOLOGY -->
+  <main id="tab-signal-flow" class="tab-content active">
+    <div class="view-hero">
+      <h1>⚡ Live Signal-Flow Visualizer</h1>
+      <p>
+        Interactive topology tracing execution pulses across the Mobile Client, Drift SQLite outbox, Google Apps Script serverless gateway with <code>LockService</code> pessimistic locking, Google Sheets database, and Native WhatsApp/Alarm engines.
+      </p>
+    </div>
+
+    <!-- Simulation Controls -->
+    <div class="sim-bar">
+      <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">
+        ▶ TRIGGER SIMULATION PULSE:
+      </div>
+      <div class="sim-buttons">
+        <button class="sim-btn" onclick="triggerSignal('setup')">
+          1. First-Time Setup Flow
+        </button>
+        <button class="sim-btn" onclick="triggerSignal('onboard')">
+          2. 60s Tenant Onboarding
+        </button>
+        <button class="sim-btn" onclick="triggerSignal('reminder')">
+          3. Dynamic Due Calculation
+        </button>
+        <button class="sim-btn" onclick="triggerSignal('ptp')">
+          4. Promise-to-Pay Follow-up
+        </button>
+        <button class="sim-btn" onclick="triggerSignal('payment')">
+          5. Cash/UPI Payment & WhatsApp Receipt
+        </button>
+        <button class="sim-btn" style="border-color: var(--rose); color: #f87171;" onclick="resetSignals()">
+          ↺ Clear Pulses
+        </button>
+      </div>
+    </div>
+
+    <!-- Live SVG Canvas -->
+    <div class="canvas-container">
+      <svg class="signal-canvas" viewBox="0 0 1200 680" id="mainSvg">
+        <defs>
+          <linearGradient id="gradClient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a" />
+            <stop offset="100%" stop-color="#1e293b" />
+          </linearGradient>
+          <linearGradient id="gradGateway" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#132a26" />
+            <stop offset="100%" stop-color="#0f172a" />
+          </linearGradient>
+          <linearGradient id="gradSheets" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e1b4b" />
+            <stop offset="100%" stop-color="#0f172a" />
+          </linearGradient>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+
+        <!-- Background System Boundary Enclosures -->
+        <rect x="40" y="30" width="460" height="610" rx="16" fill="rgba(15, 23, 42, 0.4)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+        <text x="60" y="62" fill="#64748b" font-family="JetBrains Mono" font-size="12" font-weight="700" letter-spacing="1">HOSTEL PREMISES / LOCAL MOBILE RUNTIME (FLUTTER)</text>
+
+        <rect x="560" y="30" width="310" height="610" rx="16" fill="rgba(13, 148, 136, 0.05)" stroke="rgba(45, 212, 191, 0.2)" stroke-width="1.5" />
+        <text x="580" y="62" fill="#2dd4bf" font-family="JetBrains Mono" font-size="12" font-weight="700" letter-spacing="1">GAS SERVERLESS GATEWAY</text>
+
+        <rect x="910" y="30" width="250" height="610" rx="16" fill="rgba(99, 102, 241, 0.05)" stroke="rgba(129, 140, 248, 0.2)" stroke-width="1.5" />
+        <text x="930" y="62" fill="#818cf8" font-family="JetBrains Mono" font-size="12" font-weight="700" letter-spacing="1">GOOGLE SHEETS (CLOUD)</text>
+
+        <!-- Wires / Signal Paths -->
+        <!-- Path 1: UI to SQLite -->
+        <path id="wire-ui-sqlite" class="wire-path" d="M 270 210 L 270 280" />
+        <!-- Path 2: SQLite to Outbox -->
+        <path id="wire-sqlite-outbox" class="wire-path" d="M 270 360 L 270 420" />
+        <!-- Path 3: Outbox to GAS Gateway (HTTPS) -->
+        <path id="wire-outbox-gas" class="wire-path" d="M 390 470 C 470 470, 500 230, 580 230" />
+        <!-- Path 4: GAS to LockService -->
+        <path id="wire-gas-lock" class="wire-path" d="M 715 280 L 715 340" />
+        <!-- Path 5: LockService to Google Sheets -->
+        <path id="wire-lock-sheets" class="wire-path" d="M 850 390 C 880 390, 890 390, 930 390" />
+        <!-- Path 6: UI to Native WhatsApp Intent -->
+        <path id="wire-ui-whatsapp" class="wire-path" d="M 390 150 C 440 150, 460 100, 490 100" />
+        <!-- Path 7: PTP Engine to AlarmManager -->
+        <path id="wire-ptp-alarm" class="wire-path" d="M 150 210 C 150 240, 110 520, 150 560" />
+
+        <!-- NODES: Mobile Client Tier -->
+        <!-- Node: Flutter UI -->
+        <g class="node-box" onclick="inspectNode('ui')" id="node-ui">
+          <rect x="70" y="90" width="400" height="120" rx="12" fill="url(#gradClient)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+          <text x="95" y="125" fill="#f8fafc" font-family="Outfit" font-size="16" font-weight="700">Flutter UI & Presentation Layer</text>
+          <text x="95" y="148" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="12">• Setup Wizard (Floors/Rooms/Sharing + Hard Guardrail)</text>
+          <text x="95" y="168" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="12">• Dashboard (Total Users, Unpaid Dues, Vacating Notice)</text>
+          <text x="95" y="188" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="12">• Promise-to-Pay Modal & Settings Config Slider</text>
+        </g>
+
+        <!-- Node: Drift SQLite Cache -->
+        <g class="node-box" onclick="inspectNode('sqlite')" id="node-sqlite">
+          <rect x="110" y="280" width="320" height="80" rx="10" fill="#0f172a" stroke="rgba(13, 148, 136, 0.4)" stroke-width="1.5" />
+          <text x="135" y="312" fill="#2dd4bf" font-family="Outfit" font-size="15" font-weight="700">Drift SQLite Database (Local Authority)</text>
+          <text x="135" y="334" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="11">0ms Synchronous Reads | Full Offline Operation</text>
+          <text x="135" y="348" fill="#64748b" font-family="JetBrains Mono" font-size="10">12 Relational Tables (tenants, beds, invoices, ptp...)</text>
+        </g>
+
+        <!-- Node: Write-Ahead Outbox Queue -->
+        <g class="node-box" onclick="inspectNode('outbox')" id="node-outbox">
+          <rect x="110" y="420" width="320" height="80" rx="10" fill="#0f172a" stroke="rgba(245, 158, 11, 0.4)" stroke-width="1.5" />
+          <text x="135" y="452" fill="#fbbf24" font-family="Outfit" font-size="15" font-weight="700">Write-Ahead Sync Outbox</text>
+          <text x="135" y="474" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="11">Idempotent UUIDv4 Mutation Queue</text>
+          <text x="135" y="488" fill="#64748b" font-family="JetBrains Mono" font-size="10">Auto-retry with exponential backoff (2^n sec)</text>
+        </g>
+
+        <!-- Node: Android AlarmManager / PTP Sentinel -->
+        <g class="node-box" onclick="inspectNode('alarm')" id="node-alarm">
+          <rect x="70" y="540" width="220" height="70" rx="8" fill="#0f172a" stroke="rgba(168, 85, 247, 0.4)" stroke-width="1.5" />
+          <text x="90" y="568" fill="#c084fc" font-family="Outfit" font-size="13" font-weight="700">PTP Alarm Sentinel</text>
+          <text x="90" y="588" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="10">AndroidAlarmManager Exact Alarm</text>
+          <text x="90" y="600" fill="#64748b" font-family="JetBrains Mono" font-size="9">Fires at Promise Time (e.g. Fri 5 PM)</text>
+        </g>
+
+        <!-- Node: Native WhatsApp URI -->
+        <g class="node-box" onclick="inspectNode('whatsapp')" id="node-whatsapp">
+          <rect x="310" y="540" width="170" height="70" rx="8" fill="#0f172a" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1.5" />
+          <text x="325" y="568" fill="#34d399" font-family="Outfit" font-size="13" font-weight="700">WhatsApp URI</text>
+          <text x="325" y="588" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="10">Native OS Intent Dispatch</text>
+          <text x="325" y="600" fill="#64748b" font-family="JetBrains Mono" font-size="9">100% Free / Zero API cost</text>
+        </g>
+
+        <!-- NODES: GAS Gateway Tier -->
+        <g class="node-box" onclick="inspectNode('gas')" id="node-gas">
+          <rect x="580" y="150" width="270" height="130" rx="12" fill="url(#gradGateway)" stroke="rgba(45, 212, 191, 0.3)" stroke-width="1.5" />
+          <text x="600" y="185" fill="#2dd4bf" font-family="Outfit" font-size="16" font-weight="700">GAS Web App REST API</text>
+          <text x="600" y="208" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="11">• HTTPS Endpoint (doPost / doGet)</text>
+          <text x="600" y="228" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="11">• Pre-Shared Key Auth (`X-HostelGrid-Key`)</text>
+          <text x="600" y="248" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="11">• JSON Request Validation</text>
+          <text x="600" y="268" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="11">• Runs under Owner Google Identity</text>
+        </g>
+
+        <g class="node-box" onclick="inspectNode('lockservice')" id="node-lock">
+          <rect x="600" y="340" width="230" height="100" rx="10" fill="#0f172a" stroke="rgba(239, 68, 68, 0.5)" stroke-width="1.5" />
+          <text x="620" y="372" fill="#f87171" font-family="Outfit" font-size="14" font-weight="700">LockService Mutex</text>
+          <text x="620" y="394" fill="#94a3b8" font-family="Plus Jakarta Sans" font-size="11">`LockService.getScriptLock(10000)`</text>
+          <text x="620" y="412" fill="#cbd5e1" font-family="Plus Jakarta Sans" font-size="11">Pessimistic concurrency lock</text>
+          <text x="620" y="428" fill="#ef4444" font-family="JetBrains Mono" font-size="10">Zero Double-Booking Guarantee</text>
+        </g>
+
+        <!-- NODES: Google Sheets Backend Tier -->
+        <g class="node-box" onclick="inspectNode('sheets')" id="node-sheets">
+          <rect x="930" y="100" width="210" height="490" rx="12" fill="url(#gradSheets)" stroke="rgba(129, 140, 248, 0.3)" stroke-width="1.5" />
+          <text x="950" y="135" fill="#818cf8" font-family="Outfit" font-size="16" font-weight="700">Google Sheets Database</text>
+          <text x="950" y="158" fill="#94a3b8" font-family="JetBrains Mono" font-size="11">12 Dedicated Relational Tabs:</text>
+          <g transform="translate(950, 180)" font-family="JetBrains Mono" font-size="11" fill="#cbd5e1">
+            <text y="0">📄 1. pg_config</text>
+            <text y="24">📄 2. floors</text>
+            <text y="48">📄 3. rooms</text>
+            <text y="72">📄 4. beds</text>
+            <text y="96">📄 5. tenants</text>
+            <text y="120">📄 6. billing_cycles</text>
+            <text y="144">📄 7. payments</text>
+            <text y="168">📄 8. promises_to_pay</text>
+            <text y="192">📄 9. vacating_notices</text>
+            <text y="216">📄 10. rules_policies</text>
+            <text y="240">📄 11. rule_infractions</text>
+            <text y="264">📄 12. whatsapp_templates</text>
+            <text y="310" fill="#818cf8" font-size="10">Audit Trail: Sheets Version</text>
+            <text y="326" fill="#818cf8" font-size="10">History (Free Instant Rollback)</text>
+          </g>
+        </g>
+
+        <!-- Animated Signal Particle Element -->
+        <circle id="signalParticle" class="signal-pulse" cx="0" cy="0" r="7" />
+      </svg>
+    </div>
+
+    <!-- Inspector Drawer -->
+    <div class="inspector-panel" id="inspectorPanel">
+      <div class="inspector-box">
+        <h4 id="inspectorTitle">🔍 Component Inspector</h4>
+        <div id="inspectorDesc" style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
+          Click any component node in the diagram above or trigger a simulation pulse to inspect exact runtime data structures, network headers, and execution semantics.
+        </div>
+      </div>
+      <div class="inspector-box">
+        <h4>📋 Data Contract & Payload Sample</h4>
+        <pre class="json-code" id="inspectorCode">{
+  "system": "HostelGrid",
+  "status": "READY",
+  "guardrail_status": "ENFORCED",
+  "concurrency_engine": "LockService.getScriptLock"
+}</pre>
+      </div>
+    </div>
+  </main>
+
+  <!-- TAB 2: END-TO-END USER FLOW JOURNEY -->
+  <section id="tab-user-journey" class="tab-content">
+    <div class="view-hero">
+      <h1>🗺️ End-to-End User Flow Architecture</h1>
+      <p>
+        Detailed trace of the 6 canonical operating stages mandated by the Captain, linking business rules, state transitions, and UI screens.
+      </p>
+    </div>
+
+    <div class="journey-grid">
+      <!-- Card 1: Setup -->
+      <div class="journey-card">
+        <span class="journey-step-badge badge-teal">Stage 1 • Fresh Boot</span>
+        <h3>First-Time Setup Wizard & Hard Guardrail</h3>
+        <p>Executed on brand-new installation when no hostel profile is present in local SQLite.</p>
+        <ul class="check-list">
+          <li>Configures PG Name (e.g. Srinivasa Luxury Men's Hostel)</li>
+          <li>Dynamic Floor Builder (Floors 1 to 7)</li>
+          <li>Dynamic Room Generator (e.g. Floor 1: 101-105; Floor 2: 201-205)</li>
+          <li>Room Sharing Capacities (1, 2, 3, 4, 5 sharing with auto-bed codes A..E)</li>
+          <li>Hostel Policy & House Rules initialization (13 Srinivasa Rules preloaded)</li>
+        </ul>
+        <div class="rule-box">
+          <b>HARD GUARDRAIL:</b> Owner cannot enter Dashboard until $\ge 1$ Floor, $\ge 1$ Room, and $\ge 1$ Bed sharing are configured. <code>GoRouter</code> locks all subsequent routes.
+        </div>
+      </div>
+
+      <!-- Card 2: Dashboard -->
+      <div class="journey-card">
+        <span class="journey-step-badge badge-indigo">Stage 2 • Control Center</span>
+        <h3>App Dashboard & Reactive KPI Engine</h3>
+        <p>The daily home screen giving high-density operational metrics with 1-tap drilldowns.</p>
+        <ul class="check-list">
+          <li><b>Total Users Card:</b> Live resident count. Click opens Active Residents list.</li>
+          <li><b>60-Second Quick Add:</b> Launches rapid onboarding form with camera compression.</li>
+          <li><b>Need to Pay Card:</b> Dynamically calculated against owner's $W$-day reminder window (3 to 7 days before due date). Click opens Unpaid Dues list.</li>
+          <li><b>Vacating Users Card:</b> Shows tenants on 15-day notice. Click opens Vacating Pipeline list.</li>
+        </ul>
+        <div style="background: rgba(99, 102, 241, 0.1); border-left: 3px solid var(--indigo); padding: 0.65rem; border-radius: 4px; font-size: 0.8rem; color: #a5b4fc;">
+          <b>DYNAMIC FILTER:</b> When owner changes reminder window from 3 to 7 days in Settings, the Dashboard card re-queries SQLite instantly.
+        </div>
+      </div>
+
+      <!-- Card 3: Screen Tabs & Detail Views -->
+      <div class="journey-card">
+        <span class="journey-step-badge badge-amber">Stage 3 • Core Views</span>
+        <h3>Screen Tabs & RedBus Bed Matrix</h3>
+        <p>Primary bottom-navigation tabs providing full operational depth.</p>
+        <ul class="check-list">
+          <li><b>Tab 1: Dashboard:</b> Executive overview, uncollected dues alert, quick action triggers.</li>
+          <li><b>Tab 2: Bed Matrix:</b> RedBus-style 2D grid showing 5 states: <code>VACANT</code> (Green), <code>OCCUPIED</code> (Red), <code>ADVANCE_LOCKED</code> (Amber), <code>VACATING_SOON</code> (Orange), <code>MAINTENANCE</code> (Grey).</li>
+          <li><b>Tab 3: Dues & Ledger:</b> Invoices, balance tracking, and cash/UPI receipt logger.</li>
+          <li><b>Tab 4: Rules & Fines:</b> 13 rules infraction counter & misconduct diary.</li>
+          <li><b>Tab 5: Settings:</b> Threshold slider, WhatsApp templates, and policy editor.</li>
+        </ul>
+      </div>
+
+      <!-- Card 4: Flexible Billing Cycles -->
+      <div class="journey-card">
+        <span class="journey-step-badge badge-purple">Stage 4 • Financial Core</span>
+        <h3>Flexible Payment Cycles & Tenures</h3>
+        <p>Support for diverse tenant payment arrangements without breaking rolling billing.</p>
+        <ul class="check-list">
+          <li><b>15-Day Cycle (Bi-Weekly):</b> Tailored for short-term coaching students & probationers. 2-day grace period.</li>
+          <li><b>1-Month Rolling Cycle (Default):</b> Tied to tenant join-date anniversary. 3-day grace period, followed by ₹50/day late fee starting Day 4.</li>
+          <li><b>Advance Lumpsum (1 to 3 Months):</b> 1M, 2M, or 3M prepaid bulk invoice with automatic cycle renewal reminder at $T - 7$ days.</li>
+        </ul>
+      </div>
+
+      <!-- Card 5: Follow-up & Promise-to-Pay -->
+      <div class="journey-card">
+        <span class="journey-step-badge badge-rose">Stage 5 • Automation</span>
+        <h3>Notification & Promise-to-Pay Engine</h3>
+        <p>Eliminates awkward confrontations through structured, polite automation.</p>
+        <ul class="check-list">
+          <li><b>Grace Period Alert:</b> Pops notification on Owner phone on Day 4: "Grace period expired for Room 203-B. ₹50/day fine started."</li>
+          <li><b>Promise-to-Pay (PTP) Scheduling:</b> When tenant says "I will pay Friday 5 PM", owner sets date/time in app.</li>
+          <li><b>Reminder Suppression:</b> Automatic WhatsApp prompts & overdue badges are muted until the promised timestamp.</li>
+          <li><b>Precision Alarm:</b> Exact native alarm fires at Friday 5:00 PM alerting owner to collect payment.</li>
+          <li><b>Dynamic WhatsApp Nudge:</b> Pre-filled with rent, late fines, UPI ID, and room details.</li>
+        </ul>
+      </div>
+
+      <!-- Card 6: Settings -->
+      <div class="journey-card">
+        <span class="journey-step-badge badge-teal">Stage 6 • Administration</span>
+        <h3>Centralized Settings Hub</h3>
+        <p>Single source of truth for operational policies, reminder windows, and message wording.</p>
+        <ul class="check-list">
+          <li><b>Reminder Window Slider:</b> 3 to 7 days before due date selector.</li>
+          <li><b>WhatsApp Message Templates:</b> Dynamic placeholder chip editor ({tenant_name}, {due_date}, {upi_id}...).</li>
+          <li><b>Hostel Policies Editor:</b> Toggle rules active/inactive; modify default damage fines.</li>
+          <li><b>Backend Diagnostics:</b> Outbox flush status, Google Sheets URL check, offline export.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SCREEN & FOLLOW-UP SANDBOX -->
+  <section id="tab-screen-sandbox" class="tab-content">
+    <div class="view-hero">
+      <h1>📱 Interactive Screen & Follow-up Sandbox</h1>
+      <p>
+        Experience the app's interactive state machine directly: adjust the reminder window slider, test the hard guardrail, trigger Promise-to-Pay suppression, and preview dynamic WhatsApp messages.
+      </p>
+    </div>
+
+    <div class="sandbox-container">
+      <!-- Interactive Mobile Phone Simulator -->
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" id="phoneScreen">
+          <!-- AppBar -->
+          <div class="app-appbar">
+            <div>
+              <div class="app-title" id="sbHostelTitle">Srinivasa Luxury Men's Hostel</div>
+              <div style="font-size: 0.68rem; color: var(--text-muted);" id="sbSubtitle">Nellore, AP • 7 Floors (120 Beds)</div>
+            </div>
+            <span class="app-sync-pill">● Online (Synced)</span>
+          </div>
+
+          <!-- Phone Screen Body -->
+          <div class="app-body" id="sbBody">
+            <!-- Total Users Card -->
+            <div class="kpi-card" onclick="alert('Drill-down: Opened Active Residents List Screen (84 Residents across 7 Floors).')">
+              <div class="kpi-title">
+                <span>Total Active Users</span>
+                <span>84 / 120</span>
+              </div>
+              <div class="kpi-value" style="color: #2dd4bf;">84 Residents</div>
+              <div class="kpi-hint">Occupancy: 70.0% • Tap to view list →</div>
+            </div>
+
+            <!-- Quick Add Action -->
+            <button class="quick-action-btn" onclick="openOnboardModal()">
+              <span>+</span>
+              <span>Add New User (60-Sec Form)</span>
+            </button>
+
+            <!-- Need to Pay Card -->
+            <div class="kpi-card" style="border-left: 3px solid var(--amber);" onclick="alert('Drill-down: Opened Unpaid Dues List Screen.')">
+              <div class="kpi-title">
+                <span>Need to Pay (Due Soon / Overdue)</span>
+                <span id="sbReminderBadge" style="color: #fbbf24;">Window: 3 Days</span>
+              </div>
+              <div class="kpi-value" id="sbUnpaidCount" style="color: #fbbf24;">18 Tenants</div>
+              <div class="kpi-hint" id="sbUnpaidAmount">₹98,500 Total Outstanding • Tap for list →</div>
+            </div>
+
+            <!-- Vacating Users Card -->
+            <div class="kpi-card" style="border-left: 3px solid var(--orange);" onclick="alert('Drill-down: Opened Vacating Pipeline Screen.')">
+              <div class="kpi-title">
+                <span>Vacating Users (15-Day Notice)</span>
+                <span style="color: #fb923c;">4 Leaving</span>
+              </div>
+              <div class="kpi-value" style="color: #fb923c;">4 Tenants</div>
+              <div class="kpi-hint">Beds available for pre-booking • Tap list →</div>
+            </div>
+
+            <!-- Follow-up Alert Banner -->
+            <div class="test-alert-banner" id="sbAlertBanner">
+              <span style="font-size: 1.1rem;">⏰</span>
+              <div style="font-size: 0.75rem;">
+                <b>PTP Follow-up Active:</b> Rajesh Varma (Room 401-A) promised today at 5:00 PM. Reminders suppressed until then.
+              </div>
+            </div>
+
+            <!-- Tenant Mini Follow-up Card -->
+            <div style="background: #0f172a; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.85rem;">
+              <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div>
+                  <div style="font-weight: 700; font-size: 0.85rem;">Rajesh Varma</div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted);">Room 401-A (2-Sharing) • Rent: ₹5,500</div>
+                </div>
+                <span style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; font-size: 0.65rem; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 600;">
+                  Promised Fri 5PM
+                </span>
+              </div>
+              <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem;">
+                <button style="flex: 1; background: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 0.7rem; padding: 0.4rem; border-radius: 6px; cursor: pointer;" onclick="openPtpModal()">
+                  🕒 Edit Promise
+                </button>
+                <button style="flex: 1; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; font-size: 0.7rem; padding: 0.4rem; border-radius: 6px; cursor: pointer;" onclick="openWhatsAppPreview()">
+                  💬 WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sandbox Interactive Controls Side -->
+      <div class="sandbox-side">
+        <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--primary-light);">
+          ⚙️ Live Architectural Control Panel
+        </h3>
+
+        <!-- Control 1: Reminder Window Slider -->
+        <div class="control-group">
+          <div class="control-label">
+            <span>Configurable Reminder Window ($W$):</span>
+            <span id="sliderValueText" style="font-family: var(--font-mono); color: var(--primary-light); font-weight: 700;">3 Days before Due Date</span>
+          </div>
+          <input type="range" class="slider-input" id="reminderSlider" min="3" max="7" value="3" oninput="updateReminderWindow(this.value)">
+          <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between;">
+            <span>3 Days (Strict)</span>
+            <span>5 Days</span>
+            <span>7 Days (Relaxed)</span>
+          </div>
+          <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.2rem;">
+            * Observe the <b>Need to Pay</b> card on the phone mockup recalculate dynamically as you drag this slider!
+          </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-subtle);">
+
+        <!-- Control 2: Guardrail Tester -->
+        <div class="control-group">
+          <div class="control-label">
+            <span>Fresh Setup Hard Guardrail Verification:</span>
+            <span class="brand-badge" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.1);">HARD GUARDRAIL</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">
+            Test attempting to enter Dashboard without configuring at least 1 floor, 1 room, and 1 sharing type:
+          </p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.4rem;">
+            <button class="sim-btn" style="background: rgba(239, 68, 68, 0.15); border-color: #ef4444; color: #f87171;" onclick="testGuardrail(false)">
+              ❌ Simulate Invalid Setup (0 Rooms)
+            </button>
+            <button class="sim-btn" style="background: rgba(16, 185, 129, 0.15); border-color: #10b981; color: #34d399;" onclick="testGuardrail(true)">
+              ✓ Simulate Valid Setup (Passed)
+            </button>
+          </div>
+          <div id="guardrailResultBox" style="display: none; margin-top: 0.5rem;" class="rule-box"></div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-subtle);">
+
+        <!-- Control 3: WhatsApp Template Customizer -->
+        <div class="control-group">
+          <div class="control-label">
+            <span>Customizable WhatsApp Reminder Template:</span>
+            <span style="font-size: 0.75rem; color: var(--emerald);">1-Tap Native Intent</span>
+          </div>
+          <div class="template-box" id="templateEditorBox">Dear {tenant_name}, this is a gentle reminder from {hostel_name}. Your rent for {room_bed} of ₹{total_payable} is due on {due_date}. Please pay via UPI to {upi_id}. Thank you!</div>
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.3rem;">
+            <button class="sim-btn" onclick="insertToken('{tenant_name}')">+{tenant_name}</button>
+            <button class="sim-btn" onclick="insertToken('{due_date}')">+{due_date}</button>
+            <button class="sim-btn" onclick="insertToken('{total_payable}')">+{total_payable}</button>
+            <button class="sim-btn" onclick="insertToken('{late_fine}')">+{late_fine}</button>
+            <button class="sim-btn" onclick="insertToken('{upi_id}')">+{upi_id}</button>
+          </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-subtle);">
+
+        <!-- Control 4: Promise-to-Pay Scheduler Simulation -->
+        <div class="control-group">
+          <div class="control-label">
+            <span>Promise-to-Pay (PTP) Scheduling & Suppression:</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">
+            Simulate tenant asking for delay to <b>Friday 5:00 PM</b>:
+          </p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.4rem;">
+            <button class="sim-btn" onclick="simulatePtpAction('set')">
+              🕒 Set Promise: Friday 5 PM
+            </button>
+            <button class="sim-btn" onclick="simulatePtpAction('fire')">
+              ⏰ Simulate 5 PM Alarm Triggered
+            </button>
+            <button class="sim-btn" onclick="simulatePtpAction('pay')">
+              ✓ Log ₹5,500 Paid (Honored)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: STATE MACHINES -->
+  <section id="tab-state-machines" class="tab-content">
+    <div class="view-hero">
+      <h1>🔄 Core State Machine Visualizer</h1>
+      <p>
+        Strict state transition diagrams enforcing zero-corruption operational integrity across bed inventory, billing cycles, and promise commitments.
+      </p>
+    </div>
+
+    <div class="state-nodes-grid">
+      <!-- Machine 1: Bed Lifecycle -->
+      <div class="state-machine-card">
+        <h3>🛏️ Bed Inventory State Machine</h3>
+        <div class="state-flow-step" id="bed-vacant">
+          <b>1. VACANT (Green):</b> Initial state. Clean, ready for immediate walk-in admission.
+        </div>
+        <div class="state-flow-step" id="bed-advance">
+          <b>2. ADVANCE_LOCKED (Amber):</b> Tenant paid partial token advance (e.g. ₹500). Bed locked until target move-in date.
+        </div>
+        <div class="state-flow-step active" id="bed-occupied">
+          <b>3. OCCUPIED (Red):</b> Active tenant admitted with 9 physical form fields captured & rules signed.
+        </div>
+        <div class="state-flow-step" id="bed-vacating">
+          <b>4. VACATING_SOON (Orange):</b> Tenant submitted 15-day vacating notice. Bed open for pre-booking.
+        </div>
+        <div class="state-flow-step" id="bed-maint">
+          <b>5. MAINTENANCE (Grey):</b> Deep cleaning, plumbing/electrical repair, or whitewashing.
+        </div>
+      </div>
+
+      <!-- Machine 2: Invoice & Late Fee Lifecycle -->
+      <div class="state-machine-card">
+        <h3>💰 Billing & Late Fee Lifecycle</h3>
+        <div class="state-flow-step" id="inv-gen">
+          <b>1. GENERATED:</b> Created $W$ days before due date ($W \in [3, 7]$ days).
+        </div>
+        <div class="state-flow-step" id="inv-pend">
+          <b>2. PENDING / UNPAID:</b> Within normal payment window. Friendly WhatsApp reminder ready.
+        </div>
+        <div class="state-flow-step" id="inv-grace">
+          <b>3. IN_GRACE_PERIOD:</b> Due Date $+ 1$ to 3 days. No late fee yet (Rule 9).
+        </div>
+        <div class="state-flow-step" id="inv-overdue">
+          <b>4. OVERDUE (₹50/Day Fine):</b> Day 4 onward. Daily ₹50 penalty accrues at 00:01 daily.
+        </div>
+        <div class="state-flow-step" id="inv-ptp">
+          <b>5. PROMISE_MUTED:</b> Reminders and alarm prompts muted until tenant's agreed date/time.
+        </div>
+        <div class="state-flow-step active" id="inv-paid">
+          <b>6. PAID / SETTLED:</b> Full payment logged via Cash/UPI. Instant receipt dispatched.
+        </div>
+      </div>
+
+      <!-- Machine 3: Promise-to-Pay Lifecycle -->
+      <div class="state-machine-card">
+        <h3>⏰ Promise-to-Pay (PTP) Subsystem</h3>
+        <div class="state-flow-step" id="ptp-created">
+          <b>1. CREATED / SCHEDULED:</b> Owner records tenant's committed date & time (e.g. Fri 5 PM).
+        </div>
+        <div class="state-flow-step active" id="ptp-suppressed">
+          <b>2. ACTIVE (SUPPRESSED):</b> Automated reminders muted; badge shows amber clock.
+        </div>
+        <div class="state-flow-step" id="ptp-fired">
+          <b>3. ALARM FIRED:</b> Native notification alerts Owner at exact promised timestamp.
+        </div>
+        <div class="state-flow-step" id="ptp-honored">
+          <b>4. HONORED:</b> Payment received and logged. PTP marked completed.
+        </div>
+        <div class="state-flow-step" id="ptp-broken">
+          <b>5. BROKEN:</b> Midnight passed on promise date without payment. Re-alerts owner as high default.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: RELATIONAL SCHEMAS & DDL -->
+  <section id="tab-data-schema" class="tab-content">
+    <div class="view-hero">
+      <h1>🗄️ Relational Schemas & Drift DDL</h1>
+      <p>
+        Full schema definitions for local Drift SQLite and Google Sheets mapping across all 12 operational entities.
+      </p>
+    </div>
+
+    <div class="schema-tabs">
+      <button class="schema-pill active" onclick="showSchema('hostel_profile')">hostel_profile</button>
+      <button class="schema-pill" onclick="showSchema('floors')">floors</button>
+      <button class="schema-pill" onclick="showSchema('rooms')">rooms</button>
+      <button class="schema-pill" onclick="showSchema('beds')">beds</button>
+      <button class="schema-pill" onclick="showSchema('tenants')">tenants</button>
+      <button class="schema-pill" onclick="showSchema('billing_cycles')">billing_cycles</button>
+      <button class="schema-pill" onclick="showSchema('payment_transactions')">payment_transactions</button>
+      <button class="schema-pill" onclick="showSchema('promises_to_pay')">promises_to_pay</button>
+      <button class="schema-pill" onclick="showSchema('vacating_notices')">vacating_notices</button>
+      <button class="schema-pill" onclick="showSchema('rules_policies')">rules_policies</button>
+      <button class="schema-pill" onclick="showSchema('whatsapp_templates')">whatsapp_templates</button>
+      <button class="schema-pill" onclick="showSchema('sync_outbox')">sync_outbox</button>
+    </div>
+
+    <div class="inspector-box" style="background: var(--bg-card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-subtle);">
+      <h3 id="schemaTitle" style="font-family: var(--font-display); font-size: 1.2rem; color: var(--primary-light); margin-bottom: 0.75rem;">
+        Table: hostel_profile
+      </h3>
+      <pre class="json-code" id="schemaCodeBlock" style="max-height: 480px;"></pre>
+    </div>
+  </section>
+
+  <script>
+    // Tab Switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      
+      const activeBtn = Array.from(document.querySelectorAll('.nav-tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const activeContent = document.getElementById('tab-' + tabId);
+      if (activeContent) activeContent.classList.add('active');
+    }
+
+    // Interactive SVG Nodes Inspector Data
+    const nodeData = {
+      ui: {
+        title: "Flutter Presentation Layer (BLoC + GoRouter)",
+        desc: "Handles user interactions, UI state, dynamic card calculations, and local route guardrails. Strictly decoupled from database and networking.",
+        code: {
+          "state_management": "flutter_bloc 8.1+",
+          "navigation": "go_router (Declarative)",
+          "guardrail_rule": "Floors >= 1 && Rooms >= 1 && Sharing >= 1",
+          "quick_action": "60-Second Tenant Admission Form",
+          "unpaid_query": "Dynamic W-day window [3..7 days]"
+        }
+      },
+      sqlite: {
+        title: "Drift SQLite Database (Local Single Source of Truth)",
+        desc: "Provides synchronous 0ms latency for all UI operations. Ensures complete application usability in thick concrete corridors and basement dead zones.",
+        code: {
+          "database": "SQLite 3.42 via Drift ORM",
+          "tables_count": 12,
+          "primary_keys": "RFC-4122 UUIDv4",
+          "cascade_rules": "ON DELETE CASCADE for floors/rooms, ON DELETE RESTRICT for active beds",
+          "fts_search": "Enabled on tenant name, phone, and company"
+        }
+      },
+      outbox: {
+        title: "Write-Ahead Sync Outbox Queue",
+        desc: "Captures every state mutation as an append-only JSON payload. Dispatches sequentially to Google Apps Script when network is detected.",
+        code: {
+          "table": "sync_outbox",
+          "strategy": "Transactional Outbox Pattern",
+          "deduplication": "Unique mutation_id per client action",
+          "backoff_interval": "[2s, 4s, 8s, 16s, 32s, 60s]",
+          "max_retries": 10
+        }
+      },
+      alarm: {
+        title: "PTP Alarm Sentinel & AndroidAlarmManager",
+        desc: "Schedules exact alarms for promise-to-pay deadlines. Automatically restores scheduled alarms upon device reboot via BOOT_COMPLETED intent.",
+        code: {
+          "mechanism": "AndroidAlarmManager.setExactAndAllowWhileIdle",
+          "target_timestamp": "2026-09-12T17:00:00.000",
+          "suppression_policy": "Mute rent nudges until target timestamp",
+          "action_on_fire": "Heads-up notification to Owner with 1-tap WhatsApp nudge"
+        }
+      },
+      whatsapp: {
+        title: "Native WhatsApp URI Scheme Integration",
+        desc: "Dispatches pre-formatted messages directly to resident phones via whatsapp://send. Incurs exactly $0.00 / ₹0.00 in third-party API or SMS fees.",
+        code: {
+          "uri_scheme": "whatsapp://send?phone=+919876543210&text=Dear...",
+          "fallback": "android.content.Intent.ACTION_VIEW or Clipboard copy",
+          "variable_tokens": ["{tenant_name}", "{due_date}", "{amount_due}", "{upi_id}"],
+          "cost": "₹0.00"
+        }
+      },
+      gas: {
+        title: "Google Apps Script (GAS) Serverless Gateway",
+        desc: "Serverless JavaScript micro-API bound to the owner's Google Sheet. Executes with owner identity (`Execute as: Me`) and verifies pre-shared authorization header.",
+        code: {
+          "runtime": "V8 Serverless Container",
+          "auth_header": "X-HostelGrid-Key: <SHA-256-HMAC>",
+          "cold_start": "~1.8 seconds (absorbed by optimistic UI)",
+          "warm_latency": "350ms - 650ms",
+          "quota_limits": "30 concurrent executions, 20,000 url fetches/day"
+        }
+      },
+      lockservice: {
+        title: "LockService Mutex & Concurrency Referee",
+        desc: "Pessimistic concurrency lock using `LockService.getScriptLock()`. Guarantees zero double-booking when multiple wardens allocate beds simultaneously.",
+        code: {
+          "lock_call": "LockService.getScriptLock()",
+          "timeout_ms": 10000,
+          "conflict_resolution": "First-Commit-Wins, 409 Conflict returned to second warden",
+          "critical_sections": ["bed_allocation", "token_advance", "payment_receipt_minting"]
+        }
+      },
+      sheets: {
+        title: "Google Sheets Relational Database Tabs",
+        desc: "12 relational tabs storing human-auditable records. Version history in Google Drive allows 1-click rollback of any unintentional edits.",
+        code: {
+          "tabs": [
+            "pg_config", "floors", "rooms", "beds", "tenants",
+            "billing_cycles", "payment_transactions", "promises_to_pay",
+            "vacating_notices", "rules_policies", "rule_infractions", "whatsapp_templates"
+          ],
+          "backup_frequency": "Continuous revision history in Google Drive",
+          "cost": "$0.00 Lifetime"
+        }
+      }
+    };
+
+    function inspectNode(nodeKey) {
+      const data = nodeData[nodeKey];
+      if (!data) return;
+      document.getElementById('inspectorTitle').innerText = '🔍 ' + data.title;
+      document.getElementById('inspectorDesc').innerText = data.desc;
+      document.getElementById('inspectorCode').innerText = JSON.stringify(data.code, null, 2);
+    }
+
+    // Animated Signal Pulses along SVG paths
+    let currentAnimation = null;
+
+    function triggerSignal(flowType) {
+      resetSignals();
+      const particle = document.getElementById('signalParticle');
+      particle.classList.add('animate');
+
+      let waypoints = [];
+
+      if (flowType === 'setup') {
+        // UI -> SQLite -> Outbox -> GAS -> LockService -> Sheets
+        inspectNode('ui');
+        document.getElementById('wire-ui-sqlite').classList.add('active');
+        document.getElementById('wire-sqlite-outbox').classList.add('active');
+        document.getElementById('wire-outbox-gas').classList.add('active');
+        document.getElementById('wire-gas-lock').classList.add('active');
+        document.getElementById('wire-lock-sheets').classList.add('active');
+        waypoints = [
+          { x: 270, y: 150 },
+          { x: 270, y: 320 },
+          { x: 270, y: 460 },
+          { x: 580, y: 230 },
+          { x: 715, y: 390 },
+          { x: 950, y: 390 }
+        ];
+      } else if (flowType === 'onboard') {
+        inspectNode('sqlite');
+        document.getElementById('wire-ui-sqlite').classList.add('active');
+        document.getElementById('wire-sqlite-outbox').classList.add('active');
+        document.getElementById('wire-outbox-gas').classList.add('active');
+        document.getElementById('wire-gas-lock').classList.add('active');
+        document.getElementById('wire-lock-sheets').classList.add('active');
+        waypoints = [
+          { x: 270, y: 150 },
+          { x: 270, y: 320 },
+          { x: 270, y: 460 },
+          { x: 715, y: 230 },
+          { x: 715, y: 390 },
+          { x: 1000, y: 320 }
+        ];
+      } else if (flowType === 'reminder') {
+        inspectNode('ui');
+        document.getElementById('wire-ui-sqlite').classList.add('active');
+        waypoints = [
+          { x: 270, y: 150 },
+          { x: 270, y: 320 },
+          { x: 270, y: 150 }
+        ];
+      } else if (flowType === 'ptp') {
+        inspectNode('alarm');
+        document.getElementById('wire-ui-sqlite').classList.add('active');
+        document.getElementById('wire-ptp-alarm').classList.add('active');
+        waypoints = [
+          { x: 270, y: 150 },
+          { x: 270, y: 320 },
+          { x: 180, y: 575 }
+        ];
+      } else if (flowType === 'payment') {
+        inspectNode('whatsapp');
+        document.getElementById('wire-ui-sqlite').classList.add('active');
+        document.getElementById('wire-sqlite-outbox').classList.add('active');
+        document.getElementById('wire-outbox-gas').classList.add('active');
+        document.getElementById('wire-lock-sheets').classList.add('active');
+        document.getElementById('wire-ui-whatsapp').classList.add('active');
+        waypoints = [
+          { x: 270, y: 150 },
+          { x: 270, y: 320 },
+          { x: 395, y: 575 },
+          { x: 270, y: 460 },
+          { x: 715, y: 230 },
+          { x: 1000, y: 360 }
+        ];
+      }
+
+      animateParticle(waypoints);
+    }
+
+    function animateParticle(points) {
+      if (!points || points.length === 0) return;
+      const particle = document.getElementById('signalParticle');
+      let index = 0;
+
+      function step() {
+        if (index >= points.length) {
+          index = 0; // loop
+        }
+        const pt = points[index];
+        particle.setAttribute('cx', pt.x);
+        particle.setAttribute('cy', pt.y);
+        index++;
+        currentAnimation = setTimeout(step, 450);
+      }
+      step();
+    }
+
+    function resetSignals() {
+      if (currentAnimation) clearTimeout(currentAnimation);
+      document.querySelectorAll('.wire-path').forEach(w => w.classList.remove('active'));
+      const particle = document.getElementById('signalParticle');
+      particle.classList.remove('animate');
+      particle.setAttribute('cx', -50);
+      particle.setAttribute('cy', -50);
+    }
+
+    // Sandbox Controls
+    function updateReminderWindow(val) {
+      document.getElementById('sliderValueText').innerText = val + " Days before Due Date";
+      document.getElementById('sbReminderBadge').innerText = "Window: " + val + " Days";
+
+      // Dynamic calculation simulation
+      // At 3 days: 18 tenants due (₹98,500)
+      // At 4 days: 22 tenants due (₹122,000)
+      // At 5 days: 27 tenants due (₹148,500)
+      // At 6 days: 31 tenants due (₹171,000)
+      // At 7 days: 36 tenants due (₹198,000)
+      const dataMap = {
+        3: { count: 18, amount: "₹98,500" },
+        4: { count: 22, amount: "₹1,22,000" },
+        5: { count: 27, amount: "₹1,48,500" },
+        6: { count: 31, amount: "₹1,71,000" },
+        7: { count: 36, amount: "₹1,98,000" }
+      };
+      const res = dataMap[val] || dataMap[3];
+      document.getElementById('sbUnpaidCount').innerText = res.count + " Tenants";
+      document.getElementById('sbUnpaidAmount').innerText = res.amount + " Total Outstanding • Tap for list →";
+    }
+
+    function testGuardrail(isValid) {
+      const box = document.getElementById('guardrailResultBox');
+      box.style.display = 'block';
+      if (!isValid) {
+        box.style.borderColor = 'var(--rose)';
+        box.style.background = 'rgba(239, 68, 68, 0.1)';
+        box.style.color = '#f87171';
+        box.innerHTML = '<b>GUARDRAIL BLOCKED:</b> Attempted setup submission with 0 rooms. Error: <i>"At least 1 floor, 1 room, and 1 sharing bed must be configured."</i> Dashboard access locked.';
+      } else {
+        box.style.borderColor = 'var(--emerald)';
+        box.style.background = 'rgba(16, 185, 129, 0.1)';
+        box.style.color = '#34d399';
+        box.innerHTML = '<b>GUARDRAIL PASSED:</b> Configured 2 Floors (10 Rooms, 30 Beds across 1-5 sharing). Entity integrity verified. Dashboard route unlocked!';
+      }
+    }
+
+    function insertToken(token) {
+      const box = document.getElementById('templateEditorBox');
+      box.innerText += ' ' + token;
+    }
+
+    function simulatePtpAction(action) {
+      const banner = document.getElementById('sbAlertBanner');
+      if (action === 'set') {
+        banner.style.display = 'flex';
+        banner.style.borderColor = 'rgba(245, 158, 11, 0.4)';
+        banner.style.background = 'rgba(245, 158, 11, 0.15)';
+        banner.innerHTML = '<span style="font-size: 1.1rem;">🕒</span><div style="font-size: 0.75rem;"><b>Promise-to-Pay Active:</b> Rajesh Varma (Room 401-A) set for Friday 5:00 PM. General rent reminders suppressed!</div>';
+        alert('Promise-to-Pay registered for Friday 5:00 PM. Reminder suppression activated in SQLite.');
+      } else if (action === 'fire') {
+        banner.style.display = 'flex';
+        banner.style.borderColor = 'rgba(239, 68, 68, 0.5)';
+        banner.style.background = 'rgba(239, 68, 68, 0.15)';
+        banner.innerHTML = '<span style="font-size: 1.1rem;">⏰</span><div style="font-size: 0.75rem;"><b style="color: #f87171;">EXACT ALARM FIRED (5:00 PM):</b> Collect ₹5,500 from Rajesh Varma (Room 401-A). Reminders unmuted. <button style="margin-left: 8px; font-size: 0.7rem; background: var(--emerald); color: white; border: none; padding: 2px 6px; border-radius: 4px;" onclick="openWhatsAppPreview()">Nudge</button></div>';
+        alert('Exact native alarm triggered on Owner device! Heads-up notification shown.');
+      } else if (action === 'pay') {
+        banner.style.display = 'flex';
+        banner.style.borderColor = 'rgba(16, 185, 129, 0.5)';
+        banner.style.background = 'rgba(16, 185, 129, 0.15)';
+        banner.innerHTML = '<span style="font-size: 1.1rem;">✓</span><div style="font-size: 0.75rem;"><b style="color: #34d399;">PAYMENT LOGGED:</b> ₹5,500 received via UPI. Invoice marked PAID. Promise status HONORED. Receipt dispatched.</div>';
+        alert('Payment of ₹5,500 logged. Promise HONORED, invoice closed, digital WhatsApp receipt ready.');
+      }
+    }
+
+    function openOnboardModal() {
+      alert('60-Second Onboarding Wizard:\n1. Room 101-B (Vacant, 3-Sharing, ₹5,500/mo) selected\n2. Mandatory Fields: Name, Father, Phone, Parent Phone, Work, Address\n3. Client camera compressed photo (<92 KB)\n4. Digital checkmark on 13 rules\n5. Admitted! First invoice generated.');
+    }
+
+    function openPtpModal() {
+      simulatePtpAction('set');
+    }
+
+    function openWhatsAppPreview() {
+      const template = document.getElementById('templateEditorBox').innerText;
+      const formatted = template
+        .replace('{tenant_name}', 'Rajesh Varma')
+        .replace('{hostel_name}', "Srinivasa Luxury Men's Hostel")
+        .replace('{room_bed}', 'Room 401-A (2-Sharing)')
+        .replace('{total_payable}', '5,500')
+        .replace('{due_date}', '12-Sep-2026')
+        .replace('{upi_id}', 'srinivasa.hostel@okhdfcbank');
+      
+      alert("Native WhatsApp Intent Preview:\n\nTarget URI: whatsapp://send?phone=+919876543210\n\nMessage Content:\n\"" + formatted + "\"");
+    }
+
+    // Schema Viewer Data
+    const schemaDefs = {
+      hostel_profile: `-- Global Hostel Profile & Operational Policy
+CREATE TABLE hostel_profile (
+    id TEXT PRIMARY KEY NOT NULL, -- UUIDv4
+    name TEXT NOT NULL,           -- "Srinivasa Luxury Men's Hostel"
+    address TEXT NOT NULL,
+    city TEXT NOT NULL,
+    contact_phone TEXT NOT NULL,
+    default_upi_id TEXT NOT NULL, -- "srinivasa.hostel@okhdfcbank"
+    reminder_window_days INTEGER NOT NULL DEFAULT 3 CHECK (reminder_window_days BETWEEN 3 AND 7),
+    grace_period_days INTEGER NOT NULL DEFAULT 3 CHECK (grace_period_days BETWEEN 1 AND 7),
+    daily_late_fine REAL NOT NULL DEFAULT 50.0 CHECK (daily_late_fine >= 0),
+    annual_hike_amount REAL NOT NULL DEFAULT 300.0,
+    is_configured INTEGER NOT NULL DEFAULT 0 CHECK (is_configured IN (0, 1)),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);`,
+      floors: `-- Physical Floor Levels
+CREATE TABLE floors (
+    floor_id TEXT PRIMARY KEY NOT NULL,
+    hostel_id TEXT NOT NULL,
+    floor_number INTEGER NOT NULL, -- 1 to 7
+    floor_name TEXT NOT NULL,      -- e.g. "1st Floor"
+    sequence_order INTEGER NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (hostel_id) REFERENCES hostel_profile(id) ON DELETE CASCADE
+);`,
+      rooms: `-- Rooms with Sharing Capacity
+CREATE TABLE rooms (
+    room_id TEXT PRIMARY KEY NOT NULL,
+    floor_id TEXT NOT NULL,
+    room_number TEXT NOT NULL,     -- e.g. "101", "204"
+    sharing_type INTEGER NOT NULL CHECK (sharing_type BETWEEN 1 AND 5),
+    room_type TEXT NOT NULL DEFAULT 'NON_AC' CHECK (room_type IN ('AC', 'NON_AC')),
+    base_rent REAL NOT NULL CHECK (base_rent > 0),
+    has_attached_bathroom INTEGER NOT NULL DEFAULT 1 CHECK (has_attached_bathroom IN (0, 1)),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (floor_id) REFERENCES floors(floor_id) ON DELETE CASCADE,
+    UNIQUE(floor_id, room_number)
+);`,
+      beds: `-- Atomic Inventory Units (RedBus Style)
+CREATE TABLE beds (
+    bed_id TEXT PRIMARY KEY NOT NULL,
+    room_id TEXT NOT NULL,
+    bed_code TEXT NOT NULL,        -- e.g. "101-A", "101-B"
+    status TEXT NOT NULL DEFAULT 'VACANT' CHECK (status IN ('VACANT', 'OCCUPIED', 'ADVANCE_LOCKED', 'VACATING_SOON', 'MAINTENANCE')),
+    current_tenant_id TEXT NULL,
+    target_available_date TEXT NULL,
+    advance_token_amount REAL NULL DEFAULT 0.0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (room_id) REFERENCES rooms(room_id) ON DELETE CASCADE
+);`,
+      tenants: `-- Resident Demographics & Physical Form Fields
+CREATE TABLE tenants (
+    tenant_id TEXT PRIMARY KEY NOT NULL,
+    bed_id TEXT NOT NULL,
+    full_name TEXT NOT NULL,
+    father_name TEXT NOT NULL,
+    contact_primary TEXT NOT NULL,  -- 10-digit Indian mobile
+    contact_parent TEXT NOT NULL,
+    contact_emergency TEXT NOT NULL,
+    date_of_joining TEXT NOT NULL,  -- YYYY-MM-DD
+    payment_tenure TEXT NOT NULL DEFAULT 'ONE_MONTH' CHECK (payment_tenure IN ('FIFTEEN_DAYS', 'ONE_MONTH', 'ADVANCE_LUMPSUM_1M', 'ADVANCE_LUMPSUM_2M', 'ADVANCE_LUMPSUM_3M')),
+    agreed_monthly_fee REAL NOT NULL CHECK (agreed_monthly_fee > 0),
+    work_company TEXT NOT NULL,
+    work_location TEXT NOT NULL,
+    home_address TEXT NOT NULL,
+    photo_local_path TEXT NULL,
+    status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'NOTICE_PERIOD', 'VACATED')),
+    rules_accepted INTEGER NOT NULL DEFAULT 1 CHECK (rules_accepted IN (0, 1)),
+    rules_accepted_at TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (bed_id) REFERENCES beds(bed_id) ON DELETE RESTRICT
+);`,
+      billing_cycles: `-- Rolling Invoices & Penalty Ledger
+CREATE TABLE billing_cycles (
+    invoice_id TEXT PRIMARY KEY NOT NULL,
+    tenant_id TEXT NOT NULL,
+    tenure_type TEXT NOT NULL,
+    period_start TEXT NOT NULL,
+    period_end TEXT NOT NULL,
+    due_date TEXT NOT NULL,
+    grace_period_end TEXT NOT NULL, -- due_date + grace_period_days
+    base_rent REAL NOT NULL,
+    late_fee_accumulated REAL NOT NULL DEFAULT 0.0,
+    damage_fines REAL NOT NULL DEFAULT 0.0,
+    total_payable REAL NOT NULL,
+    amount_paid REAL NOT NULL DEFAULT 0.0,
+    balance_due REAL NOT NULL,
+    payment_status TEXT NOT NULL DEFAULT 'UNPAID' CHECK (payment_status IN ('UNPAID', 'PARTIAL', 'PAID', 'OVERDUE')),
+    grace_notified INTEGER NOT NULL DEFAULT 0 CHECK (grace_notified IN (0, 1)),
+    is_suppressed INTEGER NOT NULL DEFAULT 0 CHECK (is_suppressed IN (0, 1)),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (tenant_id) REFERENCES tenants(tenant_id) ON DELETE RESTRICT
+);`,
+      payment_transactions: `-- Append-Only Cash & UPI Transaction Log
+CREATE TABLE payment_transactions (
+    transaction_id TEXT PRIMARY KEY NOT NULL,
+    invoice_id TEXT NOT NULL,
+    tenant_id TEXT NOT NULL,
+    amount_paid REAL NOT NULL CHECK (amount_paid > 0),
+    payment_mode TEXT NOT NULL CHECK (payment_mode IN ('CASH', 'UPI', 'BANK_TRANSFER')),
+    reference_no TEXT NULL, -- UTR or UPI ref
+    paid_at TEXT NOT NULL,
+    notes TEXT NULL,
+    logged_by TEXT NOT NULL DEFAULT 'OWNER',
+    receipt_whatsapp_sent INTEGER NOT NULL DEFAULT 0 CHECK (receipt_whatsapp_sent IN (0, 1)),
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (invoice_id) REFERENCES billing_cycles(invoice_id) ON DELETE RESTRICT
+);`,
+      promises_to_pay: `-- Promise-to-Pay Subsystem & Alarm Schedule
+CREATE TABLE promises_to_pay (
+    promise_id TEXT PRIMARY KEY NOT NULL,
+    invoice_id TEXT NOT NULL,
+    tenant_id TEXT NOT NULL,
+    promised_date_time TEXT NOT NULL, -- "2026-09-12T17:00:00.000"
+    notes TEXT NULL,
+    status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'HONORED', 'BROKEN', 'CANCELLED')),
+    reminder_suppressed_until TEXT NOT NULL,
+    reminder_triggered_at TEXT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (invoice_id) REFERENCES billing_cycles(invoice_id) ON DELETE RESTRICT
+);`,
+      vacating_notices: `-- 15-Day Vacating Notice Tracker
+CREATE TABLE vacating_notices (
+    notice_id TEXT PRIMARY KEY NOT NULL,
+    tenant_id TEXT NOT NULL,
+    bed_id TEXT NOT NULL,
+    submission_date TEXT NOT NULL,
+    planned_vacating_date TEXT NOT NULL,
+    notice_period_days INTEGER NOT NULL,
+    penalty_amount REAL NOT NULL DEFAULT 0.0,
+    exit_inspection_status TEXT NOT NULL DEFAULT 'PENDING',
+    settlement_status TEXT NOT NULL DEFAULT 'PENDING',
+    refund_amount REAL NOT NULL DEFAULT 0.0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);`,
+      rules_policies: `-- 13 House Rules Master Table
+CREATE TABLE rules_policies (
+    rule_id TEXT PRIMARY KEY NOT NULL,
+    hostel_id TEXT NOT NULL,
+    rule_number INTEGER NOT NULL, -- 1 to 13
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    category TEXT NOT NULL,
+    default_fine_inr REAL NOT NULL DEFAULT 0.0,
+    is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    display_order INTEGER NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);`,
+      whatsapp_templates: `-- Customizable WhatsApp Messages
+CREATE TABLE whatsapp_templates (
+    template_id TEXT PRIMARY KEY NOT NULL,
+    hostel_id TEXT NOT NULL,
+    trigger_event TEXT NOT NULL UNIQUE,
+    template_title TEXT NOT NULL,
+    template_body TEXT NOT NULL,
+    available_tokens TEXT NOT NULL,
+    is_default INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);`,
+      sync_outbox: `-- Offline Mutation Outbox Journal
+CREATE TABLE sync_outbox (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    mutation_id TEXT NOT NULL UNIQUE,
+    entity_name TEXT NOT NULL,
+    entity_id TEXT NOT NULL,
+    action TEXT NOT NULL CHECK (action IN ('CREATE', 'UPDATE', 'DELETE')),
+    payload TEXT NOT NULL, -- JSON
+    status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'SYNCING', 'SYNCED', 'FAILED')),
+    attempt_count INTEGER NOT NULL DEFAULT 0,
+    last_error TEXT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);`
+    };
+
+    function showSchema(tableName) {
+      document.querySelectorAll('.schema-pill').forEach(p => p.classList.remove('active'));
+      const activePill = Array.from(document.querySelectorAll('.schema-pill')).find(p => p.innerText === tableName);
+      if (activePill) activePill.classList.add('active');
+
+      document.getElementById('schemaTitle').innerText = 'Table: ' + tableName;
+      document.getElementById('schemaCodeBlock').innerText = schemaDefs[tableName] || '-- Schema not loaded';
+    }
+
+    // Initialize with first schema
+    showSchema('hostel_profile');
+  </script>
+</body>
+</html>

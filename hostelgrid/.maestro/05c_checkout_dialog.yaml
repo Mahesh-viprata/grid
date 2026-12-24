@@ -1,0 +1,11 @@
+appId: com.hostelgrid.hostelgrid
+name: Vacating Resident Checkout Dialog
+---
+- launchApp:
+    clearState: false
+
+- tapOn: ".*Dashboard.*"
+- tapOn: ".*Notice Pipeline.*"
+- scroll
+- tapOn: ".*Dileep Pillai.*"
+- takeScreenshot: "17_dileep_pillai_settlement"

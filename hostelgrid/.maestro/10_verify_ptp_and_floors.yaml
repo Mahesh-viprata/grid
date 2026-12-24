@@ -1,0 +1,27 @@
+appId: com.hostelgrid.hostelgrid
+name: Verify PTP Dialog High Contrast and Building Floors Chips
+---
+- launchApp:
+    clearState: false
+
+# ----------------------------------------------------
+# 1. VERIFY BUILDING FLOORS IN MANAGE ROOMS
+# ----------------------------------------------------
+- tapOn: ".*Bed Matrix.*"
+- tapOn:
+    point: "87%,6%" # App bar Manage Floors & Rooms icon (domain_add_rounded)
+- scrollUntilVisible:
+    element: ".*Building Floors.*"
+    direction: DOWN
+- takeScreenshot: maestro_floors_chips
+
+# ----------------------------------------------------
+# 2. VERIFY DUES PTP ALERT BOX SHORTCUT CHIPS
+# ----------------------------------------------------
+- back
+- tapOn: ".*Dues.*"
+- tapOn: ".*Set PTP.*"
+- takeScreenshot: maestro_dues_ptp_dialog
+- tapOn: ".*\\+3 Days.*"
+- takeScreenshot: maestro_dues_ptp_selected
+- tapOn: "Cancel"

@@ -1,0 +1,494 @@
+{% extends "base.html" %}
+{% block title %}Hostels & Properties — HostelGrid Super Admin{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex bg-[#FAF9F5]">
+  <!-- Left Sidebar -->
+  {% include "components/sidebar.html" %}
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header -->
+    {% include "components/navbar.html" %}
+
+    <!-- Workspace Content -->
+    <main class="flex-1 px-8 py-7 max-w-[1440px] w-full mx-auto space-y-7">
+
+      <!-- 1. UNIFIED 4-METRIC SUMMARY STRIP (Hallmark Anti-Slop: 1 Unified Surface with Hairline Dividers, Not 6 Separate Cards) -->
+      <section aria-label="Portfolio Summary" class="bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E6E4DD]">
+        <div class="p-5">
+          <p class="text-xs font-semibold text-[#68707C]">Total Registered Hostels</p>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">24</span>
+            <span class="inline-flex items-center whitespace-nowrap text-xs font-medium text-[#065F46] bg-[#ECFDF5] border border-[#A7F3D0] px-2.5 py-0.5 rounded-full">+3 this month</span>
+          </div>
+          <p class="mt-1.5 text-xs text-[#4B525C]">18 standalone · 6 college campuses</p>
+        </div>
+
+        <div class="p-5">
+          <p class="text-xs font-semibold text-[#68707C]">Active Student Residents</p>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">4,280</span>
+            <span class="inline-flex items-center whitespace-nowrap text-xs font-mono font-medium text-[#4B525C] tabular-nums">91.4% full</span>
+          </div>
+          <p class="mt-1.5 text-xs text-[#4B525C]">Across 4,680 total beds in 7 cities</p>
+        </div>
+
+        <div class="p-5">
+          <p class="text-xs font-semibold text-[#68707C]">Monthly Subscription Revenue</p>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span class="text-3xl font-bold text-[#141619] font-mono tabular-nums tracking-tight">₹4,82,000</span>
+            <span class="inline-flex items-center whitespace-nowrap text-xs font-medium text-[#065F46]">22 of 24 paid</span>
+          </div>
+          <p class="mt-1.5 text-xs text-[#4B525C]">Next billing cycle on 1 Nov 2026</p>
+        </div>
+
+        <div class="p-5">
+          <p class="text-xs font-semibold text-[#68707C]">Attention Needed</p>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span class="text-3xl font-bold text-amber-700 tabular-nums tracking-tight">2</span>
+            <span class="inline-flex items-center whitespace-nowrap text-xs font-medium text-[#92400E] bg-[#FFFBEB] border border-[#FDE68A] px-2.5 py-0.5 rounded-full">Payment Due</span>
+          </div>
+          <p class="mt-1.5 text-xs text-[#4B525C]">2 hostels in view-only mode until renewed</p>
+        </div>
+      </section>
+
+      <!-- 2. HOSTELS & CAMPUSES DIRECTORY TABLE (Full-Width, Clean Tabs, Plain-English Statuses) -->
+      <section id="overview" aria-labelledby="directory-heading" class="bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] overflow-hidden">
+        <!-- Table Header Bar & Filter Tabs -->
+        <div class="px-6 py-4 border-b border-[#E6E4DD] flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-1 bg-[#F3F1EC] p-1 rounded-lg border border-[#E6E4DD]" role="tablist" aria-label="Filter hostels by category">
+            <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#141619] shadow-sm">
+              All Hostels (24)
+            </button>
+            <button type="button" data-filter="standalone" class="filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">
+              Standalone (18)
+            </button>
+            <button type="button" data-filter="college" class="filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">
+              College Campuses (6)
+            </button>
+            <button type="button" data-filter="overdue" class="filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-amber-800 hover:text-amber-950">
+              Payment Due (2)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" class="hg-btn hg-btn-secondary !h-9 !px-3 !text-xs">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Directory Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#FAF9F5] border-b border-[#E6E4DD] text-[12px] font-semibold text-[#68707C] whitespace-nowrap">
+                <th class="py-3 pl-6 pr-3">Hostel &amp; Location</th>
+                <th class="py-3 px-3">Property Type</th>
+                <th class="py-3 px-3">Assigned Warden</th>
+                <th class="py-3 px-3">Bed Occupancy</th>
+                <th class="py-3 px-3">Subscription Status</th>
+                <th class="py-3 pl-3 pr-6 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="hostel-table-body" class="divide-y divide-[#E6E4DD] text-sm">
+              <!-- Row 1 -->
+              <tr data-category="standalone" class="hover:bg-[#FAF9F5] transition-colors">
+                <td class="py-3.5 pl-6 pr-3">
+                  <p class="font-semibold text-[#141619]">GreenView Boys Residency</p>
+                  <p class="text-xs text-[#68707C] mt-0.5">Koramangala, Bengaluru · <span class="font-mono">HG-BLR-01</span></p>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center whitespace-nowrap text-xs font-medium text-[#4B525C] bg-[#F3F1EC] px-2.5 py-1 rounded-md">Standalone Hostel</span>
+                </td>
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  <p class="font-medium text-[#141619]">Rajesh Sharma</p>
+                  <p class="text-xs text-[#68707C]">+91 98450 11204</p>
+                </td>
+                <td class="py-3.5 px-3">
+                  <div class="w-32">
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-mono font-medium text-[#141619] tabular-nums">142 / 150</span>
+                      <span class="text-[#68707C] tabular-nums">95%</span>
+                    </div>
+                    <div class="h-1.5 w-full bg-[#F3F1EC] rounded-full overflow-hidden">
+                      <div class="h-full bg-[#0F766E] rounded-full" style="width: 95%"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>
+                    Active · Pro Plan
+                  </span>
+                </td>
+                <td class="py-3.5 pl-3 pr-6 text-right whitespace-nowrap">
+                  <button type="button" class="text-xs font-semibold text-[#0F766E] hover:underline mr-3">Manage</button>
+                  <button type="button" class="text-xs font-medium text-[#4B525C] hover:text-[#141619]">Change Warden</button>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr data-category="college" class="hover:bg-[#FAF9F5] transition-colors">
+                <td class="py-3.5 pl-6 pr-3">
+                  <p class="font-semibold text-[#141619]">St. Xavier's North Campus Hall</p>
+                  <p class="text-xs text-[#68707C] mt-0.5">Shivajinagar, Pune · <span class="font-mono">HG-PNQ-04</span></p>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center whitespace-nowrap text-xs font-medium text-[#075985] bg-[#F0F9FF] border border-[#BAE6FD] px-2.5 py-1 rounded-md">College Campus</span>
+                </td>
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  <p class="font-medium text-[#141619]">Dr. Meera Deshmukh</p>
+                  <p class="text-xs text-[#68707C]">+91 98220 44910</p>
+                </td>
+                <td class="py-3.5 px-3">
+                  <div class="w-32">
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-mono font-medium text-[#141619] tabular-nums">580 / 600</span>
+                      <span class="text-[#68707C] tabular-nums">97%</span>
+                    </div>
+                    <div class="h-1.5 w-full bg-[#F3F1EC] rounded-full overflow-hidden">
+                      <div class="h-full bg-[#0F766E] rounded-full" style="width: 97%"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>
+                    Active · Enterprise
+                  </span>
+                </td>
+                <td class="py-3.5 pl-3 pr-6 text-right whitespace-nowrap">
+                  <button type="button" class="text-xs font-semibold text-[#0F766E] hover:underline mr-3">Manage</button>
+                  <button type="button" class="text-xs font-medium text-[#4B525C] hover:text-[#141619]">Change Warden</button>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr data-category="overdue" class="bg-[#FFFBEB]/40 hover:bg-[#FFFBEB]/80 transition-colors">
+                <td class="py-3.5 pl-6 pr-3">
+                  <p class="font-semibold text-[#141619]">Lotus Girls PG &amp; Hostel</p>
+                  <p class="text-xs text-[#68707C] mt-0.5">Madhapur, Hyderabad · <span class="font-mono">HG-HYD-09</span></p>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center whitespace-nowrap text-xs font-medium text-[#4B525C] bg-[#F3F1EC] px-2.5 py-1 rounded-md">Standalone Hostel</span>
+                </td>
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  <p class="font-medium text-[#141619]">Kavitha Reddy</p>
+                  <p class="text-xs text-[#68707C]">+91 90001 88219</p>
+                </td>
+                <td class="py-3.5 px-3">
+                  <div class="w-32">
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-mono font-medium text-[#141619] tabular-nums">86 / 110</span>
+                      <span class="text-[#68707C] tabular-nums">78%</span>
+                    </div>
+                    <div class="h-1.5 w-full bg-[#F3F1EC] rounded-full overflow-hidden">
+                      <div class="h-full bg-amber-600 rounded-full" style="width: 78%"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                    Payment Due · View Only
+                  </span>
+                </td>
+                <td class="py-3.5 pl-3 pr-6 text-right whitespace-nowrap">
+                  <button type="button" class="text-xs font-semibold text-amber-800 hover:underline mr-3">Send Invoice</button>
+                  <button type="button" class="text-xs font-medium text-[#4B525C] hover:text-[#141619]">Extend Grace</button>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr data-category="standalone" class="hover:bg-[#FAF9F5] transition-colors">
+                <td class="py-3.5 pl-6 pr-3">
+                  <p class="font-semibold text-[#141619]">Sunrise Student Living</p>
+                  <p class="text-xs text-[#68707C] mt-0.5">Kamla Nagar, New Delhi · <span class="font-mono">HG-DEL-12</span></p>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center whitespace-nowrap text-xs font-medium text-[#4B525C] bg-[#F3F1EC] px-2.5 py-1 rounded-md">Standalone Hostel</span>
+                </td>
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  <p class="font-medium text-[#141619]">Vikramaditya Singh</p>
+                  <p class="text-xs text-[#68707C]">+91 98112 73900</p>
+                </td>
+                <td class="py-3.5 px-3">
+                  <div class="w-32">
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-mono font-medium text-[#141619] tabular-nums">198 / 220</span>
+                      <span class="text-[#68707C] tabular-nums">90%</span>
+                    </div>
+                    <div class="h-1.5 w-full bg-[#F3F1EC] rounded-full overflow-hidden">
+                      <div class="h-full bg-[#0F766E] rounded-full" style="width: 90%"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>
+                    Active · Pro Plan
+                  </span>
+                </td>
+                <td class="py-3.5 pl-3 pr-6 text-right whitespace-nowrap">
+                  <button type="button" class="text-xs font-semibold text-[#0F766E] hover:underline mr-3">Manage</button>
+                  <button type="button" class="text-xs font-medium text-[#4B525C] hover:text-[#141619]">Change Warden</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. ASYMMETRIC 2-COLUMN WORKSPACE: ROLE PERMISSIONS (7 COLS) + RECENT ADMIN ACTIVITY (5 COLS) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <!-- Left (7 cols): Human-Readable Role Permissions Matrix -->
+        <section id="permissions" aria-labelledby="permissions-heading" class="lg:col-span-7 bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#E6E4DD] flex items-center justify-between">
+            <div>
+              <h2 id="permissions-heading" class="text-base font-bold text-[#141619]">
+                Staff Role Permissions
+              </h2>
+              <p class="text-xs text-[#68707C] mt-0.5">
+                Control what wardens, accountants, and security staff can access across hostels
+              </p>
+            </div>
+            <span class="text-xs font-medium text-[#4B525C] bg-[#F3F1EC] px-2.5 py-1 rounded-md">Default Policy</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-[#FAF9F5] border-b border-[#E6E4DD] text-xs font-semibold text-[#68707C]">
+                  <th class="py-3 px-6">Capability</th>
+                  <th class="py-3 px-4 text-center">Warden</th>
+                  <th class="py-3 px-4 text-center">Accountant</th>
+                  <th class="py-3 px-4 text-center">Security Guard</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E6E4DD]">
+                <tr>
+                  <td class="py-3.5 px-6">
+                    <p class="font-medium text-[#141619]">Allocate Beds &amp; Approve Room Swaps</p>
+                    <p class="text-xs text-[#68707C]">Assign students to rooms and approve transfer requests</p>
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" checked aria-label="Warden can allocate beds" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" aria-label="Accountant can allocate beds" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" aria-label="Security guard can allocate beds" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6">
+                    <p class="font-medium text-[#141619]">Record Fee Payments &amp; Issue Receipts</p>
+                    <p class="text-xs text-[#68707C]">Log rent payments, mess dues, and security deposits</p>
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" checked aria-label="Warden can record fee payments" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" checked aria-label="Accountant can record fee payments" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" aria-label="Security guard can record fee payments" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6">
+                    <p class="font-medium text-[#141619]">Approve Late-Night &amp; Leave Gate Passes</p>
+                    <p class="text-xs text-[#68707C]">Verify student QR gate passes and notify parents</p>
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" checked aria-label="Warden can approve gate passes" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" aria-label="Accountant can approve gate passes" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" checked aria-label="Security guard can approve gate passes" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6">
+                    <p class="font-medium text-[#141619]">Resolve Maintenance &amp; Mess Complaints</p>
+                    <p class="text-xs text-[#68707C]">Assign plumbing, electrical, or dining tickets to staff</p>
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" checked aria-label="Warden can resolve complaints" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" aria-label="Accountant can resolve complaints" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                  <td class="py-3.5 px-4 text-center">
+                    <input type="checkbox" aria-label="Security guard can resolve complaints" class="w-4 h-4 accent-[#0F766E] rounded cursor-pointer" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Right (5 cols): Recent Admin Activity Log (Human-First Copywriting) -->
+        <section id="activity" aria-labelledby="activity-heading" class="lg:col-span-5 bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] flex flex-col justify-between">
+          <div>
+            <div class="px-6 py-4 border-b border-[#E6E4DD] flex items-center justify-between">
+              <div>
+                <h2 id="activity-heading" class="text-base font-bold text-[#141619]">
+                  Recent Admin Activity
+                </h2>
+                <p class="text-xs text-[#68707C] mt-0.5">
+                  Plain-English record of property and warden changes
+                </p>
+              </div>
+              <button type="button" class="text-xs font-semibold text-[#0F766E] hover:underline">
+                View All
+              </button>
+            </div>
+
+            <ul class="divide-y divide-[#E6E4DD] text-sm">
+              <li class="px-6 py-4">
+                <div class="flex items-center justify-between text-xs text-[#68707C] mb-1">
+                  <span class="font-semibold text-[#141619]">New Hostel Registered</span>
+                  <span>14 mins ago</span>
+                </div>
+                <p class="text-[#4B525C] text-xs leading-relaxed">
+                  Arjun Mehta onboarded <strong class="text-[#141619]">Sunrise Student Living (New Delhi)</strong> and assigned Vikramaditya Singh as Chief Warden.
+                </p>
+              </li>
+
+              <li class="px-6 py-4">
+                <div class="flex items-center justify-between text-xs text-[#68707C] mb-1">
+                  <span class="font-semibold text-amber-800">Payment Reminder Sent</span>
+                  <span>2 hours ago</span>
+                </div>
+                <p class="text-[#4B525C] text-xs leading-relaxed">
+                  Automated renewal link sent to <strong class="text-[#141619]">Lotus Girls PG (Hyderabad)</strong>. Property remains in view-only mode until paid.
+                </p>
+              </li>
+
+              <li class="px-6 py-4">
+                <div class="flex items-center justify-between text-xs text-[#68707C] mb-1">
+                  <span class="font-semibold text-[#141619]">Warden Reassigned</span>
+                  <span>Yesterday, 4:15 PM</span>
+                </div>
+                <p class="text-[#4B525C] text-xs leading-relaxed">
+                  Dr. Meera Deshmukh assigned as Chief Warden for <strong class="text-[#141619]">St. Xavier's North Campus Hall</strong>.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="px-6 py-3.5 bg-[#FAF9F5] border-t border-[#E6E4DD] flex items-center justify-between text-xs text-[#68707C]">
+            <span>All activity logs are tamper-protected for compliance</span>
+            <button type="button" class="font-semibold text-[#141619] hover:underline">Download Report</button>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- SLIDE-OVER MODAL (<dialog>) FOR ADDING A NEW HOSTEL & ASSIGNING WARDEN -->
+<dialog id="add-hostel-drawer" class="fixed inset-0 m-auto w-full max-w-lg h-fit max-h-[90vh] bg-white border border-[#E6E4DD] rounded-xl p-0 shadow-2xl backdrop:bg-[#141619]/40">
+  <form id="create-hostel-form" method="dialog" class="flex flex-col max-h-[90vh]">
+    <div class="px-6 py-5 border-b border-[#E6E4DD] flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-[#141619]">Add New Hostel</h2>
+        <p class="text-xs text-[#68707C] mt-0.5">Register a property and invite its assigned warden</p>
+      </div>
+      <button type="button" onclick="document.getElementById('add-hostel-drawer').close()" class="text-sm text-[#68707C] hover:text-[#141619] px-2 py-1 rounded">
+        ✕
+      </button>
+    </div>
+
+    <div class="p-6 overflow-y-auto space-y-4">
+      <div>
+        <label for="new-hostel-name" class="block text-sm font-semibold text-[#141619] mb-1.5">Hostel or Campus Name</label>
+        <input type="text" id="new-hostel-name" required placeholder="e.g., Ashoka Scholars Residency" class="hg-input" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="new-hostel-type" class="block text-sm font-semibold text-[#141619] mb-1.5">Property Type</label>
+          <select id="new-hostel-type" class="hg-input">
+            <option value="standalone">Standalone Hostel / PG</option>
+            <option value="college">College / University Campus</option>
+          </select>
+        </div>
+        <div>
+          <label for="new-hostel-beds" class="block text-sm font-semibold text-[#141619] mb-1.5">Total Bed Capacity</label>
+          <input type="number" id="new-hostel-beds" value="120" min="10" class="hg-input font-mono" />
+        </div>
+      </div>
+
+      <div>
+        <label for="new-hostel-city" class="block text-sm font-semibold text-[#141619] mb-1.5">City &amp; Locality</label>
+        <input type="text" id="new-hostel-city" required placeholder="e.g., Viman Nagar, Pune" class="hg-input" />
+      </div>
+
+      <div class="pt-3 border-t border-[#E6E4DD]">
+        <p class="text-xs font-semibold text-[#68707C] mb-3">Assign Chief Warden (Receives SMS &amp; Email Invite)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="warden-name" class="block text-sm font-semibold text-[#141619] mb-1.5">Warden Full Name</label>
+            <input type="text" id="warden-name" required placeholder="e.g., Suresh Kulkarni" class="hg-input" />
+          </div>
+          <div>
+            <label for="warden-phone" class="block text-sm font-semibold text-[#141619] mb-1.5">Mobile Number</label>
+            <input type="tel" id="warden-phone" required placeholder="+91 98000 00000" class="hg-input" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-6 py-4 bg-[#FAF9F5] border-t border-[#E6E4DD] flex items-center justify-end gap-3">
+      <button type="button" onclick="document.getElementById('add-hostel-drawer').close()" class="hg-btn hg-btn-secondary">
+        Cancel
+      </button>
+      <button type="submit" class="hg-btn hg-btn-primary">
+        Create Hostel &amp; Send Invite
+      </button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('.filter-tab');
+    const rows = document.querySelectorAll('#hostel-table-body tr');
+    const searchInput = document.getElementById('hostel-search-input');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.className = 'filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]';
+        });
+        tab.className = 'filter-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#141619] shadow-sm';
+        const filter = tab.dataset.filter;
+        rows.forEach(row => {
+          if (filter === 'all' || row.dataset.category === filter) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.toLowerCase();
+      rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  });
+</script>
+{% endblock %}

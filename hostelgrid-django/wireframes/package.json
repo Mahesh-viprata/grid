@@ -1,0 +1,22 @@
+{
+  "name": "hostelgrid-super-admin-wireframes",
+  "version": "2.0.0",
+  "description": "HostelGrid Super Admin & Users, Groups, and Permissions Management Interactive Suite (Warm Daylight Hallmark UI + Tailwind + GSAP + Full CRUD)",
+  "main": "server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs 3005"
+  },
+  "keywords": [
+    "hostelgrid",
+    "super-admin",
+    "users-management",
+    "rbac",
+    "permissions",
+    "groups",
+    "hallmark",
+    "gsap"
+  ],
+  "author": "HostelGrid Platform Team",
+  "license": "UNLICENSED"
+}

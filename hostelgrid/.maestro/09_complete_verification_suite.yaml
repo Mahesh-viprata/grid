@@ -1,0 +1,95 @@
+appId: com.hostelgrid.hostelgrid
+name: Comprehensive Verification - Advance Rent, Non-Scrolling Dialog & Rules
+---
+- launchApp:
+    clearState: false
+
+# ----------------------------------------------------
+# 1. BED MATRIX & ADVANCE RENT COLLECTION (NO SCROLLING)
+# ----------------------------------------------------
+- tapOn: ".*Bed Matrix.*"
+- assertVisible: ".*Floor.*"
+
+# Open Bed 102-A
+- tapOn: ".*102-A.*"
+- takeScreenshot: "maestro_suite_01_bed_details"
+- assertVisible: ".*Sai.*"
+
+# Test 1-Tap WhatsApp on zero pending dues resident
+- tapOn: ".*1-Tap WhatsApp.*"
+- assertVisible: ".*zero pending dues.*"
+- takeScreenshot: "maestro_suite_02_whatsapp_zero_dues"
+
+# Test Set PTP on zero pending dues resident (closes sheet and shows no pending dues snackbar)
+- tapOn: ".*Set PTP Promise.*"
+- assertVisible: ".*no pending dues.*"
+- takeScreenshot: "maestro_suite_03_ptp_zero_dues"
+
+# Re-open Bed 102-A for Collect Rent
+- tapOn: ".*102-A.*"
+- tapOn: ".*Collect Rent.*"
+- takeScreenshot: "maestro_suite_04_advance_rent_dialog_no_scroll"
+
+# Verify all dialog elements are directly visible with NO scrolling
+- assertVisible: ".*Collect Advance Rent.*"
+- assertVisible: ".*Billing cycle:.*"
+- assertVisible: ".*Tenure:.*"
+- assertVisible: ".*Mode:.*"
+- assertVisible: ".*New Paid Till:.*"
+- assertVisible: ".*Cancel.*"
+- assertVisible: ".*Confirm Payment.*"
+
+# Confirm Payment directly (no scrolling needed!)
+- tapOn: ".*Confirm Payment.*"
+- takeScreenshot: "maestro_suite_05_payment_confirmed"
+
+# Verify profile shows updated Paid Till
+- tapOn: ".*102-A.*"
+- takeScreenshot: "maestro_suite_06_profile_paid_till_updated"
+- assertVisible: ".*Paid Till.*"
+
+# Second collection: contiguous sequential cycle advancement
+- tapOn: ".*Collect Rent.*"
+- takeScreenshot: "maestro_suite_07_second_advance_dialog"
+- assertVisible: ".*Past cycles settled.*"
+- assertVisible: ".*New Paid Till:.*"
+- assertVisible: ".*Confirm Payment.*"
+- tapOn: ".*Confirm Payment.*"
+- takeScreenshot: "maestro_suite_08_second_payment_confirmed"
+
+# Verify profile advanced again
+- tapOn: ".*102-A.*"
+- takeScreenshot: "maestro_suite_09_second_paid_till_advanced"
+- assertVisible: ".*Paid Till.*"
+
+# Dismiss Bed Details Sheet cleanly
+- tapOn:
+    point: "50%,15%"
+
+# ----------------------------------------------------
+# 2. SETTINGS & HOSTEL RULES VACATING NOTICE TABS
+# ----------------------------------------------------
+- tapOn: ".*Settings.*"
+- assertVisible: ".*Hostel Profile.*"
+- takeScreenshot: "maestro_suite_10_settings_hub"
+
+# Tap Hostel Rules & Policies
+- tapOn: ".*Hostel Rules & Policies.*"
+- assertVisible: ".*Vacating Notice Period.*"
+- takeScreenshot: "maestro_suite_11_hostel_rules_tabs"
+
+# Switch between 5, 10, 15, 30 days notice tabs
+- tapOn: ".*10 Days.*"
+- takeScreenshot: "maestro_suite_12_notice_10_days_active"
+
+- tapOn: ".*15 Days.*"
+- takeScreenshot: "maestro_suite_13_notice_15_days_active"
+
+# Save rules
+- scrollUntilVisible:
+    element:
+      text: ".*Save Policies & Rules.*"
+    direction: DOWN
+    timeout: 10000
+- tapOn: ".*Save Policies & Rules.*"
+- takeScreenshot: "maestro_suite_14_rules_saved"

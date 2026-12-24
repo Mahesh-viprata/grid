@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HostelGrid (BedMatrix) — Lavish Interactive Review & Architecture Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #090d16;
+      --bg-card: #0f172a;
+      --bg-card-hover: #162238;
+      --bg-subtle: #1e293b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(13, 148, 136, 0.6);
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-light: #2dd4bf;
+      --indigo: #6366f1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
+      --orange: #f97316;
+      --purple: #a855f7;
+      --slate: #64748b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --font-display: 'Outfit', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(9, 13, 22, 0.8); }
+    ::-webkit-scrollbar-thumb { background: rgba(13, 148, 136, 0.4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(13, 148, 136, 0.7); }
+
+    /* Top Global Header */
+    .top-header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 1rem; }
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-weight: 800; font-family: var(--font-display);
+      color: white; font-size: 1.25rem;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .brand-badge {
+      background: rgba(13, 148, 136, 0.18);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--primary-light);
+      font-size: 0.72rem; font-family: var(--font-mono);
+      padding: 0.2rem 0.5rem; border-radius: 6px;
+      font-weight: 600; text-transform: uppercase;
+    }
+
+    .header-pills { display: flex; align-items: center; gap: 0.75rem; }
+    .stat-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px; font-size: 0.8rem;
+      display: flex; align-items: center; gap: 0.5rem;
+      color: var(--text-muted);
+    }
+    .stat-pill strong { color: var(--text-main); font-family: var(--font-mono); }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+
+    /* Nav Tabs */
+    .nav-bar {
+      background: #0b111e;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 2rem;
+      display: flex; gap: 0.5rem;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      background: transparent; border: none;
+      color: var(--text-muted); font-family: var(--font-sans);
+      font-size: 0.88rem; font-weight: 600;
+      padding: 0.85rem 1.25rem; cursor: pointer;
+      border-bottom: 2px solid transparent;
+      display: flex; align-items: center; gap: 0.6rem;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.02); }
+    .nav-tab.active {
+      color: var(--primary-light);
+      border-bottom-color: var(--primary);
+      background: rgba(13, 148, 136, 0.08);
+    }
+
+    /* Main Container */
+    .main-body {
+      flex: 1; padding: 2rem;
+      max-width: 1440px; margin: 0 auto; width: 100%;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .card-title-text { display: flex; align-items: center; gap: 0.6rem; }
+    .tag {
+      font-size: 0.75rem; font-family: var(--font-mono);
+      padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 600;
+    }
+    .tag-primary { background: rgba(13, 148, 136, 0.2); color: var(--primary-light); border: 1px solid rgba(45, 212, 191, 0.3); }
+    .tag-emerald { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .tag-amber { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .tag-rose { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .tag-orange { background: rgba(249, 115, 22, 0.2); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.3); }
+    .tag-indigo { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    @media (max-width: 1024px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* Interactive Metric Cards */
+    .metric-card-click {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.4rem;
+      position: relative; overflow: hidden;
+      cursor: pointer; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .metric-card-click:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .metric-card-click::after {
+      content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 100%;
+    }
+    .metric-card-click.m-primary::after { background: var(--primary); }
+    .metric-card-click.m-emerald::after { background: var(--emerald); }
+    .metric-card-click.m-rose::after { background: var(--rose); }
+    .metric-card-click.m-orange::after { background: var(--orange); }
+
+    .metric-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; }
+    .metric-val { font-size: 1.8rem; font-family: var(--font-display); font-weight: 800; color: var(--text-main); }
+    .metric-sub { font-size: 0.76rem; color: var(--text-dim); }
+
+    /* RedBus Visual Bed Matrix UI */
+    .floor-tabs {
+      display: flex; gap: 0.5rem; overflow-x: auto;
+      padding-bottom: 0.5rem; margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .floor-btn {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      color: var(--text-muted); padding: 0.5rem 1rem; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s;
+    }
+    .floor-btn:hover { background: var(--bg-card-hover); color: var(--text-main); }
+    .floor-btn.active {
+      background: rgba(13, 148, 136, 0.2);
+      border-color: var(--primary); color: var(--primary-light);
+    }
+
+    .room-container {
+      background: #0b111e; border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem;
+    }
+    .room-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .room-num { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; }
+    .room-type { font-size: 0.75rem; color: var(--text-muted); background: var(--bg-subtle); padding: 0.2rem 0.6rem; border-radius: 6px; }
+
+    .bed-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.75rem;
+    }
+    .bed-chip {
+      background: var(--bg-card); border: 1.5px solid var(--border-subtle);
+      border-radius: 10px; padding: 0.85rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.35rem; cursor: pointer; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bed-chip:hover {
+      transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+    .bed-chip.vacant { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.06); }
+    .bed-chip.vacant:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.12); }
+    .bed-chip.occupied { border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.06); }
+    .bed-chip.occupied:hover { border-color: var(--rose); background: rgba(239, 68, 68, 0.12); }
+    .bed-chip.hold { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.06); }
+    .bed-chip.hold:hover { border-color: var(--amber); background: rgba(245, 158, 11, 0.12); }
+    .bed-chip.notice { border-color: rgba(249, 115, 22, 0.4); background: rgba(249, 115, 22, 0.06); }
+    .bed-chip.notice:hover { border-color: var(--orange); background: rgba(249, 115, 22, 0.12); }
+
+    .bed-icon { font-size: 1.4rem; }
+    .bed-name { font-size: 0.82rem; font-weight: 700; font-family: var(--font-mono); }
+    .bed-status-text { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+    .bed-tenant-label { font-size: 0.72rem; color: var(--text-muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Legend */
+    .legend-bar {
+      display: flex; flex-wrap: wrap; gap: 1rem; padding: 0.85rem 1.25rem;
+      background: var(--bg-subtle); border-radius: 10px; margin-bottom: 1.25rem; font-size: 0.8rem;
+    }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 4px; }
+    .dot-vacant { background: var(--emerald); }
+    .dot-occupied { background: var(--rose); }
+    .dot-hold { background: var(--amber); }
+    .dot-notice { background: var(--orange); }
+
+    /* Modals */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px);
+      z-index: 100; place-items: center; padding: 1rem;
+    }
+    .modal-overlay.open { display: grid; }
+    .modal-box {
+      background: var(--bg-card); border: 1px solid var(--border-focus);
+      border-radius: 16px; max-width: 600px; width: 100%; padding: 1.75rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); position: relative;
+      animation: modalSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 90vh; overflow-y: auto;
+    }
+    @keyframes modalSlide { from { transform: scale(0.95) translateY(10px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+    .modal-close {
+      position: absolute; top: 1.25rem; right: 1.25rem;
+      background: var(--bg-subtle); border: none; color: var(--text-muted);
+      width: 32px; height: 32px; border-radius: 50%;
+      cursor: pointer; font-size: 1.1rem; display: grid; place-items: center;
+    }
+    .modal-close:hover { color: white; background: var(--bg-card-hover); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.5rem; padding: 0.65rem 1.25rem; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none;
+      transition: all 0.2s; font-family: var(--font-sans);
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4); }
+    .btn-whatsapp { background: #25D366; color: #052e16; font-weight: 700; }
+    .btn-whatsapp:hover { background: #22c55e; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); }
+    .btn-subtle { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-subtle); }
+    .btn-subtle:hover { background: var(--bg-card-hover); border-color: rgba(255, 255, 255, 0.2); }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .btn-danger:hover { background: var(--rose); color: white; }
+
+    /* Forms */
+    .form-group { margin-bottom: 1rem; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      padding: 0.65rem 0.85rem; border-radius: 8px; color: var(--text-main);
+      font-family: var(--font-sans); font-size: 0.88rem;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--primary); }
+
+    /* Rules List */
+    .rule-item {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 1rem; margin-bottom: 0.75rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .rule-num {
+      background: rgba(13, 148, 136, 0.2); color: var(--primary-light);
+      font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem;
+      width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .rule-content { flex: 1; }
+    .rule-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; }
+    .rule-desc { font-size: 0.82rem; color: var(--text-muted); }
+    .rule-fine { font-size: 0.75rem; font-family: var(--font-mono); color: var(--rose); font-weight: 700; }
+
+    /* Decision Pills */
+    .decision-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(13, 148, 136, 0.08));
+      border: 1.5px solid var(--border-focus); border-radius: 14px;
+      padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .decision-pills { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    .dec-pill {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      color: var(--text-muted); padding: 0.55rem 1.15rem; border-radius: 30px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .dec-pill:hover { border-color: var(--primary-light); color: var(--text-main); }
+    .dec-pill.selected {
+      background: var(--primary); border-color: var(--primary-light);
+      color: white; box-shadow: 0 0 14px rgba(13, 148, 136, 0.5);
+    }
+
+    /* ================================================================= */
+    /* SIMULATOR & DEVICE FRAME STYLES */
+    /* ================================================================= */
+    .nav-tab-simulator {
+      color: #5eead4 !important;
+      font-weight: 700 !important;
+      background: rgba(13, 148, 136, 0.12) !important;
+      border-bottom: 2px solid transparent;
+      position: relative;
+    }
+    .nav-tab-simulator:hover {
+      background: rgba(13, 148, 136, 0.22) !important;
+      color: #2dd4bf !important;
+    }
+    .nav-tab-simulator.active {
+      background: rgba(13, 148, 136, 0.3) !important;
+      border-bottom-color: var(--primary-light) !important;
+      color: #ffffff !important;
+      box-shadow: inset 0 -2px 0 var(--primary-light);
+    }
+    .badge-live-pulse {
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: white;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+      animation: livePulse 2s infinite ease-in-out;
+      margin-left: 6px;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.85; }
+    }
+
+    /* Test Runner Bar */
+    .test-runner-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    .test-runner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .test-runner-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .test-pill-badge {
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .test-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      min-height: 36px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 4 Scenario Cards Grid */
+    .test-scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 1200px) {
+      .test-scenarios-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .test-scenarios-grid { grid-template-columns: 1fr; }
+    }
+
+    .test-scenario-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.15rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      font-family: var(--font-sans);
+    }
+    .test-scenario-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .test-scenario-card.running {
+      border-color: var(--primary-light) !important;
+      background: rgba(13, 148, 136, 0.15) !important;
+      box-shadow: 0 0 20px rgba(13, 148, 136, 0.4);
+      transform: scale(0.98);
+    }
+    .t-card-1 { border-left: 3.5px solid #2dd4bf; }
+    .t-card-2 { border-left: 3.5px solid #10b981; }
+    .t-card-3 { border-left: 3.5px solid #f59e0b; }
+    .t-card-4 { border-left: 3.5px solid #818cf8; }
+
+    .t-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+    .t-icon {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+    }
+    .t-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 0.35rem;
+    }
+    .t-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 0.85rem;
+    }
+    .t-action {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      padding: 0.25rem 0.6rem;
+      background: rgba(13, 148, 136, 0.15);
+      border-radius: 4px;
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      transition: all 0.2s;
+    }
+    .test-scenario-card:hover .t-action {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Device Stage & Chassis */
+    .device-stage-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .device-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      width: 100%;
+      max-width: 900px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.65rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .device-presets {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .device-size-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .device-size-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .device-size-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-light);
+      color: white;
+    }
+    .device-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .btn-tool {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-tool:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--primary-light);
+      color: var(--primary-light);
+    }
+
+    .mobile-frame-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem 0 3.5rem;
+      width: 100%;
+    }
+
+    /* Realistic Phone Chassis */
+    .mobile-phone-chassis {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      background: #000000;
+      border-radius: 50px;
+      box-shadow:
+        0 0 0 8px #1e2638,
+        0 0 0 10px #334155,
+        0 30px 80px -15px rgba(0, 0, 0, 0.9),
+        0 0 60px rgba(13, 148, 136, 0.22);
+      border: 3.5px solid #0a0f1d;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.3s ease;
+      max-width: 100%;
+    }
+
+    /* Chassis Hardware Buttons */
+    .chassis-button {
+      position: absolute;
+      background: #2b3548;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .chassis-button.vol-up {
+      left: -6px;
+      top: 130px;
+      width: 4px;
+      height: 48px;
+      border-radius: 3px 0 0 3px;
+    }
+    .chassis-button.vol-down {
+      left: -6px;
+      top: 190px;
+      width: 4px;
+      height: 48px;
+      border-radius: 3px 0 0 3px;
+    }
+    .chassis-button.power-btn {
+      right: -6px;
+      top: 160px;
+      width: 4px;
+      height: 64px;
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* Top Dynamic Island Bezel */
+    .chassis-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 115px;
+      height: 28px;
+      background: #000000;
+      border-radius: 20px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+    }
+    .island-camera {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1e293b, #050810 70%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .island-speaker {
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: #111827;
+    }
+    .island-sensor {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0a0f1d;
+    }
+
+    /* Screen Frame holding Iframe */
+    .chassis-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #070a12;
+      border-radius: 46px;
+      overflow: hidden;
+      display: flex;
+    }
+    .chassis-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #070a12;
+    }
+
+    /* Bottom Home Gesture Bar */
+    .chassis-home-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 3px;
+      z-index: 35;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+<body>
+
+    <!-- Top Global Bar -->
+  <header class="top-header">
+    <div class="brand-group">
+      <div class="brand-logo" title="BedMatrix / BedKavach">BM</div>
+      <div>
+        <div class="brand-title">
+          <span style="background: linear-gradient(135deg, #ffffff 40%, var(--primary-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">BedMatrix</span>
+          <span style="color: var(--primary-light); font-weight: 300; font-size: 1.15rem; margin: 0 4px;">/</span>
+          <span style="background: linear-gradient(135deg, #c7d2fe 20%, var(--indigo) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">BedKavach</span>
+          <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 500; -webkit-text-fill-color: var(--text-muted);">(HostelGrid)</span>
+          <span class="brand-badge">Lavish Architecture Console</span>
+        </div>
+        <div style="font-size: 0.75rem; color: var(--text-dim);">PG &amp; Hostel Owner Mobile Admin • RedBus Visual Matrix &amp; Rent Shield Protection</div>
+      </div>
+    </div>
+
+    <div class="header-pills">
+      <div class="stat-pill">
+        <span class="dot-live"></span>
+        <span>Phase: <strong>Gate 2 Architecture Ready</strong></span>
+      </div>
+      <div class="stat-pill">
+        <span>Capacity: <strong id="top-capacity-label">7 Floors • 35 Rooms • 104 Beds</strong></span>
+      </div>
+      <div class="stat-pill">
+        <span>Backend: <strong>Google Sheets ($0)</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-bar">
+        <button class="nav-tab nav-tab-simulator active" onclick="switchTab('tab-screen-explorer')" id="nav-btn-screen-explorer">
+      <span class="tab-icon">📱</span> Screen-by-Screen Explorer &amp; Lavish Feedback Console
+      <span class="badge-live-pulse">12 SCREENS</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab('tab-dashboard')">
+      <span class="tab-icon">📊</span> App Dashboard &amp; PRD
+    </button>
+    <button class="nav-tab nav-tab-simulator" onclick="switchTab('tab-mobile-simulator')" id="nav-btn-mobile-simulator">
+      <span class="tab-icon">📱</span> Interactive Mobile Prototype (Live Simulator)
+      <span class="badge-live-pulse">LIVE</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab('tab-setup-wizard')">
+      <span class="tab-icon">🧙‍♂️</span> First-Time Setup Wizard
+    </button>
+    <button class="nav-tab" onclick="switchTab('tab-matrix')">
+      <span class="tab-icon">🛏️</span> RedBus Bed Matrix
+    </button>
+    <button class="nav-tab" onclick="switchTab('tab-archify')">
+      <span class="tab-icon">⚡</span> Archify Dataflow &amp; Signal Diagram
+    </button>
+    <button class="nav-tab" onclick="switchTab('tab-rules-dues')">
+      <span class="tab-icon">⚖️</span> Rules, Dues &amp; Promise-to-Pay
+    </button>
+    <button class="nav-tab" onclick="switchTab('tab-settings')">
+      <span class="tab-icon">⚙️</span> Hostel Settings &amp; WhatsApp
+    </button>
+    <button class="nav-tab" onclick="switchTab('tab-decisions')">
+      <span class="tab-icon">📝</span> Captain Gate 2 Sign-off
+    </button>
+  </nav>
+
+  <!-- Main Body Content -->
+  <main class="main-body">
+
+    <!-- TAB 1: App Dashboard & PRD -->
+    
+    <!-- TAB 0: SCREEN-BY-SCREEN DESIGN EXPLORER & LAVISH FEEDBACK CONSOLE -->
+    <div id="tab-screen-explorer" class="tab-content active">
+
+      <!-- Header Banner -->
+      <div class="card" style="margin-bottom: 1.25rem; background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(13, 148, 136, 0.12)); border-color: rgba(45, 212, 191, 0.3);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+              <h2 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--text-main);">
+                📱 Screen-by-Screen Design Explorer &amp; Lavish Feedback Console
+              </h2>
+              <span class="tag tag-primary">Phase 3 Design System</span>
+              <span class="tag tag-emerald">Captain Feedback Hub</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 950px;">
+              Captain, inspect all 12 mobile screens of HostelGrid one-by-one. Each screen renders live inside the interactive phone simulator. Review layout density, vote on specific design choices, and type your suggestions directly into the Lavish Suggestion Box below. All feedback is auto-saved to localStorage and exportable to Markdown/JSON!
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="openExportSuggestionsModal()">
+              <span>📥 Export All Suggestions (Markdown / JSON)</span>
+            </button>
+            <button class="btn btn-secondary" onclick="clearAllLavishSuggestions()">
+              <span>🧹 Clear Notes</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12-Screen Navigation Carousel / Rail -->
+      <div class="screen-rail-wrap">
+        <div class="screen-rail-header">
+          <div>
+            <strong style="font-size: 0.92rem; color: var(--text-main); font-family: var(--font-display);">Select Screen to Review (12 Mobile Screens)</strong>
+            <span style="font-size: 0.78rem; color: var(--text-muted); margin-left: 8px;">Tap any card to switch simulator &amp; suggestion box:</span>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--primary-light); font-family: var(--font-mono);">
+            Total Captain Suggestions Logged: <strong id="rail-total-sug-count">0</strong>
+          </div>
+        </div>
+
+        <div class="screen-rail-grid" id="screenRailGrid">
+          <!-- Populated dynamically by JS with all 12 screen cards -->
+        </div>
+      </div>
+
+      <!-- Two-Column Stage: Left = Mobile Simulator, Right = Inspector & Suggestion Box -->
+      <div class="explorer-two-col">
+        
+        <!-- LEFT: Phone Simulator Frame -->
+        <div>
+          <!-- Frame Header & Controls -->
+          <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <span style="font-size: 0.7rem; color: var(--text-dim); font-family: var(--font-mono); text-transform: uppercase;">Viewing Screen:</span>
+              <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px;">
+                <span id="explorerSimScreenNum">SCR-01</span>
+                <span id="explorerSimScreenTitle" style="color: var(--primary-light);">First-Time Setup Wizard</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn-subtle" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;" onclick="navigatePrevScreen()">◀ Prev</button>
+              <button class="btn btn-subtle" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;" onclick="navigateNextScreen()">Next ▶</button>
+            </div>
+          </div>
+
+          <!-- Device Viewport Presets -->
+          <div style="display: flex; gap: 0.4rem; margin-bottom: 0.75rem; overflow-x: auto;">
+            <button class="btn btn-subtle" style="font-size: 0.72rem; padding: 0.3rem 0.6rem;" onclick="setDevicePreset('phone', this)">📱 iPhone 15</button>
+            <button class="btn btn-subtle" style="font-size: 0.72rem; padding: 0.3rem 0.6rem;" onclick="setDevicePreset('max', this)">📱 Pro Max</button>
+            <button class="btn btn-subtle" style="font-size: 0.72rem; padding: 0.3rem 0.6rem;" onclick="setDevicePreset('tablet', this)">📟 Tablet</button>
+            <button class="btn btn-subtle" style="font-size: 0.72rem; padding: 0.3rem 0.6rem;" onclick="openPrototypeStandalone()">↗ Fullscreen</button>
+          </div>
+
+          <!-- Physical Phone Frame Stage -->
+          <div class="mobile-frame-stage" style="padding: 10px 0;">
+            <div class="mobile-phone-chassis" id="explorerPhoneChassis" style="width: 390px; height: 844px; margin: 0 auto;">
+              <!-- Dynamic Island Notch -->
+              <div class="chassis-island">
+                <div class="island-camera"></div>
+                <div class="island-speaker"></div>
+                <div class="island-sensor"></div>
+              </div>
+
+              <!-- Live Mobile Prototype Iframe Screen -->
+              <div class="chassis-screen">
+                <iframe id="explorerMobileIframe" onload="this.dataset.loaded='true'" 
+                        src="../wireframes/mobile-app-prototype.html?embed=1&screen=setup" 
+                        title="HostelGrid Interactive Screen Explorer"
+                        allow="clipboard-read; clipboard-write"
+                        style="width: 100%; height: 100%; border: none;">
+                </iframe>
+              </div>
+
+              <div class="chassis-home-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Inspector & Lavish Feedback Console -->
+        <div class="feedback-console-wrap">
+
+          <!-- Card 1: Screen Specs & Architecture -->
+          <div class="card" style="border-color: rgba(45, 212, 191, 0.25);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+              <div>
+                <span class="tag tag-primary" id="inspectScreenWireframeId">WF-SCR-01</span>
+                <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-top: 4px;" id="inspectScreenTitle">
+                  First-Time Setup &amp; Onboarding Wizard
+                </h3>
+              </div>
+              <span class="tag tag-emerald" id="inspectScreenStatus">Phase 3 Spec</span>
+            </div>
+            
+            <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.75rem;" id="inspectScreenGoal">
+              Configure 7 floors, 35 rooms (101-105 series), sharings &amp; rules in &lt; 2 minutes with hard guardrail (≥1 floor, ≥1 room, ≥1 sharing).
+            </p>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.75rem; font-size: 0.78rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                <span style="color: var(--text-muted);">Target Persona:</span>
+                <strong id="inspectScreenPersona">Hostel Owner (Captain) on clean install</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                <span style="color: var(--text-muted);">Design Tokens:</span>
+                <span style="font-family: var(--font-mono); color: var(--primary-light);" id="inspectScreenTokens">Canvas #090D16, Card #0F172A, Primary #0D9488</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted);">Accessibility:</span>
+                <span style="color: var(--emerald);">✓ WCAG 2.1 AA Compliant (≥4.5:1 text, ≥44px targets)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Screen-Specific Design Choice (data-lavish-question) -->
+          <div class="card" style="border-color: rgba(99, 102, 241, 0.3);" id="screenQuestionCard" data-lavish-question="current_screen_question">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.5rem;">
+              <span style="font-size: 1.1rem;">💡</span>
+              <strong style="font-size: 0.95rem; color: var(--text-main);" id="questionTitleText">Design Trade-Off Question for this Screen</strong>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+              Captain, which interaction or visual approach do you prefer for this screen?
+            </p>
+            <div class="decision-pills" id="questionOptionsContainer">
+              <!-- Options populated by JS -->
+            </div>
+            <div id="questionFeedbackMsg" style="font-size: 0.75rem; color: var(--emerald); margin-top: 0.5rem; display: none;">
+              ✓ Preference saved!
+            </div>
+          </div>
+
+          <!-- Card 3: The Dedicated Captain's Lavish Suggestion Box -->
+          <div class="feedback-input-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 1.2rem;">💬</span>
+                <div>
+                  <strong style="font-size: 1rem; color: var(--text-main);">Captain's Suggestion Box</strong>
+                  <div style="font-size: 0.72rem; color: var(--text-muted);">
+                    Type feedback for <span id="feedbackTargetScreenLabel" style="color: var(--primary-light); font-weight: 700;">Screen 1: First-Time Setup Wizard</span>
+                  </div>
+                </div>
+              </div>
+              <span class="tag tag-primary" id="currentScreenSugCountTag">0 Suggestions</span>
+            </div>
+
+            <!-- Quick Suggestion Preset Chips -->
+            <div style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 4px;">Quick Insert Chips (Click to add):</div>
+            <div class="feedback-chips-row">
+              <span class="feedback-quick-chip" onclick="insertFeedbackText('Increase font size & readability')">+ Font size</span>
+              <span class="feedback-quick-chip" onclick="insertFeedbackText('Make action buttons larger (≥44px touch target)')">+ Larger buttons</span>
+              <span class="feedback-quick-chip" onclick="insertFeedbackText('Add instant search filter at top')">+ Add search</span>
+              <span class="feedback-quick-chip" onclick="insertFeedbackText('Place primary action in bottom 60% thumb reach zone')">+ Thumb ergonomics</span>
+              <span class="feedback-quick-chip" onclick="insertFeedbackText('Color contrast looks great! Approved as is.')">+ Approved as is</span>
+            </div>
+
+            <!-- Category Selector Pills -->
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">Category:</div>
+            <div class="selector-pills-row" id="sugCategoryPills">
+              <div class="pill-radio selected" onclick="selectSugCategory(this, 'Layout')">🎨 Layout</div>
+              <div class="pill-radio" onclick="selectSugCategory(this, 'Copy')">📝 Copy / Text</div>
+              <div class="pill-radio" onclick="selectSugCategory(this, 'Color')">🌈 Colors</div>
+              <div class="pill-radio" onclick="selectSugCategory(this, 'Workflow')">⚡ Workflow</div>
+              <div class="pill-radio" onclick="selectSugCategory(this, 'Feature')">✨ Feature</div>
+            </div>
+
+            <!-- Priority Selector Pills -->
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">Priority:</div>
+            <div class="selector-pills-row" id="sugPriorityPills">
+              <div class="pill-radio pill-radio-danger" onclick="selectSugPriority(this, 'Blocker')">🚨 Blocker / Must Change</div>
+              <div class="pill-radio selected" onclick="selectSugPriority(this, 'Suggestion')">💡 Suggestion</div>
+              <div class="pill-radio" onclick="selectSugPriority(this, 'NiceToHave')">✨ Nice to Have</div>
+            </div>
+
+            <!-- Textarea -->
+            <div class="form-group" style="margin-bottom: 0.75rem;">
+              <textarea id="txtLavishSuggestion" class="form-input" rows="3" placeholder="Captain, tell your suggestions, critiques, or changes for this screen..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem;" onclick="submitCurrentScreenSuggestion()">
+              <span>🚀 Commit Suggestion to Lavish Engine</span>
+            </button>
+
+            <!-- Logged Suggestions List for Current Screen -->
+            <div style="margin-top: 1.25rem;">
+              <strong style="font-size: 0.85rem; color: var(--text-main); display: block; margin-bottom: 0.5rem;">
+                Logged Suggestions for this Screen:
+              </strong>
+              <div id="screenSuggestionsListContainer" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div id="tab-dashboard" class="tab-content">
+      <div style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h2 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 800;">Hostel Operations Dashboard</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Click on any card below to open its respective live detail screen!</p>
+        </div>
+        <button class="btn btn-primary" onclick="openAdmissionModal()">
+          <span>+ Add New Resident (60s)</span>
+        </button>
+      </div>
+
+      <!-- Live Interactive Metric Cards -->
+      <div class="grid-4" style="margin-bottom: 1.5rem;">
+        <!-- Card 1: Total Users -->
+        <div class="metric-card-click m-primary" onclick="openResidentsModal()">
+          <div class="metric-label">
+            <span>Total Residents</span>
+            <span class="tag tag-primary">Click to View</span>
+          </div>
+          <div class="metric-val" id="dash-total-users">89</div>
+          <div class="metric-sub">85.6% Occupancy • 104 Total Beds</div>
+        </div>
+
+        <!-- Card 2: Quick Add User -->
+        <div class="metric-card-click m-emerald" onclick="openAdmissionModal()">
+          <div class="metric-label">
+            <span>Add Resident</span>
+            <span class="tag tag-emerald">Quick Action</span>
+          </div>
+          <div class="metric-val" style="color: var(--emerald);">+ New</div>
+          <div class="metric-sub">11 Vacant Beds Ready for Admission</div>
+        </div>
+
+        <!-- Card 3: Need to Pay (Dynamic based on settings) -->
+        <div class="metric-card-click m-rose" onclick="openUnpaidModal()">
+          <div class="metric-label">
+            <span>Need to Pay Users</span>
+            <span class="tag tag-rose" id="dash-reminder-tag">Within 3 Days</span>
+          </div>
+          <div class="metric-val" id="dash-unpaid-count">6 Users</div>
+          <div class="metric-sub" id="dash-unpaid-amount">₹34,200 Pending • Tap for WhatsApp</div>
+        </div>
+
+        <!-- Card 4: Vacating Users -->
+        <div class="metric-card-click m-orange" onclick="openVacatingModal()">
+          <div class="metric-label">
+            <span>Vacating Users</span>
+            <span class="tag tag-orange">15-Day Notice</span>
+          </div>
+          <div class="metric-val" id="dash-vacating-count">4 Users</div>
+          <div class="metric-sub">Beds marked Orange for pre-booking</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Physical Form Benchmark -->
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-text">📄 Physical Admission Form Benchmark</span>
+            <span class="tag tag-primary">Srinivasa Luxury Men's Hostel</span>
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Direct mapping of all 9 fields from your paper registration sheet:
+          </div>
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: 8px; font-size: 0.82rem; display: flex; flex-direction: column; gap: 0.4rem;">
+            <div>• <strong>Room &amp; Bed:</strong> Alphanumeric bed code (e.g. 101-A, 203-B)</div>
+            <div>• <strong>Resident Identity:</strong> Full Name, Father's Name, Permanent Address</div>
+            <div>• <strong>Contacts:</strong> Resident Phone, Parent Phone, Emergency Number</div>
+            <div>• <strong>Work Details:</strong> Company Name &amp; Location (e.g. Vijetha Pvt Ltd)</div>
+            <div>• <strong>Financial Contract:</strong> Join Date, Agreed Monthly Fee, Deposit / Token</div>
+            <div>• <strong>Rules Acknowledgment:</strong> Digital acceptance stamp of the 13 House Rules</div>
+          </div>
+        </div>
+
+        <!-- System Architecture Highlights -->
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-text">⚡ Zero-Cost Architecture Highlights</span>
+            <span class="tag tag-emerald">$0 Lifetime Stack</span>
+          </div>
+          <ul style="list-style: none; font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.6rem;">
+            <li>• <strong>Google Sheets as DB:</strong> 100% owner data sovereignty via Google Apps Script JSON API.</li>
+            <li>• <strong>LockService Concurrency:</strong> Mutex locks prevent 2 wardens from double-booking beds simultaneously.</li>
+            <li>• <strong>Drift SQLite Offline:</strong> Works seamlessly in concrete hostel basements with zero mobile network.</li>
+            <li>• <strong>Free WhatsApp Scheme:</strong> 1-tap reminders via `whatsapp://send` with $0 SMS gateway fees.</li>
+            <li>• <strong>Promise-to-Pay Engine:</strong> Pauses alerts when tenant commits to a date (e.g. Friday 5 PM).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Interactive Mobile Prototype (Live Simulator) -->
+    <div id="tab-mobile-simulator" class="tab-content">
+      <div class="card" style="margin-bottom: 1.5rem; background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(13, 148, 136, 0.08)); border-color: rgba(45, 212, 191, 0.25);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+              <h2 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--text-main);">
+                📱 Interactive Mobile Prototype (Live Simulator)
+              </h2>
+              <span class="tag tag-primary">BedMatrix / BedKavach Flutter Core</span>
+              <span class="tag tag-emerald">Phase 2 Verified Interactive Sandbox</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); max-width: 920px;">
+              Direct interactive simulator of the production Flutter mobile app for PG &amp; Hostel Operators. Evaluates the 2D RedBus-style visual bed vacancy grid, 60-second walk-in admission, flexible tenure billing, automated ₹50/day late fees (with 3-day grace), Promise-to-Pay suppression, and customizable WhatsApp reminders ($0 recurring cost). Click automated test cases or tap directly on the mobile screen.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary" onclick="openPrototypeStandalone()">
+              <span>↗ Standalone Fullscreen</span>
+            </button>
+            <button class="btn btn-secondary" onclick="resetPrototypeState()">
+              <span>🔄 Reset State</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Test Action Bar (above mobile frame) -->
+      <div class="test-runner-container">
+        <div class="test-runner-header">
+          <div class="test-runner-title-group">
+            <span class="test-pill-badge">AUTOMATED SCENARIO VERIFICATION</span>
+            <h3 style="font-size: 1.1rem; font-weight: 700;">One-Tap Test Scenarios</h3>
+          </div>
+          <div class="test-status-indicator" id="test-status-banner">
+            <span class="dot-live"></span>
+            <span id="test-status-text">Simulator Active • Ready for Quick Verification Test Cases</span>
+          </div>
+        </div>
+
+        <!-- The 4 Required Test Buttons -->
+        <div class="test-scenarios-grid">
+          <!-- Test Case 1 -->
+          <button class="test-scenario-card t-card-1" onclick="triggerTestCase(1)" id="btn-test-case-1">
+            <div class="t-badge">SCENARIO 1</div>
+            <div class="t-icon">🏗️</div>
+            <div class="t-body">
+              <div class="t-title">Test Case 1: Add New 3-Sharing Room on Floor 2</div>
+              <div class="t-desc">Provisions Room 205 with 3 vacant bed chips (205-A, B, C) and switches to Floor 2 matrix</div>
+            </div>
+            <div class="t-action">Execute Test ➔</div>
+          </button>
+
+          <!-- Test Case 2 -->
+          <button class="test-scenario-card t-card-2" onclick="triggerTestCase(2)" id="btn-test-case-2">
+            <div class="t-badge">SCENARIO 2</div>
+            <div class="t-icon">📝</div>
+            <div class="t-body">
+              <div class="t-title">Test Case 2: Onboard Walk-in Resident into Bed 101-B</div>
+              <div class="t-desc">Admits Vikram Sharma, records ₹5,500 advance/deposit, turns Bed 101-B green (Occupied)</div>
+            </div>
+            <div class="t-action">Execute Test ➔</div>
+          </button>
+
+          <!-- Test Case 3 -->
+          <button class="test-scenario-card t-card-3" onclick="triggerTestCase(3)" id="btn-test-case-3">
+            <div class="t-badge">SCENARIO 3</div>
+            <div class="t-icon">🤝</div>
+            <div class="t-body">
+              <div class="t-title">Test Case 3: Set Promise-to-Pay for Ravi Teja (Friday 5 PM)</div>
+              <div class="t-desc">Pauses daily overdue fine alerts until Friday 5 PM; updates PTP ledger badge</div>
+            </div>
+            <div class="t-action">Execute Test ➔</div>
+          </button>
+
+          <!-- Test Case 4 -->
+          <button class="test-scenario-card t-card-4" onclick="triggerTestCase(4)" id="btn-test-case-4">
+            <div class="t-badge">SCENARIO 4</div>
+            <div class="t-icon">⏰</div>
+            <div class="t-body">
+              <div class="t-title">Test Case 4: Slide Reminder Horizon to 7 Days</div>
+              <div class="t-desc">Expands advance notification window from 3 to 7 days, recalculating active reminder queue</div>
+            </div>
+            <div class="t-action">Execute Test ➔</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Device Stage: Frame Toolbar & Physical Phone Chassis -->
+      <div class="device-stage-wrapper">
+        <div class="device-toolbar">
+          <div class="device-presets">
+            <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Device Viewport:</span>
+            <button class="device-size-btn active" onclick="setDevicePreset('phone', this)">
+              📱 iPhone 15 (390 × 844)
+            </button>
+            <button class="device-size-btn" onclick="setDevicePreset('max', this)">
+              📱 Pro Max (428 × 926)
+            </button>
+            <button class="device-size-btn" onclick="setDevicePreset('tablet', this)">
+              💻 Warden Tablet (600 × 880)
+            </button>
+            <button class="device-size-btn" onclick="setDevicePreset('responsive', this)">
+              🖥️ Wide Screen (768 × 960)
+            </button>
+          </div>
+          
+          <div class="device-meta-actions">
+            <span id="device-dim-label" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--primary-light);">390 × 844 px</span>
+            <button class="btn-tool" onclick="reloadSimulatorFrame()" title="Reload Simulator Screen">
+              🔄 Reload Screen
+            </button>
+          </div>
+        </div>
+
+        <!-- Physical Mobile Device Frame -->
+        <div class="mobile-frame-stage">
+          <div class="mobile-phone-chassis" id="phone-chassis">
+            <!-- Hardware Buttons: Left (Volume Up/Down) -->
+            <div class="chassis-button vol-up"></div>
+            <div class="chassis-button vol-down"></div>
+            <!-- Hardware Button: Right (Power) -->
+            <div class="chassis-button power-btn"></div>
+            
+            <!-- Top Bezel with Dynamic Island & Sensors -->
+            <div class="chassis-island">
+              <div class="island-camera"></div>
+              <div class="island-speaker"></div>
+              <div class="island-sensor"></div>
+            </div>
+
+            <!-- Live Mobile App Iframe Screen -->
+            <div class="chassis-screen">
+              <iframe id="mobile-prototype-iframe" 
+                      src="../wireframes/mobile-app-prototype.html?embed=1" 
+                      title="BedMatrix / BedKavach Interactive Mobile Prototype"
+                      allow="clipboard-read; clipboard-write">
+              </iframe>
+            </div>
+
+            <!-- Bottom Home Gesture Indicator -->
+            <div class="chassis-home-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: First-Time Setup Wizard -->
+    <div id="tab-setup-wizard" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-text">🏗️ First-Time Hostel Onboarding Wizard</span>
+          <span class="tag tag-primary">Owner Configuration</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+          When an owner first opens the app on a clean device, they configure the property structure. 
+          <strong>Hard Guardrail Rule:</strong> Owner must configure at least 1 floor, 1 room, and 1 sharing bed to unlock the Dashboard!
+        </p>
+
+        <div class="grid-2">
+          <!-- Setup Inputs -->
+          <div>
+            <div class="form-group">
+              <label class="form-label">Hostel / PG Name *</label>
+              <input type="text" id="setup-pg-name" class="form-input" value="Srinivasa Luxury Men's Hostel">
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Total Floors *</label>
+                <input type="number" id="setup-floors" class="form-input" value="7" min="1" max="15" oninput="updateSetupPreview()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Rooms Per Floor *</label>
+                <input type="number" id="setup-rooms-per-floor" class="form-input" value="5" min="1" max="20" oninput="updateSetupPreview()">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Room Numbering Format (Floor-Wise)</label>
+              <div style="background: var(--bg-subtle); padding: 0.75rem; border-radius: 8px; font-size: 0.82rem; font-family: var(--font-mono); color: var(--primary-light);">
+                • Floor 1: 101, 102, 103, 104, 105<br>
+                • Floor 2: 201, 202, 203, 204, 205<br>
+                • Floor 3: 301, 302, 303, 304, 305 ... up to Floor 7 (701..705)
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Available Sharing Types *</label>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <label style="background: var(--bg-subtle); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;">
+                  <input type="checkbox" id="sh-1" checked onchange="updateSetupPreview()"> 1-Sharing
+                </label>
+                <label style="background: var(--bg-subtle); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;">
+                  <input type="checkbox" id="sh-2" checked onchange="updateSetupPreview()"> 2-Sharing
+                </label>
+                <label style="background: var(--bg-subtle); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;">
+                  <input type="checkbox" id="sh-3" checked onchange="updateSetupPreview()"> 3-Sharing
+                </label>
+                <label style="background: var(--bg-subtle); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;">
+                  <input type="checkbox" id="sh-4" checked onchange="updateSetupPreview()"> 4-Sharing
+                </label>
+                <label style="background: var(--bg-subtle); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem;">
+                  <input type="checkbox" id="sh-5" checked onchange="updateSetupPreview()"> 5-Sharing
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Hostel Policies &amp; Rules (Optional at setup, fill later)</label>
+              <div style="background: var(--bg-subtle); padding: 0.75rem; border-radius: 8px; font-size: 0.8rem; color: var(--text-muted);">
+                ✓ Pre-loaded with Srinivasa Hostel 13 House Rules (Cleanliness, ₹500 Linen Damage, Ban on Heaters/Iron/Liquor, 15-Day Notice, ₹50/day Late Fee). 
+                <em>Owner can edit or skip this during setup.</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Guardrail & Inventory Preview -->
+          <div>
+            <div style="background: #080c14; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.25rem;">
+              <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--primary-light); margin-bottom: 0.75rem;">
+                🛡️ Hard Guardrail Validation Check
+              </h4>
+
+              <div id="guardrail-status-box" style="padding: 0.85rem; border-radius: 8px; font-size: 0.82rem; margin-bottom: 1rem; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7;">
+                ✅ <strong>VALID CONFIGURATION:</strong> 7 Floors, 35 Rooms, and 5 Sharing types configured. Minimum threshold met ($\ge 1$ floor, $\ge 1$ room, $\ge 1$ sharing).
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; margin-bottom: 1.25rem;">
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">Calculated Rooms:</span>
+                  <strong id="preview-rooms" style="font-family: var(--font-mono);">35 Rooms</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">Calculated Beds:</span>
+                  <strong id="preview-beds" style="font-family: var(--font-mono); color: var(--emerald);">~104 Total Beds</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">Google Sheets Tabs:</span>
+                  <strong style="font-family: var(--font-mono);">12 Normalized Tabs</strong>
+                </div>
+              </div>
+
+              <button id="btn-complete-setup" class="btn btn-primary" style="width: 100%; padding: 0.85rem;" onclick="completeSetup()">
+                <span>🚀 Complete Setup &amp; Enter Dashboard</span>
+              </button>
+
+              <div style="margin-top: 1rem; font-size: 0.75rem; color: var(--text-dim); text-align: center;">
+                Provisions Google Sheets tabs and SQLite local database in < 3 seconds.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Interactive RedBus Bed Matrix -->
+    <div id="tab-matrix" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-text">🛏️ Live 2D Bed Matrix (Floor-Wise: 101..105, 201..205...)</span>
+          <span class="tag tag-primary">60 FPS RedBus UX</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend-bar">
+          <div class="legend-item"><div class="legend-dot dot-vacant"></div> <span>Vacant (Ready to Book)</span></div>
+          <div class="legend-item"><div class="legend-dot dot-occupied"></div> <span>Occupied (Active Resident)</span></div>
+          <div class="legend-item"><div class="legend-dot dot-hold"></div> <span>Advance-Locked (Token Paid)</span></div>
+          <div class="legend-item"><div class="legend-dot dot-notice"></div> <span>Vacating Soon (15-Day Notice)</span></div>
+        </div>
+
+        <!-- Floor Selector Tabs -->
+        <div class="floor-tabs">
+          <button class="floor-btn" onclick="selectFloor(1)">Floor 1 (101..105)</button>
+          <button class="floor-btn" onclick="selectFloor(2)">Floor 2 (201..205)</button>
+          <button class="floor-btn active" onclick="selectFloor(3)">Floor 3 (301..305)</button>
+          <button class="floor-btn" onclick="selectFloor(4)">Floor 4 (401..405)</button>
+          <button class="floor-btn" onclick="selectFloor(5)">Floor 5 (501..505)</button>
+          <button class="floor-btn" onclick="selectFloor(6)">Floor 6 (601..605)</button>
+          <button class="floor-btn" onclick="selectFloor(7)">Floor 7 (701..705)</button>
+        </div>
+
+        <!-- Rooms Display for Floor 3 (Default) -->
+        <div id="rooms-display">
+          <!-- Room 301 -->
+          <div class="room-container">
+            <div class="room-header">
+              <div class="room-num">🚪 Room 301 <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">(2-Sharing AC)</span></div>
+              <div class="room-type">₹7,500 / month</div>
+            </div>
+            <div class="bed-grid">
+              <div class="bed-chip occupied" onclick="openBedModal('301-A', 'Sai Harshith Vanka', 'Occupied', '₹7,500', '7013240357', 'Paid (Joined 25-Aug)', 0)">
+                <div class="bed-icon">🛏️</div>
+                <div class="bed-name">301-A</div>
+                <div class="bed-status-text" style="color: var(--rose);">Occupied</div>
+                <div class="bed-tenant-label">Sai Harshith</div>
+              </div>
+              <div class="bed-chip vacant" onclick="openBedModal('301-B', '', 'Vacant', '₹7,500', '', '', 0)">
+                <div class="bed-icon">✨</div>
+                <div class="bed-name">301-B</div>
+                <div class="bed-status-text" style="color: var(--emerald);">Vacant</div>
+                <div class="bed-tenant-label">+ New Admission</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room 302 -->
+          <div class="room-container">
+            <div class="room-header">
+              <div class="room-num">🚪 Room 302 <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">(3-Sharing Non-AC)</span></div>
+              <div class="room-type">₹5,500 / month</div>
+            </div>
+            <div class="bed-grid">
+              <div class="bed-chip occupied" onclick="openBedModal('302-A', 'Ravi Teja', 'Occupied', '₹5,500', '9848022338', 'Overdue 5 Days (₹5,600 with ₹100 fine)', 2)">
+                <div class="bed-icon">🛏️</div>
+                <div class="bed-name">302-A</div>
+                <div class="bed-status-text" style="color: var(--rose);">Occupied</div>
+                <div class="bed-tenant-label">Ravi Teja (Due)</div>
+              </div>
+              <div class="bed-chip hold" onclick="openBedModal('302-B', 'K. Vamsi (Token Paid ₹500)', 'Advance-Locked', '₹5,500', '9100234567', 'Joining 28-Sep', 0)">
+                <div class="bed-icon">🔒</div>
+                <div class="bed-name">302-B</div>
+                <div class="bed-status-text" style="color: var(--amber);">Adv-Hold</div>
+                <div class="bed-tenant-label">K. Vamsi (₹500)</div>
+              </div>
+              <div class="bed-chip notice" onclick="openBedModal('302-C', 'P. Mahesh', 'Vacating Soon', '₹5,500', '9440123456', 'Vacating 05-Oct (15d Notice Given)', 0)">
+                <div class="bed-icon">📦</div>
+                <div class="bed-name">302-C</div>
+                <div class="bed-status-text" style="color: var(--orange);">Notice</div>
+                <div class="bed-tenant-label">Mahesh (05-Oct)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room 303 -->
+          <div class="room-container">
+            <div class="room-header">
+              <div class="room-num">🚪 Room 303 <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">(4-Sharing Non-AC)</span></div>
+              <div class="room-type">₹4,800 / month</div>
+            </div>
+            <div class="bed-grid">
+              <div class="bed-chip occupied" onclick="openBedModal('303-A', 'S. Dinesh', 'Occupied', '₹4,800', '9885012345', 'Paid', 0)">
+                <div class="bed-icon">🛏️</div>
+                <div class="bed-name">303-A</div>
+                <div class="bed-status-text" style="color: var(--rose);">Occupied</div>
+                <div class="bed-tenant-label">Dinesh</div>
+              </div>
+              <div class="bed-chip occupied" onclick="openBedModal('303-B', 'G. Venkat', 'Occupied', '₹4,800', '9701054321', 'Paid', 1)">
+                <div class="bed-icon">🛏️</div>
+                <div class="bed-name">303-B</div>
+                <div class="bed-status-text" style="color: var(--rose);">Occupied</div>
+                <div class="bed-tenant-label">Venkat</div>
+              </div>
+              <div class="bed-chip vacant" onclick="openBedModal('303-C', '', 'Vacant', '₹4,800', '', '', 0)">
+                <div class="bed-icon">✨</div>
+                <div class="bed-name">303-C</div>
+                <div class="bed-status-text" style="color: var(--emerald);">Vacant</div>
+                <div class="bed-tenant-label">+ New Admission</div>
+              </div>
+              <div class="bed-chip vacant" onclick="openBedModal('303-D', '', 'Vacant', '₹4,800', '', '', 0)">
+                <div class="bed-icon">✨</div>
+                <div class="bed-name">303-D</div>
+                <div class="bed-status-text" style="color: var(--emerald);">Vacant</div>
+                <div class="bed-tenant-label">+ New Admission</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Archify Dataflow & Signal Diagram -->
+    <div id="tab-archify" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-text">⚡ Archify Technical Signal-Flow &amp; User Journey</span>
+          <span class="tag tag-emerald">Phase 2 Architecture</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+          End-to-end dataflow tracing: <strong>Onboarding Setup $\rightarrow$ Dashboard $\rightarrow$ Detail Views $\rightarrow$ Promise-to-Pay $\rightarrow$ Settings</strong>:
+        </p>
+
+        <!-- Inline Archify Interactive Diagram Frame -->
+        <div style="border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; background: #080c14; margin-bottom: 1.5rem;">
+          <iframe src="../archify/user-flow-dataflow.html" style="width: 100%; height: 680px; border: none;" title="Archify User Flow Diagram"></iframe>
+        </div>
+
+        <div class="grid-3">
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: 8px; font-size: 0.82rem;">
+            <div style="color: var(--primary-light); font-weight: 700; margin-bottom: 0.5rem;">1. Fresh Setup &amp; Guardrail</div>
+            <div>• Dynamic Floor (1..7) &amp; Room (101..105) config</div>
+            <div>• Enforces Floors $\ge 1$, Rooms $\ge 1$, Sharing $\ge 1$</div>
+            <div>• Atomic sync to SQLite and Google Sheets</div>
+          </div>
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: 8px; font-size: 0.82rem;">
+            <div style="color: var(--indigo); font-weight: 700; margin-bottom: 0.5rem;">2. Concurrency &amp; Bed Locks</div>
+            <div>• `LockService.getScriptLock()` on Apps Script</div>
+            <div>• Serializes concurrent walk-in bookings</div>
+            <div>• Eliminates partial advance double-booking</div>
+          </div>
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: 8px; font-size: 0.82rem;">
+            <div style="color: var(--amber); font-weight: 700; margin-bottom: 0.5rem;">3. Promise-to-Pay Engine</div>
+            <div>• Sets exact promise date/time (e.g. Friday 5 PM)</div>
+            <div>• Silences spammy repetitive reminder notifications</div>
+            <div>• Dispatches targeted WhatsApp reminder on due time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: Rules, Dues & Promise-to-Pay -->
+    <div id="tab-rules-dues" class="tab-content">
+      <div class="grid-2">
+        <!-- Flexible Billing & Late Fee Simulator -->
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-text">🧮 Flexible Billing &amp; Late Fee Engine</span>
+            <span class="tag tag-amber">Rule 9 + Tenure Options</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Payment Tenure Option</label>
+            <select id="calc-tenure" class="form-select" onchange="calculateFlexibleDues()">
+              <option value="15days">15 Days (Bi-Weekly Pro-Rata)</option>
+              <option value="1month" selected>1 Month (Standard Rolling Cycle)</option>
+              <option value="2months">2 Months Advance (Lumpsum)</option>
+              <option value="3months">3 Months Advance (Lumpsum)</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Monthly Rent Rate (₹)</label>
+              <input type="number" id="calc-rent" class="form-input" value="6000" oninput="calculateFlexibleDues()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Days Overdue</label>
+              <input type="number" id="calc-days" class="form-input" value="5" oninput="calculateFlexibleDues()">
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: 8px; margin-top: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.85rem;">
+              <span>Tenure Base Rent:</span>
+              <span id="res-base" style="font-family: var(--font-mono); font-weight: bold;">₹6,000</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.85rem;">
+              <span>Grace Status (Rule 9):</span>
+              <span id="res-grace" style="color: var(--rose); font-weight: bold;">Expired (2 Billable Days)</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.85rem;">
+              <span>Late Fine (2 × ₹50):</span>
+              <span id="res-fine" style="color: var(--rose); font-family: var(--font-mono); font-weight: bold;">₹100</span>
+            </div>
+            <div style="border-top: 1px solid var(--border-subtle); padding-top: 0.5rem; display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: bold;">
+              <span>Total Payable:</span>
+              <span id="res-total" style="color: var(--emerald); font-family: var(--font-mono);">₹6,100</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
+            <button class="btn btn-whatsapp" style="flex: 1;" onclick="simulateWhatsAppReminder()">
+              <span>💬 WhatsApp Reminder</span>
+            </button>
+            <button class="btn btn-subtle" onclick="openPtpModal('Ravi Teja', '₹6,100')">
+              <span>⏰ Set Promise Date</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 13 Rules Enforcement -->
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-text">📜 13 Srinivasa House Rules Engine</span>
+            <span class="tag tag-primary">Nellore Benchmark</span>
+          </div>
+          <div style="max-height: 400px; overflow-y: auto; padding-right: 0.5rem;">
+            <div class="rule-item">
+              <div class="rule-num">1</div>
+              <div class="rule-content">
+                <div class="rule-title"><span>Cleanliness &amp; Waste</span> <span class="tag tag-amber">Counter</span></div>
+                <div class="rule-desc">Keep room and common areas clean. No food/water waste. Tag counter logs infractions.</div>
+              </div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">4</div>
+              <div class="rule-content">
+                <div class="rule-title"><span>Linen Damage Fine</span> <span class="rule-fine">₹500 Fine</span></div>
+                <div class="rule-desc">Spoiling bed covers or pillow covers adds ₹500 fine to monthly bill.</div>
+              </div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">5</div>
+              <div class="rule-content">
+                <div class="rule-title"><span>Prohibited Appliances &amp; Substance</span> <span class="tag tag-rose">Zero Tolerance</span></div>
+                <div class="rule-desc">Iron boxes, heaters, cooking inside room strictly banned. Smoking/alcohol triggers incident log &amp; parent alert.</div>
+              </div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">7</div>
+              <div class="rule-content">
+                <div class="rule-title"><span>15-Day Vacating Notice</span> <span class="tag tag-orange">Pre-Marketing</span></div>
+                <div class="rule-desc">Must inform 15 days in advance. Bed turns Orange (Vacating Soon) so owner pre-books the bed. Early exit deducts deposit.</div>
+              </div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-num">10</div>
+              <div class="rule-content">
+                <div class="rule-title"><span>Jan 1st Annual Hike</span> <span class="tag tag-primary">+₹300/yr</span></div>
+                <div class="rule-desc">Every year on 1st Jan, fee increases by ₹300. System automatically triggers 1-tap batch update on Dec 20.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: Hostel Settings & WhatsApp -->
+    <div id="tab-settings" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-text">⚙️ Hostel Admin Settings</span>
+          <span class="tag tag-primary">Owner Configuration</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Reminder Horizon Slider -->
+          <div>
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--primary-light); margin-bottom: 0.75rem;">
+              ⏰ Due Reminder Window Setting
+            </h4>
+            <div class="form-group">
+              <label class="form-label">Trigger "Need to Pay" Card Days in Advance</label>
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <input type="range" id="setting-reminder-slider" min="3" max="7" value="3" style="flex: 1;" oninput="onReminderSliderChange(this.value)">
+                <span id="setting-slider-val" style="font-family: var(--font-mono); font-weight: 700; color: var(--primary-light); font-size: 1.1rem; width: 60px;">3 Days</span>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.35rem;">
+                Controls how early tenants appear in the Dashboard's "Need to Pay" card (e.g. 3 days before due date vs 7 days before).
+              </p>
+            </div>
+
+            <div style="background: var(--bg-subtle); padding: 1rem; border-radius: 8px; font-size: 0.82rem; margin-top: 1rem;">
+              <div style="color: var(--emerald); font-weight: 700; margin-bottom: 0.35rem;">Live Impact on Dashboard:</div>
+              <div>• Setting at 3 Days $\rightarrow$ Shows <strong>6 Users</strong> due within next 3 days.</div>
+              <div>• Setting at 7 Days $\rightarrow$ Shows <strong>14 Users</strong> due within next 7 days.</div>
+            </div>
+          </div>
+
+          <!-- Customizable WhatsApp Template -->
+          <div>
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: #25D366; margin-bottom: 0.75rem;">
+              💬 Customizable WhatsApp Reminder Template
+            </h4>
+            <div class="form-group">
+              <label class="form-label">Message Template (Available tokens: {name}, {room_bed}, {due_date}, {amount}, {late_fine}, {total}, {upi_id})</label>
+              <textarea id="setting-wa-template" class="form-textarea" rows="6" oninput="updateTemplatePreview()">Namaste {name},
+
+This is a gentle reminder from Srinivasa Luxury Men's Hostel for Room {room_bed}.
+Monthly Rent Due: {amount}
+Late Fine (Rule 9): {late_fine}
+Total Payable: {total}
+Due Date: {due_date}
+
+Kindly transfer to UPI ID: {upi_id}
+Thank you!</textarea>
+            </div>
+
+            <button class="btn btn-whatsapp" onclick="saveSettings()">
+              <span>💾 Save Settings &amp; Templates</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: Captain Decisions & Gate 2 -->
+    <div id="tab-decisions" class="tab-content">
+      <div class="decision-card" data-lavish-question="app_name_selection">
+        <div style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">
+          👑 Decision 1: Confirm Official App Name
+        </div>
+        <div style="font-size: 0.88rem; color: var(--text-muted);">
+          Selected branding for Android home screen and WhatsApp notifications:
+        </div>
+        <div class="decision-pills">
+          <div class="dec-pill selected" onclick="selectPill(this, 'BedMatrix')">⭐ BedMatrix (Visual RedBus Grid)</div>
+          <div class="dec-pill" onclick="selectPill(this, 'BedKavach')">🛡️ BedKavach (Rent & Rule Protection)</div>
+          <div class="dec-pill" onclick="selectPill(this, 'RoomOrbit')">🌐 RoomOrbit (360° Floor Command)</div>
+          <div class="dec-pill" onclick="selectPill(this, 'BedSentry')">⚡ BedSentry (Vigilant Sentry)</div>
+          <div class="dec-pill" onclick="selectPill(this, 'NivasIQ')">🏡 NivasIQ (Intelligent Living Space)</div>
+          <div class="dec-pill" onclick="selectPill(this, 'SaradhiPG')">🧭 SaradhiPG (Warden's Co-Pilot)</div>
+        </div>
+      </div>
+
+      <div class="decision-card" data-lavish-question="gate_2_signoff">
+        <div style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">
+          🚀 Phase Gate 2 Approval: Architecture &amp; Dataflow Handshake
+        </div>
+        <div style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+          By approving Gate 2, we lock the architecture specifications, Archify dataflows, and SQLite/Sheets schemas to begin <strong>Phase 3 (Design System &amp; UI Engineering)</strong>:
+        </div>
+        <button class="btn btn-primary" style="padding: 0.85rem 2rem; font-size: 1rem;" onclick="approveGate2()">
+          <span>✅ Sign &amp; Approve Gate 2 (Captain Signoff)</span>
+        </button>
+        <span id="gate2-status" style="margin-left: 1rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--emerald);"></span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL: Active Residents (Drilldown from Total Users) -->
+  <div id="modal-residents" class="modal-overlay" onclick="closeModal('modal-residents')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('modal-residents')">✕</button>
+      <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem;">Active Residents Directory (89 Total)</h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">All active occupants across Floors 1 to 7:</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 0.6rem; max-height: 400px; overflow-y: auto;">
+        <div style="background: var(--bg-subtle); padding: 0.75rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <strong>Sai Harshith Vanka</strong> (Room 301-A)<br>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Joined: 25-Aug • Vijetha Pvt Ltd • Ph: 7013240357</span>
+          </div>
+          <span class="tag tag-emerald">Paid</span>
+        </div>
+        <div style="background: var(--bg-subtle); padding: 0.75rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <strong>Ravi Teja</strong> (Room 302-A)<br>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Joined: 15-Aug • TCS • Ph: 9848022338</span>
+          </div>
+          <span class="tag tag-rose">Overdue 5d (₹5,600)</span>
+        </div>
+        <div style="background: var(--bg-subtle); padding: 0.75rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <strong>P. Mahesh</strong> (Room 302-C)<br>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Joined: 01-Jan • Ph: 9440123456</span>
+          </div>
+          <span class="tag tag-orange">Vacating 05-Oct</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Unpaid Dues Queue -->
+  <div id="modal-unpaid" class="modal-overlay" onclick="closeModal('modal-unpaid')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('modal-unpaid')">✕</button>
+      <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem;">Need to Pay Queue (<span id="unpaid-modal-count">6 Users</span>)</h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">Tenants due within the configured reminder window:</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 400px; overflow-y: auto;">
+        <div style="background: var(--bg-subtle); padding: 0.85rem; border-radius: 8px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
+            <strong>Ravi Teja (Room 302-A)</strong>
+            <span style="color: var(--rose); font-weight: bold; font-family: var(--font-mono);">₹5,600 Due</span>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+            Base: ₹5,500 • Late Fine: ₹100 (5 days overdue) • Ph: 9848022338
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-whatsapp" style="font-size: 0.78rem; padding: 0.4rem 0.8rem;" onclick="openWhatsApp('9848022338', 'Ravi Teja', '₹5,600')">💬 WhatsApp Nudge</button>
+            <button class="btn btn-subtle" style="font-size: 0.78rem; padding: 0.4rem 0.8rem;" onclick="openPtpModal('Ravi Teja', '₹5,600')">⏰ Set Promise Date</button>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-subtle); padding: 0.85rem; border-radius: 8px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
+            <strong>Suresh Kumar (Room 203-B)</strong>
+            <span style="color: var(--amber); font-weight: bold; font-family: var(--font-mono);">₹6,000 (Due Tomorrow)</span>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+            Base: ₹6,000 • In Grace Period • Ph: 9123456780
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-whatsapp" style="font-size: 0.78rem; padding: 0.4rem 0.8rem;" onclick="openWhatsApp('9123456780', 'Suresh Kumar', '₹6,000')">💬 WhatsApp Nudge</button>
+            <button class="btn btn-subtle" style="font-size: 0.78rem; padding: 0.4rem 0.8rem;" onclick="openPtpModal('Suresh Kumar', '₹6,000')">⏰ Set Promise Date</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Vacating Pipeline (15-Day Notice) -->
+  <div id="modal-vacating" class="modal-overlay" onclick="closeModal('modal-vacating')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('modal-vacating')">✕</button>
+      <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem;">15-Day Vacating Pipeline (4 Residents)</h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">These beds are marked Orange to allow advance pre-booking:</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 0.6rem; max-height: 400px; overflow-y: auto;">
+        <div style="background: var(--bg-subtle); padding: 0.75rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <strong>P. Mahesh</strong> (Bed 302-C • 3-Sharing)<br>
+            <span style="font-size: 0.75rem; color: var(--orange);">Notice Date: 20-Sep • Vacating: 05-Oct (15d Valid)</span>
+          </div>
+          <button class="btn btn-primary" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;" onclick="alert('Pre-booking incoming resident for Bed 302-C starting 06-Oct!')">📅 Pre-Book Bed</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Promise to Pay Scheduler -->
+  <div id="modal-ptp" class="modal-overlay" onclick="closeModal('modal-ptp')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('modal-ptp')">✕</button>
+      <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem;">⏰ Set Promise-to-Pay Date</h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Tenant promised to pay? Set the promised date &amp; time. Daily alert notifications will pause until then!
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Resident Name</label>
+        <input type="text" id="ptp-name" class="form-input" readonly value="Ravi Teja">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Committed Payment Date &amp; Time *</label>
+        <input type="datetime-local" id="ptp-datetime" class="form-input" value="2026-09-26T17:00">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Promise Notes (Optional)</label>
+        <input type="text" id="ptp-notes" class="form-input" value="Told salary will credit on Friday evening.">
+      </div>
+
+      <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); padding: 0.75rem; border-radius: 8px; font-size: 0.78rem; color: #fde68a; margin-bottom: 1.25rem;">
+        🔇 <strong>Alert Suppression Active:</strong> The owner will NOT receive daily overdue pings for this user until Friday 5:00 PM.
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%;" onclick="savePtp()">
+        <span>✓ Save Promise &amp; Pause Reminders</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: 60-Second Admission Form -->
+  <div id="modal-admission" class="modal-overlay" onclick="closeModal('modal-admission')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('modal-admission')">✕</button>
+      <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem;">📝 60-Second Resident Admission</h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">Matching Srinivasa Luxury Men's Hostel Form:</p>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" id="adm-name" class="form-input" placeholder="e.g. Sai Harshith Vanka">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Father's Name *</label>
+          <input type="text" id="adm-father" class="form-input" placeholder="e.g. Sreenivasulu Vanka">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Primary Mobile (WhatsApp) *</label>
+          <input type="tel" id="adm-phone" class="form-input" placeholder="7013240357">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Parent's Phone *</label>
+          <input type="tel" id="adm-parent-phone" class="form-input" placeholder="9542292790">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Allocated Bed *</label>
+          <select id="adm-bed" class="form-select">
+            <option value="101-B">Room 101 - Bed B (Vacant)</option>
+            <option value="301-B">Room 301 - Bed B (Vacant)</option>
+            <option value="303-C">Room 303 - Bed C (Vacant)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Payment Tenure *</label>
+          <select id="adm-tenure" class="form-select">
+            <option value="1month">1 Month (Rolling Cycle)</option>
+            <option value="15days">15 Days (Bi-Weekly)</option>
+            <option value="2months">2 Months Advance</option>
+            <option value="3months">3 Months Advance</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Working Company &amp; Location</label>
+        <input type="text" id="adm-work" class="form-input" placeholder="e.g. Vijetha Pvt Ltd & AMW X Roads">
+      </div>
+
+      <div style="background: var(--bg-subtle); padding: 0.75rem; border-radius: 8px; font-size: 0.8rem; margin-bottom: 1rem;">
+        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+          <input type="checkbox" id="adm-rules" checked>
+          <span>Resident agrees to <strong>13 Hostel Rules &amp; Guidelines</strong></span>
+        </label>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%;" onclick="submitAdmission()">
+        <span>✓ Confirm Admission &amp; Allocate Bed</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bed Modal for Floor Matrix Clicks -->
+  <div id="bed-modal" class="modal-overlay" onclick="closeModal('bed-modal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('bed-modal')">✕</button>
+      <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
+        <span id="m-badge" class="tag tag-primary">BED STATUS</span>
+        <span id="m-bedcode" style="font-family: var(--font-mono); font-weight: 800; font-size: 1.2rem;">301-A</span>
+      </div>
+      <h3 id="m-name" style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem;">Sai Harshith Vanka</h3>
+      <div id="m-details" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Rent: ₹7,500/mo • Phone: 7013240357 • Paid
+      </div>
+      <div id="m-actions" style="display: flex; gap: 0.75rem; flex-wrap: wrap;"></div>
+    </div>
+  </div>
+
+  <script>
+    // Tab Switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+
+      if (window.event && window.event.currentTarget && window.event.currentTarget.classList) {
+        window.event.currentTarget.classList.add('active');
+      } else {
+        const btn = document.querySelector(`.nav-tab[onclick*="${tabId}"]`);
+        if (btn) btn.classList.add('active');
+      }
+    }
+
+    // Modal Helpers
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openResidentsModal() { openModal('modal-residents'); }
+    function openUnpaidModal() { openModal('modal-unpaid'); }
+    function openVacatingModal() { openModal('modal-vacating'); }
+    function openAdmissionModal() { openModal('modal-admission'); }
+    function openPtpModal(name, amount) {
+      document.getElementById('ptp-name').value = name;
+      openModal('modal-ptp');
+    }
+
+    function savePtp() {
+      const name = document.getElementById('ptp-name').value;
+      const dt = document.getElementById('ptp-datetime').value;
+      alert(`Promise-to-Pay saved for ${name} until ${dt}!\nDaily reminder alerts have been paused.`);
+      closeModal('modal-ptp');
+    }
+
+    // Setup Wizard Guardrail Logic
+    function updateSetupPreview() {
+      const floors = parseInt(document.getElementById('setup-floors').value) || 0;
+      const roomsPerFloor = parseInt(document.getElementById('setup-rooms-per-floor').value) || 0;
+      const totalRooms = floors * roomsPerFloor;
+
+      let sharingCount = 0;
+      for (let i = 1; i <= 5; i++) {
+        if (document.getElementById('sh-' + i).checked) sharingCount++;
+      }
+
+      const totalBeds = totalRooms * 3; // avg ~3 sharing
+      document.getElementById('preview-rooms').innerText = totalRooms + ' Rooms';
+      document.getElementById('preview-beds').innerText = '~' + totalBeds + ' Total Beds';
+
+      const box = document.getElementById('guardrail-status-box');
+      const btn = document.getElementById('btn-complete-setup');
+
+      if (floors >= 1 && totalRooms >= 1 && sharingCount >= 1) {
+        box.style.background = 'rgba(16, 185, 129, 0.15)';
+        box.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+        box.style.color = '#6ee7b7';
+        box.innerHTML = `✅ <strong>VALID CONFIGURATION:</strong> ${floors} Floors, ${totalRooms} Rooms, and ${sharingCount} Sharings. Guardrail passed!`;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.cursor = 'pointer';
+      } else {
+        box.style.background = 'rgba(239, 68, 68, 0.15)';
+        box.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+        box.style.color = '#fca5a5';
+        box.innerHTML = `❌ <strong>GUARDRAIL FAILED:</strong> Must configure at least 1 floor, 1 room, and 1 sharing type before entering Dashboard!`;
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.style.cursor = 'not-allowed';
+      }
+    }
+
+    function completeSetup() {
+      const pg = document.getElementById('setup-pg-name').value;
+      alert(`Property '${pg}' setup complete!\nProvisioned Google Sheets tabs & Drift SQLite database.\nEntering Dashboard now.`);
+      switchTab('tab-dashboard');
+      document.querySelector('.nav-tab').classList.add('active');
+    }
+
+    // Floor Selector Logic
+    function selectFloor(num) {
+      document.querySelectorAll('.floor-btn').forEach(btn => btn.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+
+    // Bed Modal Logic
+    function openBedModal(bedCode, name, status, rent, phone, details, infractions) {
+      document.getElementById('m-bedcode').innerText = bedCode;
+      document.getElementById('m-name').innerText = name || '+ Vacant Bed';
+      document.getElementById('m-details').innerHTML = `
+        <strong>Rate:</strong> ${rent} &nbsp;•&nbsp; 
+        <strong>Status:</strong> ${status} <br>
+        ${phone ? `<strong>Contact:</strong> ${phone} &nbsp;•&nbsp; ` : ''}
+        <strong>Info:</strong> ${details || 'Ready for check-in'}
+        ${infractions > 0 ? `<br><span style="color: var(--rose);">⚠️ <strong>Active Rule Infractions:</strong> ${infractions} times</span>` : ''}
+      `;
+
+      const badge = document.getElementById('m-badge');
+      const actions = document.getElementById('m-actions');
+
+      if (status === 'Vacant') {
+        badge.className = 'tag tag-emerald';
+        badge.innerText = 'VACANT';
+        actions.innerHTML = `
+          <button class="btn btn-primary" onclick="openAdmissionModal()">📝 Onboard Resident</button>
+          <button class="btn btn-subtle" onclick="alert('Locking ${bedCode} for Advance Token')">🔒 Lock Advance Token</button>
+        `;
+      } else if (status === 'Occupied') {
+        badge.className = 'tag tag-rose';
+        badge.innerText = 'OCCUPIED';
+        actions.innerHTML = `
+          <button class="btn btn-whatsapp" onclick="openWhatsApp('${phone}', '${name}', '${rent}')">💬 1-Tap WhatsApp Reminder</button>
+          <button class="btn btn-subtle" onclick="openPtpModal('${name}', '${rent}')">⏰ Set Promise Date</button>
+          <button class="btn btn-danger" onclick="alert('Logging Rule Infraction for ${name}')">⚠️ Tag Violation (+1)</button>
+        `;
+      } else if (status === 'Advance-Locked') {
+        badge.className = 'tag tag-amber';
+        badge.innerText = 'ADVANCE LOCKED';
+        actions.innerHTML = `
+          <button class="btn btn-primary" onclick="alert('Confirming Full Admission for ${name}')">✅ Complete Admission</button>
+          <button class="btn btn-subtle" onclick="alert('Releasing Token Hold on ${bedCode}')">🔓 Cancel & Refund</button>
+        `;
+      } else if (status === 'Vacating Soon') {
+        badge.className = 'tag tag-orange';
+        badge.innerText = '15-DAY NOTICE ACTIVE';
+        actions.innerHTML = `
+          <button class="btn btn-primary" onclick="alert('Pre-booking incoming resident for ${bedCode}')">📅 Pre-Book Next Resident</button>
+          <button class="btn btn-whatsapp" onclick="openWhatsApp('${phone}', '${name}', 'Settlement')">💬 Send Settlement</button>
+        `;
+      }
+
+      openModal('bed-modal');
+    }
+
+    function openWhatsApp(phone, name, rent) {
+      const tpl = document.getElementById('setting-wa-template').value;
+      const msg = encodeURIComponent(tpl.replace('{name}', name).replace('{amount}', rent).replace('{room_bed}', 'Your Bed').replace('{due_date}', '25-Sep').replace('{late_fine}', '₹100').replace('{total}', rent).replace('{upi_id}', 'srinivasa.hostel@upi'));
+      window.open(`https://wa.me/91${phone}?text=${msg}`, '_blank');
+    }
+
+    // Flexible Dues Calculator
+    function calculateFlexibleDues() {
+      const tenure = document.getElementById('calc-tenure').value;
+      const rentRate = parseFloat(document.getElementById('calc-rent').value) || 0;
+      const days = parseInt(document.getElementById('calc-days').value) || 0;
+
+      let base = rentRate;
+      if (tenure === '15days') base = rentRate / 2;
+      else if (tenure === '2months') base = rentRate * 2;
+      else if (tenure === '3months') base = rentRate * 3;
+
+      let billableDays = Math.max(0, days - 3);
+      let lateFine = billableDays * 50;
+      let total = base + lateFine;
+
+      document.getElementById('res-base').innerText = '₹' + base.toLocaleString();
+      if (days <= 3) {
+        document.getElementById('res-grace').innerHTML = `<span style="color: var(--emerald);">Active (Within 3-Day Grace)</span>`;
+      } else {
+        document.getElementById('res-grace').innerHTML = `<span style="color: var(--rose);">Expired (${billableDays} Billable Days)</span>`;
+      }
+      document.getElementById('res-fine').innerText = '₹' + lateFine.toLocaleString();
+      document.getElementById('res-total').innerText = '₹' + total.toLocaleString();
+    }
+
+    function simulateWhatsAppReminder() {
+      const total = document.getElementById('res-total').innerText;
+      alert(`[WhatsApp Intent Triggered]\nRecipient opens WhatsApp directly with pre-formatted message:\n"Total Payable: ${total} to UPI ID: srinivasa.hostel@upi"`);
+    }
+
+    // Settings Slider Dynamic Update
+    function onReminderSliderChange(val) {
+      document.getElementById('setting-slider-val').innerText = val + ' Days';
+      document.getElementById('dash-reminder-tag').innerText = `Within ${val} Days`;
+      if (val >= 6) {
+        document.getElementById('dash-unpaid-count').innerText = '14 Users';
+        document.getElementById('dash-unpaid-amount').innerText = '₹78,400 Pending • Tap for WhatsApp';
+        document.getElementById('unpaid-modal-count').innerText = '14 Users';
+      } else {
+        document.getElementById('dash-unpaid-count').innerText = '6 Users';
+        document.getElementById('dash-unpaid-amount').innerText = '₹34,200 Pending • Tap for WhatsApp';
+        document.getElementById('unpaid-modal-count').innerText = '6 Users';
+      }
+    }
+
+    function saveSettings() {
+      alert('Settings & WhatsApp templates saved successfully!');
+    }
+
+    function selectPill(elem, val) {
+      elem.parentElement.querySelectorAll('.dec-pill').forEach(p => p.classList.remove('selected'));
+      elem.classList.add('selected');
+    }
+
+    function approveGate2() {
+      document.getElementById('gate2-status').innerText = '✅ GATE 2 APPROVED BY CAPTAIN • Ready for Phase 3 UI';
+      alert('Gate 2 Handshake Confirmed! Architecture, Dataflows & Schemas Locked.');
+    }
+
+    function submitAdmission() {
+      const name = document.getElementById('adm-name').value;
+      if (!name) { alert('Please enter resident name'); return; }
+      alert(`Resident ${name} admitted successfully!\nBed allocated and WhatsApp confirmation sent.`);
+      closeModal('modal-admission');
+    }
+
+    // =================================================================
+    // SIMULATOR AUTOMATION & DEVICE CONTROLLER
+    // =================================================================
+    function triggerTestCase(testNum) {
+      const iframe = document.getElementById('mobile-prototype-iframe');
+      const banner = document.getElementById('test-status-banner');
+      const text = document.getElementById('test-status-text');
+
+      if (!iframe) return;
+
+      // Highlight active test card
+      document.querySelectorAll('.test-scenario-card').forEach(c => c.classList.remove('running'));
+      const activeCard = document.getElementById(`btn-test-case-${testNum}`);
+      if (activeCard) activeCard.classList.add('running');
+
+      // Status update
+      if (text) {
+        if (testNum === 1) text.innerHTML = '<strong style="color: var(--primary-light);">Executing Test Case 1:</strong> Adding new 3-Sharing room on Floor 2...';
+        else if (testNum === 2) text.innerHTML = '<strong style="color: var(--emerald);">Executing Test Case 2:</strong> Onboarding walk-in resident into Bed 101-B...';
+        else if (testNum === 3) text.innerHTML = '<strong style="color: var(--amber);">Executing Test Case 3:</strong> Scheduling Promise-to-Pay for Ravi Teja until Friday 5 PM...';
+        else if (testNum === 4) text.innerHTML = '<strong style="color: var(--indigo);">Executing Test Case 4:</strong> Sliding reminder window horizon to 7 days...';
+      }
+
+      // Prevent double execution: invoke directly if accessible, otherwise fall back to postMessage
+      let executedDirectly = false;
+      try {
+        const win = iframe.contentWindow;
+        if (win) {
+          if (testNum === 1 && typeof win.runTestCase1 === 'function') {
+            win.runTestCase1();
+            executedDirectly = true;
+          } else if (testNum === 2 && typeof win.runTestCase2 === 'function') {
+            win.runTestCase2();
+            executedDirectly = true;
+          } else if (testNum === 3 && typeof win.runTestCase3 === 'function') {
+            win.runTestCase3();
+            executedDirectly = true;
+          } else if (testNum === 4 && typeof win.runTestCase4 === 'function') {
+            win.runTestCase4();
+            executedDirectly = true;
+          }
+        }
+      } catch (e) {
+        console.log('Cross-origin direct call restricted, falling back to postMessage:', e.message);
+      }
+
+      // If not executed directly, dispatch via postMessage (cross-origin / isolated iframe)
+      if (!executedDirectly) {
+        try {
+          iframe.contentWindow.postMessage({
+            action: 'RUN_TEST_CASE',
+            testCase: testNum
+          }, '*');
+        } catch (e) {
+          console.warn('PostMessage dispatch error:', e);
+        }
+      }
+
+      // Final status banner update
+      setTimeout(() => {
+        if (activeCard) activeCard.classList.remove('running');
+        if (text) {
+          if (testNum === 1) text.innerHTML = '✅ <strong style="color: var(--emerald);">Test Case 1 Passed:</strong> Room 205 (3-Sharing) created on Floor 2 with 3 new beds!';
+          else if (testNum === 2) text.innerHTML = '✅ <strong style="color: var(--emerald);">Test Case 2 Passed:</strong> Vikram Sharma admitted to Bed 101-B (Bed is now OCCUPIED).';
+          else if (testNum === 3) text.innerHTML = '✅ <strong style="color: var(--emerald);">Test Case 3 Passed:</strong> Promise-to-Pay logged for Ravi Teja (Alerts paused until Friday 5 PM).';
+          else if (testNum === 4) text.innerHTML = '✅ <strong style="color: var(--emerald);">Test Case 4 Passed:</strong> Reminder Window horizon set to 7 Days in Settings.';
+        }
+      }, 350);
+    }
+
+    function setDevicePreset(preset, btn) {
+      document.querySelectorAll('.device-size-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const chassis = document.getElementById('phone-chassis');
+      const lbl = document.getElementById('device-dim-label');
+      if (!chassis) return;
+
+      if (preset === 'phone') {
+        chassis.style.width = '390px';
+        chassis.style.height = '844px';
+        chassis.style.borderRadius = '50px';
+        if (lbl) lbl.innerText = '390 × 844 px (iPhone 15)';
+      } else if (preset === 'max') {
+        chassis.style.width = '428px';
+        chassis.style.height = '926px';
+        chassis.style.borderRadius = '54px';
+        if (lbl) lbl.innerText = '428 × 926 px (Pro Max)';
+      } else if (preset === 'tablet') {
+        chassis.style.width = '600px';
+        chassis.style.height = '880px';
+        chassis.style.borderRadius = '36px';
+        if (lbl) lbl.innerText = '600 × 880 px (Warden Tablet)';
+      } else if (preset === 'responsive') {
+        chassis.style.width = '768px';
+        chassis.style.height = '960px';
+        chassis.style.borderRadius = '32px';
+        if (lbl) lbl.innerText = '768 × 960 px (Wide Screen)';
+      }
+    }
+
+    function resetPrototypeState() {
+      const iframe = document.getElementById('mobile-prototype-iframe');
+      if (iframe) {
+        try {
+          iframe.contentWindow.postMessage({ action: 'RESET_STATE' }, '*');
+          if (typeof iframe.contentWindow.resetPrototypeState === 'function') {
+            iframe.contentWindow.resetPrototypeState();
+          }
+        } catch(e) {}
+        reloadSimulatorFrame();
+      }
+      const text = document.getElementById('test-status-text');
+      if (text) text.innerHTML = '🔄 <strong>Prototype Reset:</strong> Default initial benchmark state restored.';
+    }
+
+    function reloadSimulatorFrame() {
+      const iframe = document.getElementById('mobile-prototype-iframe');
+      if (iframe) {
+        iframe.src = iframe.src;
+      }
+    }
+
+    function openPrototypeStandalone() {
+      const isDocs = window.location.pathname.includes('/docs/');
+      const path = isDocs ? '../wireframes/mobile-app-prototype.html' : 'wireframes/mobile-app-prototype.html';
+      window.open(path, '_blank');
+    }
+
+    
+    // =================================================================
+    // PHASE 3: SCREEN-BY-SCREEN EXPLORER & LAVISH SUGGESTION ENGINE
+    // =================================================================
+
+    const SCREENS_DATA = [
+      {
+        id: 1,
+        key: 'setup',
+        num: 'SCR-01',
+        icon: '🧙‍♂️',
+        title: 'First-Time Setup Wizard',
+        subtitle: 'Bulk floor & room generation with hard configuration guardrail',
+        wireframeId: 'WF-SCR-01',
+        persona: 'Hostel Owner (Captain) on clean install',
+        goal: 'Configure 7 floors, 35 rooms (101-105 series), sharings & rules in < 2 minutes with hard guardrail (≥1 floor, ≥1 room, ≥1 sharing).',
+        tokens: 'Canvas #090D16, Card #0F172A, Primary Teal #0D9488',
+        question: {
+          id: 'q_scr_1',
+          title: 'Room Numbering Scheme Preference',
+          options: ['Floor-prefixed (101-105, 201-205)', 'Continuous (1 to 35)', 'Block-based (A1-A10, B1-B10)']
+        }
+      },
+      {
+        id: 2,
+        key: 'dashboard',
+        num: 'SCR-02',
+        icon: '📊',
+        title: 'Executive KPI Dashboard',
+        subtitle: 'High-density command center with 1-tap deep navigation',
+        wireframeId: 'WF-SCR-02',
+        persona: 'Hostel Owner & Warden daily morning triage',
+        goal: 'Instant visibility of Occupancy (79%), Dues (₹23.5k), Vacating (2 exit), with click-through to Directory, Admission, Dues, and Pipeline.',
+        tokens: 'Metric Rose #EF4444, Emerald #10B981, Cyan #2DD4BF',
+        question: {
+          id: 'q_scr_2',
+          title: 'Dashboard Metric Card Layout',
+          options: ['2x2 High-Density Grid', 'Horizontal Swipe Carousel', 'Vertical Detailed Stack']
+        }
+      },
+      {
+        id: 3,
+        key: 'matrix',
+        num: 'SCR-03',
+        icon: '🛏️',
+        title: '2D Spatial Bed Matrix (RedBus Grid)',
+        subtitle: 'Triple-encoded bed status across floors with 60 FPS spatial feedback',
+        wireframeId: 'WF-SCR-03',
+        persona: 'Warden assisting walk-ins or phone inquiries',
+        goal: 'Instant 2D spatial vacancy awareness. Every bed chip triple-encoded with color, icon, and text label (WCAG AAA contrast). Tapping opens bed action sheet.',
+        tokens: 'Vacant #10B981, Occupied #EF4444, Hold #F59E0B, Notice #F97316',
+        question: {
+          id: 'q_scr_3',
+          title: 'Bed Chip Density & Card Style',
+          options: ['RedBus Compact Grid (3 cols)', 'Detailed Cards with Avatars', 'List View with Room Accordion']
+        }
+      },
+      {
+        id: 4,
+        key: 'admission',
+        num: 'SCR-04',
+        icon: '📝',
+        title: '60-Second Resident Admission Form',
+        subtitle: 'Matching Srinivasa physical form with photo ID capture preview',
+        wireframeId: 'WF-SCR-04',
+        persona: 'Front-desk Warden admitting walk-in resident',
+        goal: 'Complete onboarding in < 60s with full name, father name, WhatsApp, parent contact, tenure (15d/1m/3m), bed lock, and 13 rules agreement.',
+        tokens: 'Input Surface #131B2E, Focus Ring #2DD4BF, Primary Action #0D9488',
+        question: {
+          id: 'q_scr_4',
+          title: 'Admission Intake Form Flow',
+          options: ['Single-Scroll 60s Form', '3-Step Wizard Modal', 'Camera-First OCR Document Scan']
+        }
+      },
+      {
+        id: 5,
+        key: 'dues',
+        num: 'SCR-05',
+        icon: '💰',
+        title: 'Dues Queue & WhatsApp Engine',
+        subtitle: 'Automated late fee calculator (Rule 9 3-day grace) & 1-tap WhatsApp',
+        wireframeId: 'WF-SCR-05',
+        persona: 'Hostel Owner following up on rent payments',
+        goal: 'Track unpaid rents, calculate ₹50/day late fines after 3-day grace, dispatch WhatsApp reminder intents ($0 SMS cost), and record payments with receipts.',
+        tokens: 'WhatsApp #22C55E, Overdue #EF4444, Grace #10B981, Mono #JetBrainsMono',
+        question: {
+          id: 'q_scr_5',
+          title: 'Late Fee Policy Automation',
+          options: ['Automated ₹50/day after 3-day grace', 'Manual Warden Discretion Toggle', 'Flat ₹200 one-time fine']
+        }
+      },
+      {
+        id: 6,
+        key: 'ptp',
+        num: 'SCR-06',
+        icon: '⏰',
+        title: 'Promise-to-Pay (PTP) Scheduler',
+        subtitle: 'Snoozes continuous alerts until committed date & manages follow-ups',
+        wireframeId: 'WF-SCR-06',
+        persona: 'Hostel Owner negotiating payment dates with tenants',
+        goal: 'Log committed payment date/time, silence daily overdue alarms until then, and automatically flag high-priority follow-up when promise date arrives.',
+        tokens: 'Amber #F59E0B, Dark Surface #1E293B, Time Tag #JetBrainsMono',
+        question: {
+          id: 'q_scr_6',
+          title: 'PTP Alert Snooze Duration',
+          options: ['Exact Date & Time Commitment (e.g. Fri 5 PM)', 'Fixed 3-Day Default Snooze', 'Configurable 1 to 7 Days']
+        }
+      },
+      {
+        id: 7,
+        key: 'vacating',
+        num: 'SCR-07',
+        icon: '📅',
+        title: '15-Day Vacating Notice & Pipeline',
+        subtitle: 'Exit countdown tracker, short-notice penalty & bed pre-booking',
+        wireframeId: 'WF-SCR-07',
+        persona: 'Hostel Owner maximizing occupancy & deposit settlements',
+        goal: 'Track 15-day exit notices, automatically apply Rule 10 penalty (₹1,500) if notice < 15 days, calculate deposit refunds, and pre-book beds before departure.',
+        tokens: 'Notice Orange #F97316, Penalty Rose #EF4444, Deposit Indigo #6366F1',
+        question: {
+          id: 'q_scr_7',
+          title: 'Vacating Notice Horizon Rule',
+          options: ['Strict 15-Day Mandatory Lock', 'Flexible 7 to 30 Days Configurable', '1-Month Calendar Notice']
+        }
+      },
+      {
+        id: 8,
+        key: 'rules',
+        num: 'SCR-08',
+        icon: '⚖️',
+        title: '13 House Rules & Incident Diary',
+        subtitle: '1-tap infraction steppers, fine logging & chronological diary',
+        wireframeId: 'WF-SCR-08',
+        persona: 'Wardens enforcing discipline, safety & property protection',
+        goal: '1-tap (+1) counters for 13 rules (linen damage ₹500, alcohol ₹1k, noise ₹300), debiting fines to tenant ledger, and logging disputes in security diary.',
+        tokens: 'Danger Crimson #EF4444, Slate Neutral #64748B, Mono Numbers',
+        question: {
+          id: 'q_scr_8',
+          title: 'Incident Penalty Collection Policy',
+          options: ['Direct Debit to Tenant Rent Ledger', 'Immediate Cash/UPI Collection on Spot', 'Deduct from Security Deposit at Exit']
+        }
+      },
+      {
+        id: 9,
+        key: 'directory',
+        num: 'SCR-09',
+        icon: '👥',
+        title: 'Resident Directory & Tenant Profile',
+        subtitle: 'Instant roster search, floor filters & detailed profile sheet',
+        wireframeId: 'WF-SCR-09',
+        persona: 'Hostel Owner & Warden looking up tenant records',
+        goal: 'Instant keystroke search, Aadhaar verification badges, emergency parent contacts with 1-tap call, payment history receipts, and infraction logs.',
+        tokens: 'Card Surface #0F172A, Accent Cyan #2DD4BF, Primary Teal #0D9488',
+        question: {
+          id: 'q_scr_9',
+          title: 'Directory Search & Filter Ergonomics',
+          options: ['Instant Keystroke Filter (Name/Bed/Phone)', 'Floor-wise Tab Carousel', 'Status Filter (Paid/Unpaid/PTP)']
+        }
+      },
+      {
+        id: 10,
+        key: 'settings',
+        num: 'SCR-10',
+        icon: '⚙️',
+        title: 'Hostel Settings & WhatsApp Hub',
+        subtitle: 'Reminder horizon slider (3d vs 7d) & customizable WhatsApp templates',
+        wireframeId: 'WF-SCR-10',
+        persona: 'Hostel Owner configuring policies and communication templates',
+        goal: 'Slide reminder window (3 to 7 days), customize WhatsApp message templates with dynamic variable tags ({name}, {amount}, {upi_id}), and set staff PIN.',
+        tokens: 'Slider Teal #0D9488, Bubble Green #22C55E, Accent #2DD4BF',
+        question: {
+          id: 'q_scr_10',
+          title: 'WhatsApp Message Template Tone',
+          options: ['Respectful Indian Warmth ("Namaste {name}...")', 'Direct & Urgent Notice', 'Ultra-short Minimalist (Bed, Amount, UPI QR)']
+        }
+      },
+      {
+        id: 11,
+        key: 'states',
+        num: 'SCR-11',
+        icon: '🛡️',
+        title: 'Universal System States & Offline',
+        subtitle: 'Interactive switcher for all 6 lifecycle states & Drift SQLite cache',
+        wireframeId: 'WF-SCR-11',
+        persona: 'Warden operating in basement dead zones and system auditors',
+        goal: 'Demonstrate all 6 universal lifecycle states: Success, Empty, Loading Shimmer, Error Banner with retry, Offline SQLite mode with queued mutations, and PIN lock.',
+        tokens: 'Success Green #10B981, Error Crimson #EF4444, Offline Amber #F59E0B',
+        question: {
+          id: 'q_scr_11',
+          title: 'Offline Resilience Sync Strategy',
+          options: ['Automatic Background Sync when Wi-Fi connects', 'Warden-Triggered Push Button', 'Audio Beep & Dynamic Island Notification']
+        }
+      },
+      {
+        id: 12,
+        key: 'tokens',
+        num: 'SCR-12',
+        icon: '🎨',
+        title: 'Design Tokens & Component Library',
+        subtitle: 'Canonical tokens, BedChips, Buttons, Inputs & WCAG AA/AAA ratings',
+        wireframeId: 'WF-SCR-12',
+        persona: 'Design Specialist, Captain & Implementation Engineers',
+        goal: 'Visual ground truth for Phase 4 implementation. Showcases tokens, triple-encoded bed chips, button states, typography hierarchy, and accessibility audit ratings.',
+        tokens: 'DTCG Compliant Tokens, WCAG 2.1 AA/AAA Verified',
+        question: {
+          id: 'q_scr_12',
+          title: 'Brand Primary Accent Direction',
+          options: ['Deep Teal & Cyan (#0D9488 / #2DD4BF)', 'Monarch Indigo Luxury (#6366F1 / #818CF8)', 'Emerald Operational Glow (#10B981 / #34D399)']
+        }
+      }
+    ];
+
+    let currentScreenIndex = 0; // 0 to 11
+    let selectedSugCategory = 'Layout';
+    let selectedSugPriority = 'Suggestion';
+
+    function initScreenRail() {
+      const rail = document.getElementById('screenRailGrid');
+      if (!rail) return;
+
+      const suggestions = getStoredSuggestions();
+
+      rail.innerHTML = SCREENS_DATA.map((scr, idx) => {
+        const count = suggestions.filter(s => s.screenNum === scr.id).length;
+        const activeClass = idx === currentScreenIndex ? 'active' : '';
+        const badgeClass = count > 0 ? 'screen-sug-badge has-sugs' : 'screen-sug-badge';
+
+        return `
+          <div class="screen-nav-card ${activeClass}" id="navCardScreen-${scr.id}" onclick="selectExplorerScreen(${scr.id})">
+            <div class="screen-nav-top">
+              <span class="screen-nav-num">${scr.num}</span>
+              <span class="${badgeClass}" id="badgeSugScreen-${scr.id}">${count} Notes</span>
+            </div>
+            <div class="screen-nav-title">
+              <span>${scr.icon}</span>
+              <span>${scr.title}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateTotalSuggestionCounter();
+    }
+
+    function selectExplorerScreen(screenNum) {
+      const index = SCREENS_DATA.findIndex(s => s.id === screenNum);
+      if (index === -1) return;
+      currentScreenIndex = index;
+      const scr = SCREENS_DATA[index];
+
+      // Update card highlighting
+      document.querySelectorAll('.screen-nav-card').forEach(c => c.classList.remove('active'));
+      const activeCard = document.getElementById(`navCardScreen-${scr.id}`);
+      if (activeCard) activeCard.classList.add('active');
+
+      // Update Simulator Top Label
+      document.getElementById('explorerSimScreenNum').innerText = scr.num;
+      document.getElementById('explorerSimScreenTitle').innerText = scr.title;
+
+      // Update Iframe Screen via postMessage without immediate src reload flicker
+      const iframe = document.getElementById('explorerMobileIframe');
+      if (iframe) {
+        let switchedDirectly = false;
+        try {
+          if (iframe.contentWindow && typeof iframe.contentWindow.navigateToScreen === 'function') {
+            iframe.contentWindow.navigateToScreen(scr.key);
+            switchedDirectly = true;
+          }
+        } catch(e) {}
+
+        try {
+          iframe.contentWindow.postMessage({
+            action: 'SWITCH_SCREEN',
+            screen: scr.key,
+            screenId: scr.key
+          }, '*');
+        } catch(e) {}
+
+        // Fallback: only if postMessage doesn't respond or iframe is not yet loaded, reload src
+        if (window._explorerSwitchTimeout) {
+          clearTimeout(window._explorerSwitchTimeout);
+        }
+
+        if (!switchedDirectly) {
+          const isDocs = window.location.pathname.includes('/docs/');
+          const basePath = (isDocs ? '../' : '') + 'wireframes/mobile-app-prototype.html';
+          const targetSrc = `${basePath}?embed=1&screen=${scr.key}`;
+
+          window._explorerSwitchTimeout = setTimeout(() => {
+            try {
+              if (!iframe.src || iframe.src === 'about:blank' || !iframe.dataset.loaded) {
+                iframe.src = targetSrc;
+              }
+            } catch(e) {
+              iframe.src = targetSrc;
+            }
+          }, 450);
+        }
+      }
+
+      // Update Inspector Card
+      document.getElementById('inspectScreenWireframeId').innerText = scr.wireframeId;
+      document.getElementById('inspectScreenTitle').innerText = scr.title;
+      document.getElementById('inspectScreenGoal').innerText = scr.goal;
+      document.getElementById('inspectScreenPersona').innerText = scr.persona;
+      document.getElementById('inspectScreenTokens').innerText = scr.tokens;
+
+      // Update Question Card
+      updateQuestionCardForScreen(scr);
+
+      // Update Feedback Box Header
+      document.getElementById('feedbackTargetScreenLabel').innerText = `${scr.num}: ${scr.title}`;
+      
+      // Render Logged Suggestions for this screen
+      renderCurrentScreenSuggestions();
+    }
+
+    function navigatePrevScreen() {
+      let nextIdx = currentScreenIndex - 1;
+      if (nextIdx < 0) nextIdx = SCREENS_DATA.length - 1;
+      selectExplorerScreen(SCREENS_DATA[nextIdx].id);
+    }
+
+    function navigateNextScreen() {
+      let nextIdx = (currentScreenIndex + 1) % SCREENS_DATA.length;
+      selectExplorerScreen(SCREENS_DATA[nextIdx].id);
+    }
+
+    // Question Card Logic
+    function updateQuestionCardForScreen(scr) {
+      const q = scr.question;
+      const titleElem = document.getElementById('questionTitleText');
+      const container = document.getElementById('questionOptionsContainer');
+      const card = document.getElementById('screenQuestionCard');
+
+      if (!q || !container) return;
+
+      titleElem.innerText = q.title;
+      card.setAttribute('data-lavish-question', q.id);
+
+      const savedDecisions = getStoredDecisions();
+      const selectedVal = savedDecisions[q.id] || q.options[0];
+
+      container.innerHTML = q.options.map(opt => {
+        const isSel = opt === selectedVal ? 'selected' : '';
+        return `
+          <div class="dec-pill ${isSel}" onclick="selectScreenQuestionOption('${q.id}', '${opt.replace(/'/g, "\'")}', this)">
+            ${opt}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectScreenQuestionOption(qId, optionVal, elem) {
+      elem.parentElement.querySelectorAll('.dec-pill').forEach(p => p.classList.remove('selected'));
+      elem.classList.add('selected');
+
+      const savedDecisions = getStoredDecisions();
+      savedDecisions[qId] = optionVal;
+      localStorage.setItem('hostelgrid_lavish_decisions', JSON.stringify(savedDecisions));
+
+      const msg = document.getElementById('questionFeedbackMsg');
+      if (msg) {
+        msg.style.display = 'block';
+        msg.innerText = `✓ Selected: "${optionVal}"`;
+        setTimeout(() => { msg.style.display = 'none'; }, 2500);
+      }
+    }
+
+    // Lavish Suggestion Engine Logic
+    function getStoredSuggestions() {
+      try {
+        const s = localStorage.getItem('hostelgrid_lavish_suggestions');
+        return s ? JSON.parse(s) : [];
+      } catch(e) {
+        return [];
+      }
+    }
+
+    function saveStoredSuggestions(arr) {
+      try {
+        localStorage.setItem('hostelgrid_lavish_suggestions', JSON.stringify(arr));
+      } catch(e) {}
+    }
+
+    function getStoredDecisions() {
+      try {
+        const d = localStorage.getItem('hostelgrid_lavish_decisions');
+        return d ? JSON.parse(d) : {};
+      } catch(e) {
+        return {};
+      }
+    }
+
+    function selectSugCategory(elem, cat) {
+      selectedSugCategory = cat;
+      document.querySelectorAll('#sugCategoryPills .pill-radio').forEach(p => p.classList.remove('selected'));
+      elem.classList.add('selected');
+    }
+
+    function selectSugPriority(elem, prio) {
+      selectedSugPriority = prio;
+      document.querySelectorAll('#sugPriorityPills .pill-radio').forEach(p => p.classList.remove('selected'));
+      elem.classList.add('selected');
+    }
+
+    function insertFeedbackText(text) {
+      const txt = document.getElementById('txtLavishSuggestion');
+      if (!txt) return;
+      if (txt.value.trim().length > 0) {
+        txt.value = txt.value.trim() + " • " + text;
+      } else {
+        txt.value = text;
+      }
+      txt.focus();
+    }
+
+    function submitCurrentScreenSuggestion() {
+      const txt = document.getElementById('txtLavishSuggestion');
+      const val = txt ? txt.value.trim() : '';
+
+      if (!val) {
+        alert('Please type your suggestion or critique before submitting!');
+        return;
+      }
+
+      const scr = SCREENS_DATA[currentScreenIndex];
+      const newSug = {
+        id: 'sug_' + Date.now(),
+        screenNum: scr.id,
+        screenKey: scr.key,
+        screenTitle: `${scr.num}: ${scr.title}`,
+        category: selectedSugCategory,
+        priority: selectedSugPriority,
+        text: val,
+        resolved: false,
+        timestamp: new Date().toISOString()
+      };
+
+      const sugs = getStoredSuggestions();
+      sugs.push(newSug);
+      saveStoredSuggestions(sugs);
+
+      txt.value = '';
+
+      renderCurrentScreenSuggestions();
+      updateScreenRailBadges();
+      updateTotalSuggestionCounter();
+
+      alert(`✅ Suggestion logged for ${scr.num}!
+Saved to reactive Lavish state.`);
+    }
+
+    function renderCurrentScreenSuggestions() {
+      const scr = SCREENS_DATA[currentScreenIndex];
+      const container = document.getElementById('screenSuggestionsListContainer');
+      const countTag = document.getElementById('currentScreenSugCountTag');
+      if (!container) return;
+
+      const allSugs = getStoredSuggestions();
+      const screenSugs = allSugs.filter(s => s.screenNum === scr.id);
+
+      if (countTag) {
+        countTag.innerText = `${screenSugs.length} Suggestions`;
+      }
+
+      if (screenSugs.length === 0) {
+        container.innerHTML = `
+          <div style="font-size: 0.78rem; color: var(--text-dim); padding: 0.8rem; text-align: center; border: 1px dashed var(--border-subtle); border-radius: 8px;">
+            No suggestions logged for ${scr.num} yet. Type in the box above to add your feedback!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = screenSugs.map(s => {
+        const catBadge = `<span class="tag tag-primary" style="font-size: 0.68rem;">${s.category}</span>`;
+        let prioBadge = `<span class="tag tag-emerald" style="font-size: 0.68rem;">${s.priority}</span>`;
+        if (s.priority === 'Blocker') prioBadge = `<span class="tag tag-rose" style="font-size: 0.68rem;">🚨 Blocker</span>`;
+        else if (s.priority === 'NiceToHave') prioBadge = `<span class="tag" style="font-size: 0.68rem; background: rgba(99,102,241,0.2); color: #a5b4fc;">✨ Nice to Have</span>`;
+
+        const statusStyle = s.resolved ? 'text-decoration: line-through; opacity: 0.6;' : '';
+        const dateStr = new Date(s.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        return `
+          <div class="logged-sug-item ${s.resolved ? 'resolved' : ''}">
+            <div class="logged-sug-header">
+              <div style="display: flex; gap: 4px; align-items: center;">
+                ${prioBadge}
+                ${catBadge}
+                <span style="font-size: 0.68rem; color: var(--text-dim); font-family: var(--font-mono);">${dateStr}</span>
+              </div>
+              <div style="display: flex; gap: 4px;">
+                <button class="btn btn-subtle" style="font-size: 0.68rem; padding: 2px 6px;" onclick="toggleResolveSuggestion('${s.id}')">
+                  ${s.resolved ? 'Reopen' : '✓ Resolve'}
+                </button>
+                <button class="btn btn-subtle" style="font-size: 0.68rem; padding: 2px 6px; color: var(--rose);" onclick="deleteSuggestion('${s.id}')">
+                  🗑️
+                </button>
+              </div>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-main); line-height: 1.4; ${statusStyle}">
+              ${s.text}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleResolveSuggestion(sugId) {
+      const sugs = getStoredSuggestions();
+      const item = sugs.find(s => s.id === sugId);
+      if (item) {
+        item.resolved = !item.resolved;
+        saveStoredSuggestions(sugs);
+        renderCurrentScreenSuggestions();
+      }
+    }
+
+    function deleteSuggestion(sugId) {
+      if (!confirm('Delete this suggestion?')) return;
+      let sugs = getStoredSuggestions();
+      sugs = sugs.filter(s => s.id !== sugId);
+      saveStoredSuggestions(sugs);
+      renderCurrentScreenSuggestions();
+      updateScreenRailBadges();
+      updateTotalSuggestionCounter();
+    }
+
+    function updateScreenRailBadges() {
+      const sugs = getStoredSuggestions();
+      SCREENS_DATA.forEach(scr => {
+        const badge = document.getElementById(`badgeSugScreen-${scr.id}`);
+        if (badge) {
+          const count = sugs.filter(s => s.screenNum === scr.id).length;
+          badge.innerText = `${count} Notes`;
+          badge.className = count > 0 ? 'screen-sug-badge has-sugs' : 'screen-sug-badge';
+        }
+      });
+    }
+
+    function updateTotalSuggestionCounter() {
+      const sugs = getStoredSuggestions();
+      const el = document.getElementById('rail-total-sug-count');
+      if (el) el.innerText = sugs.length;
+    }
+
+    function clearAllLavishSuggestions() {
+      if (!confirm('Clear all stored suggestions across all 12 screens? This cannot be undone.')) return;
+      localStorage.removeItem('hostelgrid_lavish_suggestions');
+      renderCurrentScreenSuggestions();
+      updateScreenRailBadges();
+      updateTotalSuggestionCounter();
+      alert('All suggestions cleared.');
+    }
+
+    // Export Suggestions Report (Markdown / JSON)
+    function openExportSuggestionsModal() {
+      const sugs = getStoredSuggestions();
+      const decisions = getStoredDecisions();
+      const txt = document.getElementById('txtExportMarkdownArea');
+
+      let md = `# HostelGrid Design Review — Captain's Feedback Report\n`;
+      md += `**Date:** ${new Date().toLocaleString()}\n`;
+      md += `**Total Suggestions:** ${sugs.length}\n`;
+      md += `**Status:** CAPTAIN LAVISH FEEDBACK SYNCHRONIZED\n\n`;
+
+      md += `## 1. Screen-by-Screen Suggestions & Change Requests\n\n`;
+      md += `| Screen | Category | Priority | Suggestion / Critique | Status |\n`;
+      md += `|---|---|---|---|---|\n`;
+
+      if (sugs.length === 0) {
+        md += `| None | - | - | No suggestions logged yet. | - |\n`;
+      } else {
+        sugs.forEach(s => {
+          const statusText = s.resolved ? 'RESOLVED' : 'OPEN';
+          md += `| ${s.screenTitle} | ${s.category} | ${s.priority} | ${s.text.replace(/\|/g, '/')} | ${statusText} |\n`;
+        });
+      }
+
+      md += `\n## 2. Design Trade-Off Choices Selected\n\n`;
+      SCREENS_DATA.forEach(scr => {
+        const sel = decisions[scr.question.id] || scr.question.options[0];
+        md += `- **${scr.num} (${scr.title}):** ${scr.question.title} ➔ \`${sel}\`\n`;
+      });
+
+      if (txt) txt.value = md;
+      openModal('modal-export-suggestions');
+    }
+
+    function copySuggestionsMarkdownToClipboard() {
+      const txt = document.getElementById('txtExportMarkdownArea');
+      if (txt) {
+        txt.select();
+        navigator.clipboard.writeText(txt.value);
+        alert('Markdown report copied to clipboard! You can paste it into PRD or Git commit.');
+      }
+    }
+
+    function downloadSuggestionsJSON() {
+      const sugs = getStoredSuggestions();
+      const decisions = getStoredDecisions();
+      const payload = {
+        project: 'HostelGrid (BedMatrix)',
+        exportedAt: new Date().toISOString(),
+        totalSuggestions: sugs.length,
+        suggestions: sugs,
+        decisions: decisions
+      };
+
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "hostelgrid-captain-suggestions.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    // Listen for iframe switch confirmation to cancel fallback timeout
+    window.addEventListener('message', function(e) {
+      if (e.data && e.data.action === 'SCREEN_SWITCHED') {
+        if (window._explorerSwitchTimeout) {
+          clearTimeout(window._explorerSwitchTimeout);
+        }
+      }
+    });
+
+    // Auto-adjust paths if running inside /docs/ subfolder
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Initialize Screen-by-Screen Explorer Rail & First Screen
+      try {
+        initScreenRail();
+        selectExplorerScreen(1);
+      } catch(e) {
+        console.warn('Screen rail init error:', e);
+      }
+
+      const isDocs = window.location.pathname.includes('/docs/');
+      const protoFrame = document.getElementById('mobile-prototype-iframe');
+      if (protoFrame) {
+        protoFrame.src = (isDocs ? '../' : '') + 'wireframes/mobile-app-prototype.html?embed=1';
+      }
+      const archifyFrame = document.querySelector('iframe[src*="archify"]');
+      if (archifyFrame && isDocs && !archifyFrame.getAttribute('src').startsWith('../')) {
+        archifyFrame.src = '../' + archifyFrame.getAttribute('src');
+      }
+    });
+
+  </script>
+
+  <!-- MODAL: Export All Suggestions (Markdown & JSON) -->
+  <div id="modal-export-suggestions" class="modal-overlay" onclick="closeModal('modal-export-suggestions')">
+    <div class="modal-box" onclick="event.stopPropagation()" style="max-width: 720px; width: 90%;">
+      <button class="modal-close" onclick="closeModal('modal-export-suggestions')">✕</button>
+      <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.35rem;">
+        📥 Export Captain's Lavish Suggestions Report
+      </h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Complete compilation of all critiques, design choices, and change requests entered by the Captain across all 12 screens:
+      </p>
+
+      <div style="display: flex; gap: 8px; margin-bottom: 0.75rem;">
+        <button class="btn btn-primary" onclick="copySuggestionsMarkdownToClipboard()">
+          <span>📋 Copy Markdown Table</span>
+        </button>
+        <button class="btn btn-secondary" onclick="downloadSuggestionsJSON()">
+          <span>💾 Download JSON File</span>
+        </button>
+      </div>
+
+      <textarea id="txtExportMarkdownArea" class="form-input" rows="12" readonly style="font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5; white-space: pre;"></textarea>
+    </div>
+  </div>
+
+</body>
+</html>

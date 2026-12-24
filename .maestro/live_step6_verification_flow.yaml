@@ -1,0 +1,83 @@
+appId: com.hostelgrid.hostelgrid
+name: Live Hardware Verification of Step 6 Changes (Bed Matrix Guarded Flows & Incidents Monthly Archive)
+---
+- launchApp:
+    clearState: false
+
+# 1. Dashboard
+- assertVisible: ".*HostelGrid.*"
+- takeScreenshot: "live_step6_01_dashboard"
+
+# 2. Bed Matrix Guarded Flows & PTP
+- tapOn: ".*Bed Matrix.*"
+- assertVisible: ".*Floor.*"
+- takeScreenshot: "live_step6_02_bed_matrix"
+
+# Tap Bed 101-A (Occupied) to verify guarded details bottom sheet & PTP
+- runFlow:
+    when:
+      visible: ".*101-A.*"
+    commands:
+      - tapOn: ".*101-A.*"
+      - assertVisible: ".*Rahul Sharma.*"
+      - takeScreenshot: "live_step6_03_occupied_sheet"
+      # Test PTP Promise Dialog
+      - runFlow:
+          when:
+            visible: ".*Set PTP Promise.*"
+          commands:
+            - tapOn: ".*Set PTP Promise.*"
+            - assertVisible: ".*Set PTP.*"
+            - takeScreenshot: "live_step6_04_ptp_modal"
+            - tapOn: "Cancel"
+      # Close sheet
+      - tapOn:
+          text: ".*Close Sheet.*"
+          optional: true
+
+# Tap Bed 102-B (Advance Hold) to verify hold sheet & details
+- runFlow:
+    when:
+      visible: ".*102-B.*"
+    commands:
+      - tapOn: ".*102-B.*"
+      - assertVisible: ".*Advance Hold.*"
+      - takeScreenshot: "live_step6_04b_hold_sheet"
+      - tapOn:
+          text: ".*Close Sheet.*"
+          optional: true
+
+# 3. Incidents Diary & User Logs: Active vs. Resolved Monthly Archive
+- tapOn: ".*Incidents.*"
+- assertVisible: ".*User Logs.*"
+- takeScreenshot: "live_step6_05_user_logs_active"
+
+# Verify User Logs Active / Resolved switch
+- runFlow:
+    when:
+      visible: ".*Resolved.*"
+    commands:
+      - tapOn: ".*Resolved.*"
+      - takeScreenshot: "live_step6_06_user_logs_resolved_archive"
+      - tapOn: ".*Active.*"
+      - takeScreenshot: "live_step6_07_user_logs_back_active"
+
+# Switch to Incident Logs
+- tapOn: ".*Incident Logs.*"
+- assertVisible: ".*Incident Diary.*"
+- takeScreenshot: "live_step6_08_incident_logs_active"
+
+# Verify Incident Logs Active / Resolved toggle
+- runFlow:
+    when:
+      visible: ".*Resolved.*"
+    commands:
+      - tapOn: ".*Resolved.*"
+      - takeScreenshot: "live_step6_09_incident_logs_resolved_archive"
+      - tapOn: ".*Active.*"
+      - takeScreenshot: "live_step6_10_incident_logs_back_active"
+
+# 4. Return to Dashboard
+- tapOn: ".*Dashboard.*"
+- assertVisible: ".*HostelGrid.*"
+- takeScreenshot: "live_step6_11_completed"

@@ -1,0 +1,11 @@
+{
+  "gate": "GATE 0: Environment & Session Setup",
+  "phase": 0,
+  "phaseDescription": "Phase 0 — Environment & Session Setup",
+  "passed": false,
+  "status": "PENDING",
+  "signedBy": null,
+  "timestamp": null,
+  "artifactDigest": null,
+  "deliverables": []
+}

@@ -1,0 +1,32 @@
+appId: com.hostelgrid.hostelgrid
+name: Incidents Diary & WhatsApp Complaints Flow
+---
+- launchApp:
+    clearState: false
+
+# 1. Navigate to Incidents
+- tapOn: ".*Incidents.*"
+- assertVisible: ".*Incident Diary.*"
+- takeScreenshot: "incidents_01_incident_logs_tab"
+
+# 2. Switch to User Logs Tab
+- tapOn: ".*User Logs.*"
+- takeScreenshot: "incidents_02_user_logs_tab"
+
+# 3. Test 1-Tap WhatsApp on Complaint / User Log if visible
+- runFlow:
+    when:
+      visible: ".*WhatsApp.*"
+    commands:
+      - tapOn:
+          text: ".*WhatsApp.*"
+          index: 0
+      - assertVisible: ".*WhatsApp Complaint Update.*"
+      - assertVisible: ".*Send WhatsApp.*"
+      - takeScreenshot: "incidents_03_whatsapp_complaint_modal"
+      - back
+
+# 4. Return to Dashboard
+- tapOn: ".*Dashboard.*"
+- assertVisible: ".*Sri Balaji.*"
+- takeScreenshot: "incidents_04_returned_dashboard"

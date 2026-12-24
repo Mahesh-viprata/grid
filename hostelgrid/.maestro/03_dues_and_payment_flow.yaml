@@ -1,0 +1,33 @@
+appId: com.hostelgrid.hostelgrid
+name: Dues & Collection Flow Suite
+---
+- launchApp:
+    clearState: false
+
+- tapOn: ".*Dues.*"
+- assertVisible: ".*Outstanding.*"
+
+# 1. Tap Collect on Vikram Patel
+- tapOn: "💳 Collect"
+- assertVisible: ".*Record Rent Collection.*"
+- takeScreenshot: "10_collect_payment_dialog"
+
+# Close payment sheet safely
+- tapOn: ".*Close Sheet.*"
+- assertVisible: ".*Outstanding.*"
+
+# 2. Tap Record Payment main button
+- tapOn: ".*Record Payment.*"
+- assertVisible: ".*Select Tenant with Due.*"
+- takeScreenshot: "11_record_payment_sheet"
+- tapOn: ".*Close Sheet.*"
+- assertVisible: ".*Outstanding.*"
+
+# 3. Tap Breach Filter
+- tapOn: ".*Breach.*"
+- takeScreenshot: "12_breach_dues_view"
+
+# 4. Tap Overdue Filter
+- tapOn: ".*Overdue.*"
+- takeScreenshot: "13_overdue_dues_view"
+

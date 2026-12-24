@@ -1,0 +1,42 @@
+appId: com.hostelgrid.hostelgrid
+name: Walkthrough Carousel & Progression Flow
+---
+# 0. Return to Slide 1 if currently advanced
+- runFlow:
+    when:
+      visible: ".*Automated Rent & Collections.*"
+    commands:
+      - swipe:
+          direction: RIGHT
+
+# 1. Slide 1 - Spatial Inventory Management & 2D Bed Matrix
+- assertVisible: ".*Visual 2D Bed Matrix.*"
+- assertVisible: ".*Discrete Bed Codes.*"
+- takeScreenshot: "walkthrough_01_bed_matrix"
+
+# 2. Advance to Slide 2 - Automated Rent & Collections
+- tapOn: ".*Next.*"
+- assertVisible: ".*Automated Rent & Collections.*"
+- assertVisible: ".*1-Tap WhatsApp Invoicing.*"
+- takeScreenshot: "walkthrough_02_dues_automation"
+
+# 3. Advance to Slide 3 - 60-Second Walk-In Intake
+- tapOn: ".*Next.*"
+- assertVisible: ".*60-Second Walk-In Intake.*"
+- assertVisible: ".*Zero-Error Form Architecture.*"
+- takeScreenshot: "walkthrough_03_walkin_intake"
+
+# 4. Advance to Slide 4 - 100% Offline Data Sovereignty
+- tapOn: ".*Next.*"
+- assertVisible: ".*Offline Data Sovereignty.*"
+- assertVisible: ".*Sub-Millisecond Speed.*"
+- assertVisible: ".*Get Started.*"
+- takeScreenshot: "walkthrough_04_offline_sovereignty"
+
+# 5. Complete Walkthrough via "Get Started"
+- tapOn: ".*Get Started.*"
+
+# 6. Verify Progression to Login Page
+- assertVisible: ".*HostelGrid.*"
+- assertVisible: ".*Email Address.*"
+- takeScreenshot: "walkthrough_05_login_destination"

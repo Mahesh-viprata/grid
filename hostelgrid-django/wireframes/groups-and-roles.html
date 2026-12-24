@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groups &amp; Roles — HostelGrid Super Admin Suite</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/hallmark-light.css" />
+</head>
+
+<body data-page="groups" class="min-h-screen flex flex-col">
+  <div class="flex flex-1 min-h-screen">
+    <!-- ======================================================================
+         LEFT NAVIGATION SIDEBAR — Working Links to All Tab HTML Files
+         ====================================================================== -->
+    <aside class="w-64 bg-[#F3F1EC] border-r border-[#E6E4DD] flex flex-col justify-between shrink-0 select-none">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-[#E6E4DD]">
+          <a href="hostels-and-properties.html" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#0F766E] text-white flex items-center justify-center font-display font-bold text-base shadow-sm">
+              H
+            </div>
+            <div>
+              <span class="font-display font-semibold text-[16px] text-[#141619] tracking-tight block leading-none">
+                HostelGrid
+              </span>
+              <span class="text-[11px] text-[#68707C] font-medium block mt-1">
+                Property Admin Suite
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="p-3 space-y-1" aria-label="Super Admin Navigation">
+          <a href="hostels-and-properties.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Hostels &amp; Properties</span>
+            </span>
+            <span id="nav-count-hostels" class="text-xs font-mono text-[#68707C]">6</span>
+          </a>
+
+          <a href="users-management.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Users Management</span>
+            </span>
+            <span id="nav-count-users" class="text-xs font-mono text-[#68707C]">12</span>
+          </a>
+
+          <a href="groups-and-roles.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold bg-white text-[#141619] shadow-sm border border-[#E6E4DD]">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+              <span>Groups &amp; Roles</span>
+            </span>
+            <span id="nav-count-groups" class="text-xs font-mono text-[#68707C] bg-[#F3F1EC] px-2 py-0.5 rounded-full">7</span>
+          </a>
+
+          <a href="role-permissions.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Permissions Matrix</span>
+            </span>
+            <span id="nav-count-permissions" class="text-xs font-mono text-[#68707C]">24</span>
+          </a>
+
+          <a href="subscriptions-and-billing.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Subscriptions &amp; Billing</span>
+            </span>
+            <span id="nav-count-subscriptions" class="text-xs font-mono font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full">2 Due</span>
+          </a>
+
+          <a href="activity-and-sessions.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Activity &amp; Sessions</span>
+            </span>
+            <span id="nav-count-activity" class="text-xs font-mono text-[#68707C]">5</span>
+          </a>
+
+          <div class="pt-4 mt-4 border-t border-[#E6E4DD] space-y-1">
+            <p class="px-3 text-[11px] font-semibold text-[#68707C] mb-1.5">Design System &amp; Auth</p>
+            <a href="component-showcase.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-[#0F766E] bg-white/80 hover:bg-white border border-[#99F6E4] transition-colors">
+              <span>8-State UI Component Sheet</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="login.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+              <span>Sign-In &amp; 2-Step Auth</span>
+              <span>&rarr;</span>
+            </a>
+            <button type="button" onclick="window.resetAllSampleData()" class="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#68707C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+              <span>Reset Sample CRUD Data</span>
+              <span>&#8635;</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-[#E6E4DD] bg-[#EFECE5]">
+        <div class="flex items-center justify-between px-2 py-1.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-[#141619] text-white flex items-center justify-center text-xs font-semibold shrink-0">
+              AM
+            </div>
+            <div class="truncate">
+              <p class="text-xs font-semibold text-[#141619] truncate">Arjun Mehta</p>
+              <p class="text-[11px] text-[#68707C] truncate">Super Admin</p>
+            </div>
+          </div>
+          <a href="login.html" class="text-xs font-medium text-[#4B525C] hover:text-[#141619] px-2 py-1 rounded hover:bg-black/5">
+            Sign out
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN CONTENT AREA — Tab 3: Groups & Roles (Department Role Builder)
+         ====================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-[#FAF9F5] border-b border-[#E6E4DD] px-8 flex items-center justify-between shrink-0">
+        <div>
+          <h1 class="text-lg font-bold text-[#141619] tracking-tight leading-tight">Groups &amp; Roles</h1>
+          <p class="text-xs text-[#68707C]">Create, clone, and customize role groups and staff departments with bundled permissions</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative w-80">
+            <svg class="w-4 h-4 text-[#68707C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input id="groups-search-input" type="search" placeholder="Search group, department, or scope..." aria-label="Search groups" class="hg-input pl-9" />
+          </div>
+
+          <button type="button" onclick="window.openCreateGroupModal()" class="hg-btn hg-btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Create Role Group</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-8 py-7 pb-12 max-w-[1440px] w-full mx-auto space-y-7">
+        <!-- 1. UNIFIED 4-METRIC SUMMARY STRIP -->
+        <section aria-label="Groups Summary" class="bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E6E4DD]">
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Configured Role Groups</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-groups-total" class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">7</span>
+              <span class="hg-badge hg-badge-teal">Active</span>
+            </div>
+            <p id="kpi-groups-custom" class="mt-1.5 text-xs text-[#68707C]">3 custom · 4 system groups</p>
+          </div>
+
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Assigned Group Members</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-groups-members" class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">12</span>
+              <a href="users-management.html" class="text-xs font-semibold text-[#0F766E] hover:underline">View Users &rarr;</a>
+            </div>
+            <p class="mt-1.5 text-xs text-[#68707C]">Every user inherits their group's base permissions</p>
+          </div>
+
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Average Group Capabilities</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-groups-avgperms" class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">11 of 24</span>
+              <span class="hg-badge hg-badge-neutral">Least Privilege</span>
+            </div>
+            <p class="mt-1.5 text-xs text-[#68707C]">Scoped to department responsibilities</p>
+          </div>
+
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Cross-Group Matrix</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span class="text-xl font-bold text-[#141619]">Live Sync</span>
+              <a href="role-permissions.html" class="hg-badge hg-badge-success">Open Matrix &rarr;</a>
+            </div>
+            <p class="mt-1.5 text-xs text-[#68707C]">Changes sync with the Permissions Matrix tab</p>
+          </div>
+        </section>
+
+        <!-- 2. ROLE GROUPS & STAFF DEPARTMENTS GRID -->
+        <section>
+          <div id="groups-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CREATE / EDIT ROLE GROUP & ASSIGN PERMISSIONS
+       ======================================================================== -->
+  <dialog id="group-modal" class="m-0 ml-auto h-screen max-h-screen w-full max-w-2xl bg-white border-l border-[#E6E4DD] p-0 shadow-2xl text-[#141619]">
+    <form id="group-form" onsubmit="window.saveGroupForm(event)" class="hg-modal-panel h-full flex flex-col justify-between">
+      <input type="hidden" id="group-edit-id" value="" />
+      <div>
+        <div class="px-6 py-5 border-b border-[#E6E4DD] flex items-center justify-between">
+          <div>
+            <h2 id="group-modal-title" class="text-base font-bold text-[#141619]">Create New Role Group / Department</h2>
+            <p class="text-xs text-[#68707C] mt-0.5">Define group scope and select included capabilities from the 24-permission catalog</p>
+          </div>
+          <button type="button" onclick="window.closeModalWithGsap('group-modal')" class="text-sm text-[#68707C] hover:text-[#141619] px-2 py-1 rounded">Close</button>
+        </div>
+
+        <div class="p-6 space-y-4 overflow-y-auto max-h-[calc(100vh-140px)]">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="group-name" class="block text-xs font-semibold text-[#141619] mb-1.5">Group / Role Name</label>
+              <input id="group-name" type="text" required placeholder="e.g., Regional Audit & Compliance" class="hg-input" />
+            </div>
+            <div>
+              <label for="group-dept" class="block text-xs font-semibold text-[#141619] mb-1.5">Department</label>
+              <input id="group-dept" type="text" required placeholder="e.g., Finance & Audit" class="hg-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="group-roletype" class="block text-xs font-semibold text-[#141619] mb-1.5">Base Role Classification</label>
+              <select id="group-roletype" class="hg-input">
+                <option value="Staff Member">Staff Member</option>
+                <option value="Chief Warden">Chief Warden</option>
+                <option value="Enterprise Owner">Enterprise Owner</option>
+                <option value="Super Admin">Super Admin</option>
+                <option value="Student Resident">Student Resident</option>
+              </select>
+            </div>
+            <div>
+              <label for="group-scope" class="block text-xs font-semibold text-[#141619] mb-1.5">Default Property Scope</label>
+              <input id="group-scope" type="text" required placeholder="e.g., Assigned Zone Hostels" class="hg-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="group-desc" class="block text-xs font-semibold text-[#141619] mb-1.5">Responsibilities &amp; Description</label>
+            <textarea id="group-desc" required placeholder="Describe what members of this group are authorized to do..." class="hg-input"></textarea>
+          </div>
+
+          <div class="pt-3 border-t border-[#E6E4DD]">
+            <div class="flex items-center justify-between mb-2.5">
+              <label class="text-xs font-bold text-[#141619]">Included Permissions Checklist</label>
+              <div class="space-x-2">
+                <button type="button" onclick="document.querySelectorAll('input[name=group-perm]').forEach(c => c.checked = true)" class="text-xs font-semibold text-[#0F766E] hover:underline">Select All</button>
+                <button type="button" onclick="document.querySelectorAll('input[name=group-perm]').forEach(c => c.checked = false)" class="text-xs font-medium text-[#68707C] hover:underline">Clear All</button>
+              </div>
+            </div>
+            <div id="group-permissions-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#FAF9F5] border-t border-[#E6E4DD] flex items-center justify-end gap-3">
+        <button type="button" onclick="window.closeModalWithGsap('group-modal')" class="hg-btn hg-btn-secondary">Cancel</button>
+        <button id="group-submit-btn" type="submit" class="hg-btn hg-btn-primary">Save Group &amp; Capabilities</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data/hostelgrid_dataset.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

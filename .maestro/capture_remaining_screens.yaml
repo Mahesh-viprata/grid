@@ -1,0 +1,62 @@
+appId: com.hostelgrid.hostelgrid
+---
+# Capture Remaining Flow Screens
+
+# 1. Go to Dashboard and open Walk-in Form
+- tapOn:
+    point: "10%,96%" # Tab 1: Dashboard
+- assertVisible: ".*Sri Balaji.*"
+- tapOn: ".*1-Tap Walk-in Form.*"
+- takeScreenshot: "p6_08_walkin_admission_form"
+- back
+
+# 2. Open Vacating Pipeline
+- tapOn: ".*15-Day Exit Pipeline.*"
+- takeScreenshot: "p6_09_vacating_pipeline"
+
+# 3. Open Checkout Settlement Sheet
+- runFlow:
+    when:
+      visible: ".*Complete Vacate.*"
+    commands:
+      - tapOn: ".*Complete Vacate.*"
+      - takeScreenshot: "p6_10_checkout_settlement_dialog"
+      - back
+
+- back
+
+# 4. Open Incidents Diary (Infractions)
+- tapOn:
+    point: "70%,96%" # Tab 4: Incidents
+- takeScreenshot: "p6_11_incidents_infractions"
+
+# 5. Switch to User Logs
+- runFlow:
+    when:
+      visible: ".*User Logs.*"
+    commands:
+      - tapOn: ".*User Logs.*"
+      - takeScreenshot: "p6_12_incidents_user_logs"
+
+# 6. Open Settings Hub
+- tapOn:
+    point: "90%,96%" # Tab 5: Settings
+- takeScreenshot: "p6_13_settings_hub"
+
+# 7. Open Due Automation Details
+- runFlow:
+    when:
+      visible: ".*Due Automation.*"
+    commands:
+      - tapOn: ".*Due Automation.*"
+      - takeScreenshot: "p6_14_settings_due_automation"
+      - back
+
+# 8. Open House Rules
+- runFlow:
+    when:
+      visible: ".*House Rules.*"
+    commands:
+      - tapOn: ".*House Rules.*"
+      - takeScreenshot: "p6_15_settings_rules"
+      - back

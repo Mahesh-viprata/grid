@@ -1,0 +1,52 @@
+appId: com.hostelgrid.hostelgrid
+---
+# Spot Bed Availability & Future Vacancy Finder Maestro E2E Test Flow
+- launchApp:
+    clearState: false
+
+# 1. Assert Dashboard & Verify Spot Availability Entrypoints
+- assertVisible: ".*Sri Balaji.*"
+- assertVisible: ".*Spot Availability.*"
+- takeScreenshot: "spot_01_dashboard_entrypoint"
+
+# 2. Tap Spot Availability Quick Action to Launch Availability Screen
+- tapOn: ".*Spot Availability.*"
+- assertVisible: ".*Spot Bed Availability.*"
+- assertVisible: ".*Prospective Move-in Date.*"
+- takeScreenshot: "spot_02_bed_availability_default_today"
+
+# 3. Test Future Date Vacancy Filtering (In 7 Days Preset)
+- tapOn: ".*In 7 Days.*"
+- takeScreenshot: "spot_03_future_vacancy_7d"
+
+# 4. Test Sharing Model Filtering
+- runFlow:
+    when:
+      visible: ".*2-Share.*"
+    commands:
+      - tapOn: ".*2-Share.*"
+      - takeScreenshot: "spot_04_filtered_2sharing"
+
+# 5. Inspect Roommates in Room Header
+- runFlow:
+    when:
+      visible: ".*Roommates in Room.*"
+    commands:
+      - takeScreenshot: "spot_05_roommate_compatibility_preview"
+
+# 6. Test 1-Tap Handshake to Walk-in Admission
+- runFlow:
+    when:
+      visible: ".*Admit Walk-in.*"
+    commands:
+      - tapOn:
+          text: ".*Admit Walk-in.*"
+          index: 0
+      - assertVisible: ".*Walk-in Admission.*"
+      - takeScreenshot: "spot_06_prefilled_admission_handshake"
+      - back
+
+# 7. Test Return to Dashboard via Back Navigation
+- back
+- assertVisible: ".*Sri Balaji.*"
+- takeScreenshot: "spot_07_returned_to_dashboard"

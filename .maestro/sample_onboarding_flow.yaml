@@ -1,0 +1,7 @@
+appId: com.hostelgrid.hostelgrid
+---
+- launchApp:
+    clearState: false
+- assertVisible: "HostelGrid Onboarding"
+- assertVisible: "1. Property"
+- assertVisible: "Hostel Identity & Rules"

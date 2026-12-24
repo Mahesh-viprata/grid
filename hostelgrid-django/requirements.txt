@@ -1,0 +1,7 @@
+# ==============================================================================
+# File: requirements.txt
+# Project: HostelGrid Django 6.1 Backend
+# Purpose: Pinned Python dependencies for Django 6.1, DRF, SimpleJWT, PostgreSQL
+#          (psycopg v3), Redis, Zstandard/Brotli compression, Unfold Admin,
+#          Tailwind/HTMX integration, Argon2id hashing, and security hardening.
+# ==============================================================================

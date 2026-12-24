@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity &amp; Sessions — HostelGrid Super Admin Suite</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/hallmark-light.css" />
+</head>
+
+<body data-page="activity" class="min-h-screen flex flex-col">
+  <div class="flex flex-1 min-h-screen">
+    <!-- ======================================================================
+         LEFT NAVIGATION SIDEBAR — Working Links to All Tab HTML Files
+         ====================================================================== -->
+    <aside class="w-64 bg-[#F3F1EC] border-r border-[#E6E4DD] flex flex-col justify-between shrink-0 select-none">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-[#E6E4DD]">
+          <a href="hostels-and-properties.html" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#0F766E] text-white flex items-center justify-center font-display font-bold text-base shadow-sm">
+              H
+            </div>
+            <div>
+              <span class="font-display font-semibold text-[16px] text-[#141619] tracking-tight block leading-none">
+                HostelGrid
+              </span>
+              <span class="text-[11px] text-[#68707C] font-medium block mt-1">
+                Property Admin Suite
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="p-3 space-y-1" aria-label="Super Admin Navigation">
+          <a href="hostels-and-properties.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Hostels &amp; Properties</span>
+            </span>
+            <span id="nav-count-hostels" class="text-xs font-mono text-[#68707C]">6</span>
+          </a>
+
+          <a href="users-management.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Users Management</span>
+            </span>
+            <span id="nav-count-users" class="text-xs font-mono text-[#68707C]">12</span>
+          </a>
+
+          <a href="groups-and-roles.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Groups &amp; Roles</span>
+            </span>
+            <span id="nav-count-groups" class="text-xs font-mono text-[#68707C]">7</span>
+          </a>
+
+          <a href="role-permissions.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Permissions Matrix</span>
+            </span>
+            <span id="nav-count-permissions" class="text-xs font-mono text-[#68707C]">24</span>
+          </a>
+
+          <a href="subscriptions-and-billing.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Subscriptions &amp; Billing</span>
+            </span>
+            <span id="nav-count-subscriptions" class="text-xs font-mono font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full">2 Due</span>
+          </a>
+
+          <a href="activity-and-sessions.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold bg-white text-[#141619] shadow-sm border border-[#E6E4DD]">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+              <span>Activity &amp; Sessions</span>
+            </span>
+            <span id="nav-count-activity" class="text-xs font-mono text-[#68707C] bg-[#F3F1EC] px-2 py-0.5 rounded-full">5</span>
+          </a>
+
+          <div class="pt-4 mt-4 border-t border-[#E6E4DD] space-y-1">
+            <p class="px-3 text-[11px] font-semibold text-[#68707C] mb-1.5">Design System &amp; Auth</p>
+            <a href="component-showcase.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-[#0F766E] bg-white/80 hover:bg-white border border-[#99F6E4] transition-colors">
+              <span>8-State UI Component Sheet</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="login.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+              <span>Sign-In &amp; 2-Step Auth</span>
+              <span>&rarr;</span>
+            </a>
+            <button type="button" onclick="window.resetAllSampleData()" class="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#68707C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+              <span>Reset Sample CRUD Data</span>
+              <span>&#8635;</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-[#E6E4DD] bg-[#EFECE5]">
+        <div class="flex items-center justify-between px-2 py-1.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-[#141619] text-white flex items-center justify-center text-xs font-semibold shrink-0">
+              AM
+            </div>
+            <div class="truncate">
+              <p class="text-xs font-semibold text-[#141619] truncate">Arjun Mehta</p>
+              <p class="text-[11px] text-[#68707C] truncate">Super Admin</p>
+            </div>
+          </div>
+          <a href="login.html" class="text-xs font-medium text-[#4B525C] hover:text-[#141619] px-2 py-1 rounded hover:bg-black/5">
+            Sign out
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN CONTENT AREA — Tab 6: Activity Log & Active Device Sessions
+         ====================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-[#FAF9F5] border-b border-[#E6E4DD] px-8 flex items-center justify-between shrink-0">
+        <div>
+          <h1 class="text-lg font-bold text-[#141619] tracking-tight leading-tight">Activity &amp; Sessions</h1>
+          <p class="text-xs text-[#68707C]">Plain-English administrative activity trail and active signed-in web &amp; mobile devices</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative w-72">
+            <svg class="w-4 h-4 text-[#68707C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input id="act-search-input" type="search" placeholder="Search activity or actor..." aria-label="Search activity log" class="hg-input pl-9" />
+          </div>
+
+          <button type="button" onclick="window.openModalWithGsap('activity-note-modal')" class="hg-btn hg-btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Log Compliance Note</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-8 py-7 pb-12 max-w-[1440px] w-full mx-auto space-y-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- LEFT 7 COLS: CHRONOLOGICAL ACTIVITY LOG -->
+          <section class="lg:col-span-7 bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#E6E4DD] flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-[#141619]">Recent Admin Activity</h2>
+                <p class="text-xs text-[#68707C]">Every Create, Update, and Delete across all tabs is recorded here automatically</p>
+              </div>
+              <select id="act-category-filter" class="hg-input !w-48 !h-9 !text-xs">
+                <option value="All">All Categories</option>
+                <option value="Users Management">Users Management</option>
+                <option value="Permissions & Groups">Permissions &amp; Groups</option>
+                <option value="Hostels & Properties">Hostels &amp; Properties</option>
+                <option value="Subscriptions & Billing">Subscriptions &amp; Billing</option>
+              </select>
+            </div>
+
+            <div id="activity-log-list" class="divide-y divide-[#E6E4DD]"></div>
+          </section>
+
+          <!-- RIGHT 5 COLS: ACTIVE DEVICE SESSIONS -->
+          <section class="lg:col-span-5 bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#E6E4DD]">
+              <h2 class="text-base font-bold text-[#141619]">Active Signed-In Devices</h2>
+              <p class="text-xs text-[#68707C] mt-0.5">Force sign-out any lost phone or unrecognized browser session</p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#FAF9F5] border-b border-[#E6E4DD] text-[11px] font-semibold text-[#68707C]">
+                    <th class="py-2.5 pl-6 pr-2">User</th>
+                    <th class="py-2.5 px-2">Device &amp; Location</th>
+                    <th class="py-2.5 px-2">Status</th>
+                    <th class="py-2.5 pl-2 pr-6 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="sessions-table-body" class="divide-y divide-[#E6E4DD] text-xs"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: LOG COMPLIANCE NOTE -->
+  <dialog id="activity-note-modal" class="m-0 ml-auto h-screen max-h-screen w-full max-w-lg bg-white border-l border-[#E6E4DD] p-0 shadow-2xl text-[#141619]">
+    <form onsubmit="window.saveActivityNoteForm(event)" class="hg-modal-panel h-full flex flex-col justify-between">
+      <div>
+        <div class="px-6 py-5 border-b border-[#E6E4DD] flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-[#141619]">Log Manual Compliance Note</h2>
+            <p class="text-xs text-[#68707C] mt-0.5">Record an audit note or quarterly access review entry</p>
+          </div>
+          <button type="button" onclick="window.closeModalWithGsap('activity-note-modal')" class="text-sm text-[#68707C] hover:text-[#141619] px-2 py-1 rounded">Close</button>
+        </div>
+
+        <div class="p-6 space-y-4">
+          <div>
+            <label for="note-title" class="block text-xs font-semibold text-[#141619] mb-1.5">Activity Title</label>
+            <input id="note-title" type="text" required placeholder="e.g., Q4 Warden Permission Review Completed" class="hg-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="note-category" class="block text-xs font-semibold text-[#141619] mb-1.5">Category</label>
+              <select id="note-category" class="hg-input">
+                <option value="Permissions & Groups">Permissions &amp; Groups</option>
+                <option value="Users Management">Users Management</option>
+                <option value="Hostels & Properties">Hostels &amp; Properties</option>
+                <option value="Subscriptions & Billing">Subscriptions &amp; Billing</option>
+              </select>
+            </div>
+            <div>
+              <label for="note-severity" class="block text-xs font-semibold text-[#141619] mb-1.5">Entry Type</label>
+              <select id="note-severity" class="hg-input">
+                <option value="Standard">Standard</option>
+                <option value="Warning">Attention / Warning</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="note-summary" class="block text-xs font-semibold text-[#141619] mb-1.5">Plain-English Summary</label>
+            <textarea id="note-summary" required placeholder="Describe the review or administrative action taken..." class="hg-input"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#FAF9F5] border-t border-[#E6E4DD] flex items-center justify-end gap-3">
+        <button type="button" onclick="window.closeModalWithGsap('activity-note-modal')" class="hg-btn hg-btn-secondary">Cancel</button>
+        <button type="submit" class="hg-btn hg-btn-primary">Save Activity Entry</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data/hostelgrid_dataset.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

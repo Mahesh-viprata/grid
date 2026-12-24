@@ -1,0 +1,108 @@
+appId: com.hostelgrid.hostelgrid
+---
+# Comprehensive 28-Resident Full Operational Spectrum Flow
+
+- launchApp:
+    clearState: false
+
+# 1. Dashboard View
+- assertVisible: ".*Sri Balaji.*"
+- takeScreenshot: "p6_01_dashboard_kpis"
+
+# 2. Bed Matrix Floor 1
+- tapOn: ".*2D Bed Matrix.*"
+- assertVisible: ".*Floor 1.*"
+- takeScreenshot: "p6_02_bed_matrix_f1"
+
+# 3. Bed Matrix Floor 2
+- runFlow:
+    when:
+      visible: ".*Floor 2.*"
+    commands:
+      - tapOn: ".*Floor 2.*"
+      - takeScreenshot: "p6_03_bed_matrix_f2"
+      - tapOn: ".*Floor 1.*"
+
+# 4. Bed Details Bottom Sheet (Occupied Bed 101-A)
+- runFlow:
+    when:
+      visible: ".*101-A.*"
+    commands:
+      - tapOn: ".*101-A.*"
+      - takeScreenshot: "p6_04_bed_details_occupied"
+      - back
+
+# 5. Dues & Collections - All Unpaid
+- tapOn: ".*Dues.*"
+- takeScreenshot: "p6_05_dues_all_unpaid"
+
+# 6. Dues - 🚨 Breach Queue
+- runFlow:
+    when:
+      visible: ".*Breach.*"
+    commands:
+      - tapOn: ".*Breach.*"
+      - takeScreenshot: "p6_06_dues_breach_queue"
+
+# 7. Dues - PTP Snoozed Queue
+- runFlow:
+    when:
+      visible: ".*PTP.*"
+    commands:
+      - tapOn: ".*PTP.*"
+      - takeScreenshot: "p6_07_dues_ptp_queue"
+
+# 8. Walk-in Admission Form
+- tapOn: ".*Dashboard.*"
+- tapOn: ".*Walk-in.*"
+- takeScreenshot: "p6_08_walkin_admission_form"
+- back
+
+# 9. Vacating Pipeline & Turnover Projection
+- tapOn: ".*Notice Pipeline.*"
+- takeScreenshot: "p6_09_vacating_pipeline"
+
+# 10. Complete Vacate Settlement Dialog
+- runFlow:
+    when:
+      visible: ".*Complete Vacate.*"
+    commands:
+      - tapOn: ".*Complete Vacate.*"
+      - takeScreenshot: "p6_10_checkout_settlement_dialog"
+      - back
+
+- back
+
+# 11. Incidents Diary (Infractions)
+- tapOn: ".*Incidents.*"
+- takeScreenshot: "p6_11_incidents_infractions"
+
+# 12. Incidents Diary (User Logs)
+- runFlow:
+    when:
+      visible: ".*User Logs.*"
+    commands:
+      - tapOn: ".*User Logs.*"
+      - takeScreenshot: "p6_12_incidents_user_logs"
+
+# 13. Settings Hub
+- tapOn: ".*Settings.*"
+- takeScreenshot: "p6_13_settings_hub"
+
+# 14. Due Automation Rules
+- runFlow:
+    when:
+      visible: ".*Due Automation.*"
+    commands:
+      - tapOn: ".*Due Automation.*"
+      - takeScreenshot: "p6_14_settings_due_automation"
+      - back
+
+# 15. House Rules
+- runFlow:
+    when:
+      visible: ".*Rules.*"
+    commands:
+      - tapOn: ".*Rules.*"
+      - takeScreenshot: "p6_15_settings_rules"
+      - back

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "HostelGrid Operational User Step-by-Step Sequence",
+    "output": "wireframes/hostelgrid-user-sequence.html",
+    "viewBox": [1120, 1070],
+    "column_fit": "spread",
+    "animation": "trace",
+    "quality_profile": "standard"
+  },
+  "participants": [
+    { "id": "owner", "type": "external", "label": "Hostel Owner", "sublabel": "PG Manager" },
+    { "id": "mobile", "type": "frontend", "label": "Flutter UI", "sublabel": "Bed Matrix & Forms" },
+    { "id": "bloc", "type": "backend", "label": "BLoC Engine", "sublabel": "Admission & Dues" },
+    { "id": "sqlite", "type": "database", "label": "Local SQLite", "sublabel": "0ms ACID Engine" },
+    { "id": "whatsapp", "type": "messagebus", "label": "WhatsApp Gateway", "sublabel": "Legal Demands" }
+  ],
+  "segments": [
+    { "from": 150, "to": 360, "label": "1. Bed Matrix & 60s Walk-In Intake" },
+    { "from": 380, "to": 590, "label": "2. Rent Dues & Dual-Threshold Breach" },
+    { "from": 610, "to": 780, "label": "3. 15-Day Turnover & Deposit Refund" },
+    { "from": 800, "to": 980, "label": "4. Spot Availability & Vacancy Discovery" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "owner", "to": "mobile", "y": 165, "label": "1. Tap Vacant Bed 105-D", "variant": "default" },
+    { "id": "m2", "from": "mobile", "to": "bloc", "y": 200, "label": "BedMatrixBloc.SelectBed('105-D')", "variant": "emphasis" },
+    { "id": "m3", "from": "bloc", "to": "sqlite", "y": 235, "label": "SELECT * FROM rooms WHERE id='r_105'", "variant": "default" },
+    { "id": "m4", "from": "sqlite", "to": "mobile", "y": 270, "label": "Render Roommate Fit (Kiran & Anand)", "variant": "return" },
+    { "id": "m5", "from": "owner", "to": "mobile", "y": 305, "label": "Submit 10 Intake Fields (+ ₹7,000 Rent)", "variant": "emphasis" },
+    { "id": "m6", "from": "mobile", "to": "sqlite", "y": 340, "label": "BEGIN TRANSACTION; INSERT resident; UPDATE beds OCCUPIED;", "variant": "emphasis" },
+
+    { "id": "m7", "from": "owner", "to": "mobile", "y": 395, "label": "2. Open Dues Ledger (/dues)", "variant": "default" },
+    { "id": "m8", "from": "mobile", "to": "bloc", "y": 430, "label": "DuesBloc.FilterBreach()", "variant": "emphasis" },
+    { "id": "m9", "from": "bloc", "to": "sqlite", "y": 465, "label": "SELECT * FROM dues WHERE is_breach=1", "variant": "default" },
+    { "id": "m10", "from": "sqlite", "to": "mobile", "y": 500, "label": "Display Vijay (₹16.2k Arrears > ₹6k Deposit)", "variant": "return" },
+    { "id": "m11", "from": "owner", "to": "whatsapp", "y": 535, "label": "Tap Legal WhatsApp Notice (Clause 8)", "variant": "security" },
+    { "id": "m12", "from": "whatsapp", "to": "mobile", "y": 570, "label": "Dispatched to +91 9876543210 (PTP Logged)", "variant": "return" },
+
+    { "id": "m13", "from": "owner", "to": "mobile", "y": 625, "label": "3. Select Deepak Joshi in Vacating Pipeline", "variant": "default" },
+    { "id": "m14", "from": "mobile", "to": "bloc", "y": 660, "label": "VacatingBloc.CheckoutSettlement()", "variant": "emphasis" },
+    { "id": "m15", "from": "bloc", "to": "sqlite", "y": 695, "label": "UPDATE beds SET status='available'; UPDATE dues SET settled=1;", "variant": "emphasis" },
+    { "id": "m16", "from": "sqlite", "to": "mobile", "y": 730, "label": "Deposit ₹5,000 Refunded • Bed Released to Green", "variant": "return" },
+    { "id": "m17", "from": "mobile", "to": "owner", "y": 765, "label": "2D Matrix Updated (0ms local)", "variant": "return" },
+
+    { "id": "m18", "from": "owner", "to": "mobile", "y": 815, "label": "4. Tap 'Spot Availability' (Target: Oct 15)", "variant": "default" },
+    { "id": "m19", "from": "mobile", "to": "bloc", "y": 848, "label": "AvailabilityBloc.Filter(date: '2026-10-15', sharing: '2-Share')", "variant": "emphasis" },
+    { "id": "m20", "from": "bloc", "to": "sqlite", "y": 880, "label": "SELECT beds WHERE vacant OR vacating_date <= '2026-10-15'", "variant": "default" },
+    { "id": "m21", "from": "sqlite", "to": "mobile", "y": 912, "label": "Bed 201-B Ready Now • Roommate: Aman Verma (SWE @ TCS)", "variant": "return" },
+    { "id": "m22", "from": "owner", "to": "mobile", "y": 944, "label": "Tap 'Book Now' ➔ 1-Tap Handshake to Admission", "variant": "emphasis" },
+    { "id": "m23", "from": "mobile", "to": "owner", "y": 976, "label": "Opens /admission pre-filled with Bed 201-B & ₹8,500 rent", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "mobile", "from": 160, "to": 348, "type": "frontend" },
+    { "participant": "bloc", "from": 195, "to": 348, "type": "backend" },
+    { "participant": "sqlite", "from": 230, "to": 348, "type": "database" },
+    { "participant": "mobile", "from": 390, "to": 575, "type": "frontend" },
+    { "participant": "whatsapp", "from": 530, "to": 573, "type": "messagebus" },
+    { "participant": "mobile", "from": 620, "to": 770, "type": "frontend" },
+    { "participant": "sqlite", "from": 690, "to": 735, "type": "database" },
+    { "participant": "mobile", "from": 810, "to": 980, "type": "frontend" },
+    { "participant": "bloc", "from": 843, "to": 885, "type": "backend" },
+    { "participant": "sqlite", "from": 875, "to": 917, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Local First 0ms Response",
+      "items": [
+        "100% offline-ready SQLite transaction guarantees zero wait times",
+        "Bed locking and admission occur within a single SQLite ACID transaction",
+        "RedBus 2D matrix renders 70+ beds synchronously with zero network lag"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Dual-Threshold Breach Enforcement",
+      "items": [
+        "Threshold 1: 5-Day Rent Overdue triggers soft WhatsApp reminder",
+        "Threshold 2: Arrears exceed Security Deposit triggering formal eviction clause",
+        "PTP (Promise to Pay) commitment snoozes alert until agreed promise date"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "15-Day Turnover Pipeline",
+      "items": [
+        "Advance notice tracking prevents vacant bed income leakage",
+        "Automated checkout settlement deducts unpaid utility and incident fines",
+        "Bed automatically transitions back to VACANT upon deposit release"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Spot Bed Availability Engine",
+      "items": [
+        "Eliminates floor-by-floor matrix hunting during prospective tenant inquiries",
+        "Evaluates spot vacant beds alongside vacating departures in 0ms SQLite join",
+        "Previews existing roommate profiles to ensure lifestyle and hygiene fit",
+        "1-tap transition into Walk-in Admission with pre-locked bed and tariff"
+      ]
+    }
+  ]
+}

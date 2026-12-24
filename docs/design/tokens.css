@@ -1,0 +1,349 @@
+/**
+ * HostelGrid Design System Tokens — CSS Custom Properties
+ * Platform: Mobile-first Web / Flutter Web / Prototype Review
+ * Theme: Dark Luxury Operational Canvas (#090d16)
+ * Compliance: WCAG 2.1 AA (4.5:1 text, 3:1 UI components)
+ */
+
+:root {
+  /* Canvas & Surface Colors */
+  --sf-color-canvas: #090d16;
+  --sf-color-card: #0f172a;
+  --sf-color-card-elevated: #1e293b;
+  --sf-color-card-highlight: #24324a;
+  --sf-color-input-bg: #131b2e;
+
+  /* Borders */
+  --sf-border-subtle: rgba(255, 255, 255, 0.08);
+  --sf-border-medium: rgba(255, 255, 255, 0.14);
+  --sf-border-strong: rgba(255, 255, 255, 0.24);
+  --sf-border-focus: #2dd4bf;
+
+  /* Brand Accents */
+  --sf-color-teal-primary: #0d9488;
+  --sf-color-teal-accent: #2dd4bf;
+  --sf-color-teal-dark: #115e59;
+  --sf-color-teal-tint: rgba(45, 212, 191, 0.12);
+  --sf-color-indigo-primary: #6366f1;
+  --sf-color-indigo-accent: #818cf8;
+  --sf-color-indigo-dark: #4338ca;
+  --sf-color-indigo-tint: rgba(99, 102, 241, 0.14);
+
+  /* Bed Status Operational Palette (60 FPS RedBus Matrix) */
+  /* 1. Vacant (Emerald Green) */
+  --sf-bed-vacant-base: #10b981;
+  --sf-bed-vacant-text: #34d399;
+  --sf-bed-vacant-tint: rgba(16, 185, 129, 0.16);
+  --sf-bed-vacant-border: rgba(16, 185, 129, 0.40);
+  --sf-bed-vacant-glow: 0 0 14px rgba(16, 185, 129, 0.32);
+
+  /* 2. Occupied (Crimson Red) */
+  --sf-bed-occupied-base: #ef4444;
+  --sf-bed-occupied-text: #f87171;
+  --sf-bed-occupied-tint: rgba(239, 68, 68, 0.16);
+  --sf-bed-occupied-border: rgba(239, 68, 68, 0.40);
+  --sf-bed-occupied-glow: 0 0 14px rgba(239, 68, 68, 0.28);
+
+  /* 3. Advance-Locked (Amber Gold) */
+  --sf-bed-advance-base: #f59e0b;
+  --sf-bed-advance-text: #fbbf24;
+  --sf-bed-advance-tint: rgba(245, 158, 11, 0.16);
+  --sf-bed-advance-border: rgba(245, 158, 11, 0.40);
+  --sf-bed-advance-glow: 0 0 14px rgba(245, 158, 11, 0.28);
+
+  /* 4. Vacating Soon - 15d Notice (Deep Orange) */
+  --sf-bed-vacating-base: #f97316;
+  --sf-bed-vacating-text: #fb923c;
+  --sf-bed-vacating-tint: rgba(249, 115, 22, 0.16);
+  --sf-bed-vacating-border: rgba(249, 115, 22, 0.40);
+  --sf-bed-vacating-glow: 0 0 14px rgba(249, 115, 22, 0.28);
+
+  /* 5. Maintenance (Slate Grey) */
+  --sf-bed-maintenance-base: #64748b;
+  --sf-bed-maintenance-text: #cbd5e1;
+  --sf-bed-maintenance-tint: rgba(100, 116, 139, 0.20);
+  --sf-bed-maintenance-border: rgba(100, 116, 139, 0.40);
+  --sf-bed-maintenance-glow: 0 0 12px rgba(100, 116, 139, 0.25);
+
+  /* Typography Scale */
+  --sf-font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sf-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sf-font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Font Sizes */
+  --sf-text-2xs: 0.625rem; /* 10px */
+  --sf-text-xs: 0.6875rem; /* 11px */
+  --sf-text-sm: 0.8125rem; /* 13px */
+  --sf-text-base: 0.875rem; /* 14px */
+  --sf-text-md: 1.0rem;    /* 16px */
+  --sf-text-lg: 1.125rem;  /* 18px */
+  --sf-text-xl: 1.25rem;   /* 20px */
+  --sf-text-2xl: 1.5rem;   /* 24px */
+  --sf-text-3xl: 1.75rem;  /* 28px */
+  --sf-text-4xl: 2.125rem; /* 34px */
+
+  /* Text Colors & WCAG 2.1 AA Contrast Ratings (vs #0f172a / #090d16) */
+  --sf-text-primary: #f8fafc;   /* 17.06:1 / 18.57:1 (AAA) */
+  --sf-text-secondary: #cbd5e1; /* 12.02:1 / 13.09:1 (AAA) */
+  --sf-text-muted: #94a3b8;     /* 6.96:1 / 7.58:1 (AAA) */
+  --sf-text-subtle: #64748b;    /* 3.75:1 (UI components / large text) */
+  --sf-text-inverse: #090d16;
+
+  /* Action & Integrations */
+  --sf-action-whatsapp: #22c55e;
+  --sf-action-whatsapp-tint: rgba(34, 197, 94, 0.16);
+  --sf-action-whatsapp-border: rgba(34, 197, 94, 0.40);
+  --sf-action-destructive: #ef4444;
+  --sf-action-disabled: rgba(255, 255, 255, 0.25);
+
+  /* Spacing (4px baseline grid) */
+  --sf-space-0: 0px;
+  --sf-space-1: 4px;
+  --sf-space-2: 8px;
+  --sf-space-3: 12px;
+  --sf-space-4: 16px;
+  --sf-space-5: 20px;
+  --sf-space-6: 24px;
+  --sf-space-8: 32px;
+  --sf-space-10: 40px;
+  --sf-space-12: 48px;
+  --sf-space-16: 64px;
+
+  /* Corner Radius */
+  --sf-radius-none: 0px;
+  --sf-radius-xs: 4px;
+  --sf-radius-sm: 6px;
+  --sf-radius-md: 10px;
+  --sf-radius-lg: 14px;
+  --sf-radius-xl: 18px;
+  --sf-radius-2xl: 24px;
+  --sf-radius-pill: 9999px;
+
+  /* Elevation Shadows */
+  --sf-shadow-level0: none;
+  --sf-shadow-level1: 0 2px 8px rgba(0, 0, 0, 0.40);
+  --sf-shadow-level2: 0 4px 16px rgba(0, 0, 0, 0.50);
+  --sf-shadow-level3: 0 8px 28px rgba(0, 0, 0, 0.60);
+  --sf-shadow-level4: 0 16px 40px rgba(0, 0, 0, 0.75);
+  --sf-shadow-glow-teal: 0 0 16px rgba(45, 212, 191, 0.28);
+  --sf-shadow-glow-vacant: 0 0 14px rgba(16, 185, 129, 0.32);
+
+  /* Touch Targets (WCAG 2.1 AA requirement: minimum 44x44px) */
+  --sf-touch-min: 44px;
+  --sf-touch-recommended: 48px;
+  --sf-touch-generous: 56px;
+
+  /* Motion Timings */
+  --sf-duration-instant: 100ms;
+  --sf-duration-fast: 180ms;
+  --sf-duration-normal: 260ms;
+  --sf-duration-slow: 380ms;
+  --sf-ease-standard: cubic-bezier(0.4, 0.0, 0.2, 1.0);
+  --sf-ease-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1.0);
+  --sf-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Base Body Styles for Mobile Canvas */
+body.hostelgrid-app {
+  background-color: var(--sf-color-canvas);
+  color: var(--sf-text-primary);
+  font-family: var(--sf-font-body);
+  font-size: var(--sf-text-base);
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* High-Taste Card Surface */
+.sf-card {
+  background-color: var(--sf-color-card);
+  border: 1px solid var(--sf-border-subtle);
+  border-radius: var(--sf-radius-lg);
+  box-shadow: var(--sf-shadow-level1);
+  box-sizing: border-box;
+  transition: border-color var(--sf-duration-fast) var(--sf-ease-standard),
+              box-shadow var(--sf-duration-fast) var(--sf-ease-standard);
+}
+
+.sf-card-elevated {
+  background-color: var(--sf-color-card-elevated);
+  border: 1px solid var(--sf-border-medium);
+  border-radius: var(--sf-radius-xl);
+  box-shadow: var(--sf-shadow-level3);
+}
+
+/* Accessibility Visible Focus Ring */
+:focus-visible,
+.sf-focus-visible:focus {
+  outline: 2px solid var(--sf-border-focus);
+  outline-offset: 2px;
+}
+
+/* BedChip Widget CSS Specifications (44x44px minimum touch target) */
+.sf-bed-chip {
+  min-width: var(--sf-touch-min);
+  min-height: var(--sf-touch-min);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sf-space-1) var(--sf-space-2);
+  border-radius: var(--sf-radius-md);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  box-sizing: border-box;
+  position: relative;
+  font-family: var(--sf-font-mono);
+  font-size: var(--sf-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform var(--sf-duration-fast) var(--sf-ease-spring),
+              box-shadow var(--sf-duration-fast) var(--sf-ease-standard);
+}
+
+.sf-bed-chip:active {
+  transform: scale(0.93);
+}
+
+.sf-bed-chip--vacant {
+  background-color: var(--sf-bed-vacant-tint);
+  border-color: var(--sf-bed-vacant-border);
+  color: var(--sf-bed-vacant-text);
+}
+
+.sf-bed-chip--vacant:hover,
+.sf-bed-chip--vacant:focus-visible {
+  box-shadow: var(--sf-bed-vacant-glow);
+  border-color: var(--sf-bed-vacant-base);
+}
+
+.sf-bed-chip--occupied {
+  background-color: var(--sf-bed-occupied-tint);
+  border-color: var(--sf-bed-occupied-border);
+  color: var(--sf-bed-occupied-text);
+}
+
+.sf-bed-chip--advance {
+  background-color: var(--sf-bed-advance-tint);
+  border-color: var(--sf-bed-advance-border);
+  color: var(--sf-bed-advance-text);
+}
+
+.sf-bed-chip--vacating {
+  background-color: var(--sf-bed-vacating-tint);
+  border-color: var(--sf-bed-vacating-border);
+  color: var(--sf-bed-vacating-text);
+}
+
+.sf-bed-chip--maintenance {
+  background-color: var(--sf-bed-maintenance-tint);
+  border-color: var(--sf-bed-maintenance-border);
+  color: var(--sf-bed-maintenance-text);
+}
+
+/* Metric Stat Card Widget */
+.sf-metric-card {
+  position: relative;
+  overflow: hidden;
+  padding: var(--sf-space-4);
+  border-radius: var(--sf-radius-lg);
+  background-color: var(--sf-color-card);
+  border: 1px solid var(--sf-border-subtle);
+  cursor: pointer;
+  transition: transform var(--sf-duration-fast) var(--sf-ease-standard),
+              border-color var(--sf-duration-fast) var(--sf-ease-standard);
+}
+
+.sf-metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--metric-accent, var(--sf-color-teal-accent));
+}
+
+.sf-metric-card:active {
+  transform: scale(0.98);
+}
+
+/* WhatsApp Action 1-Tap Trigger Button */
+.sf-btn-whatsapp {
+  min-height: var(--sf-touch-min);
+  padding: var(--sf-space-2) var(--sf-space-4);
+  border-radius: var(--sf-radius-pill);
+  background-color: var(--sf-action-whatsapp-tint);
+  border: 1.5px solid var(--sf-action-whatsapp-border);
+  color: #4ade80;
+  font-family: var(--sf-font-body);
+  font-weight: 600;
+  font-size: var(--sf-text-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+  cursor: pointer;
+  transition: background-color var(--sf-duration-fast) var(--sf-ease-standard);
+}
+
+.sf-btn-whatsapp:hover,
+.sf-btn-whatsapp:focus-visible {
+  background-color: rgba(34, 197, 94, 0.28);
+  border-color: var(--sf-action-whatsapp);
+}
+
+/* Bottom Navigation Bar */
+.sf-bottom-nav {
+  height: 64px;
+  background-color: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--sf-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 var(--sf-space-2);
+}
+
+.sf-bottom-nav-item {
+  min-width: var(--sf-touch-min);
+  min-height: var(--sf-touch-generous);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--sf-text-muted);
+  font-size: var(--sf-text-xs);
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+}
+
+.sf-bottom-nav-item.is-active {
+  color: var(--sf-color-teal-accent);
+  font-weight: 700;
+}
+
+.sf-bottom-nav-item.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 16px;
+  height: 3px;
+  border-radius: var(--sf-radius-pill);
+  background-color: var(--sf-color-teal-accent);
+  box-shadow: var(--sf-shadow-glow-teal);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gate": "GATE 2: Wireframes & Architecture",
+  "phase": 2,
+  "phaseDescription": "Phase 2 \u2014 Wireframes & Architecture",
+  "passed": false,
+  "status": "AWAITING_CAPTAIN_APPROVAL",
+  "signedBy": null,
+  "timestamp": "2026-09-09T12:00:00Z",
+  "artifactDigest": "04d88ff8f99baecd1c872210701b4fc263a581c017965a65f3ea9f7c0a110589",
+  "deliverables": [
+    {
+      "path": "projects/stayflow/docs/architecture.md",
+      "description": "Complete system architecture specification covering topology, clean architecture in Flutter, GAS LockService pessimistic locking, dynamic setup guardrail, reactive dashboard KPI engine, flexible payment cycles, follow-up & PTP engine, and settings.",
+      "sha256": "75a119928a63bff378a7dfe6d975a681d01653f8fdfb5e490ce4090b879f3bd7"
+    },
+    {
+      "path": "projects/stayflow/docs/data-model.md",
+      "description": "Authoritative relational data model covering Drift SQLite DDL, ER diagram, 12 table schemas, Google Sheets 1:1 tab header mappings, dynamic query predicates, and idempotency strategy.",
+      "sha256": "5e56c1a7f7d6c877cd5581b0b5ac8615a0050cb0f06f006eab45985232d98891"
+    },
+    {
+      "path": "projects/stayflow/archify/user-flow-dataflow.html",
+      "description": "Self-contained interactive Archify visualizer featuring SVG signal-flow simulator, end-to-end journey cards, interactive phone wireframe sandbox, dynamic reminder window slider (3-7 days), hard guardrail tester, PTP follow-up simulator, and schema inspector.",
+      "sha256": "04d88ff8f99baecd1c872210701b4fc263a581c017965a65f3ea9f7c0a110589"
+    },
+    {
+      "path": "projects/stayflow/archify/user-flow-dataflow.json",
+      "description": "Machine-readable Archify dataflow specification defining all stages, nodes, edges, contracts, state transitions, and UI flows.",
+      "sha256": "9e39ddd96d85d24fa86ed391917e4a6dcc7f81f7c153b3fba0c3c550dff33c85"
+    }
+  ]
+}

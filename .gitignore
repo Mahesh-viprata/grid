@@ -1,0 +1,75 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+**/graft/
+graphify-out/
+tools/
+tools/**
+*.log
+*.bak
+
+# Flutter / Dart / Android / iOS build outputs
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/coverage/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+**/android/.gradle/
+**/android/captures/
+**/android/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+app.*.symbols
+app.*.map.json
+
+# Node / web build output (static site and tooling)
+**/node_modules/
+.output/
+dist/
+dist-ssr/
+.vinxi/
+.tanstack/
+.nitro/
+.wrangler/
+.dev.vars
+*.local
+coverage/
+
+# Python / Django virtual environments & caches
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+db.sqlite3
+
+# Secrets, signing keystores & local env (NEVER commit)
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.keystore
+**/*.jks
+**/key.properties
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+**/.idea/
+*.iml
+*.ipr
+*.iws
+*.swp
+
+# Local scratch and test artifacts
+scratch/
+*.tmp
+.maestro.zip

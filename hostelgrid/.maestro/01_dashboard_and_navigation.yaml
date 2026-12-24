@@ -1,0 +1,36 @@
+appId: com.hostelgrid.hostelgrid
+name: Dashboard & Full Navigation Suite
+---
+- launchApp:
+    clearState: false
+
+# 1. Assert Dashboard Entry
+- assertVisible: ".*Sri Balaji.*"
+- assertVisible: ".*Room Inventory Breakdown.*"
+- takeScreenshot: "01_dashboard"
+
+# 2. Test Bed Matrix Tab
+- tapOn: ".*Bed Matrix.*"
+- assertVisible: ".*Floor.*"
+- takeScreenshot: "02_bed_matrix_tab"
+
+# 3. Test Dues Tab
+- tapOn: ".*Dues.*"
+- assertVisible: ".*Outstanding.*"
+- assertVisible: ".*Record Payment.*"
+- takeScreenshot: "03_dues_tab"
+
+# 4. Test Incidents Tab
+- tapOn: ".*Incidents.*"
+- assertVisible: ".*Incident.*"
+- takeScreenshot: "04_incidents_tab"
+
+# 5. Test Settings Tab
+- tapOn: ".*Settings.*"
+- assertVisible: ".*Settings.*"
+- takeScreenshot: "05_settings_tab"
+
+# 6. Return to Dashboard
+- tapOn: ".*Dashboard.*"
+- assertVisible: ".*Sri Balaji.*"
+- takeScreenshot: "06_dashboard_return"

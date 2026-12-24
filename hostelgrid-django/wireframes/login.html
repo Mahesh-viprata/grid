@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — HostelGrid Super Admin Suite</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/hallmark-light.css" />
+</head>
+
+<body data-page="login" class="min-h-screen flex flex-col justify-between p-6">
+  <!-- Top Bar -->
+  <header class="max-w-5xl w-full mx-auto flex items-center justify-between py-2">
+    <a href="hostels-and-properties.html" class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-[#0F766E] text-white flex items-center justify-center font-display font-bold text-base">H</div>
+      <span class="font-display font-semibold text-lg text-[#141619] tracking-tight">HostelGrid</span>
+    </a>
+    <div class="flex items-center gap-3">
+      <a href="component-showcase.html" class="text-xs font-medium text-[#4B525C] hover:text-[#141619]">8-State UI Component Sheet</a>
+      <a href="hostels-and-properties.html" class="text-xs font-semibold text-[#0F766E] hover:underline">Skip to Admin Dashboard &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Centered Sign-In Card -->
+  <main class="w-full max-w-md mx-auto my-auto py-8">
+    <div id="login-card" class="bg-white border border-[#E6E4DD] rounded-2xl p-8 shadow-[0_2px_12px_-4px_rgba(20,22,25,0.06)]">
+      <!-- STEP 1: EMAIL & PASSWORD -->
+      <div id="login-step-1">
+        <div class="mb-6">
+          <span class="hg-badge hg-badge-teal mb-2">Super Admin &amp; Staff Portal</span>
+          <h1 class="font-display text-2xl font-semibold text-[#141619] tracking-tight">Sign in to HostelGrid</h1>
+          <p class="text-sm text-[#4B525C] mt-1">Manage hostels, users, role groups, and permissions.</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); goToMfaStep();" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-[#141619] mb-1.5">Work Email Address</label>
+            <input id="login-email" type="email" value="arjun.mehta@hostelgrid.in" required class="hg-input" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="login-password" class="block text-xs font-semibold text-[#141619]">Password</label>
+              <a href="#reset" onclick="event.preventDefault(); alert('Password reset link sent to your work email.')" class="text-xs font-medium text-[#0F766E] hover:underline">Forgot password?</a>
+            </div>
+            <input id="login-password" type="password" value="••••••••••••" required class="hg-input" />
+          </div>
+
+          <button type="submit" class="hg-btn hg-btn-primary w-full mt-2">Continue to 2-Step Verification</button>
+        </form>
+      </div>
+
+      <!-- STEP 2: 6-DIGIT VERIFICATION CODE -->
+      <div id="login-step-2" class="mt-7 pt-6 border-t border-[#E6E4DD]">
+        <div class="flex items-center justify-between mb-2">
+          <p class="text-xs font-semibold text-[#141619]">2-Step Verification Code</p>
+          <span class="text-[11px] font-medium text-[#065F46] bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5 rounded-full">Code Sent</span>
+        </div>
+        <p class="text-xs text-[#68707C] mb-3">Enter the 6-digit verification code sent to your registered email or authenticator app.</p>
+
+        <div class="grid grid-cols-6 gap-2 mb-4" role="group" aria-label="6-digit verification code">
+          <input type="text" maxlength="1" value="4" aria-label="Digit 1" class="hg-input text-center font-mono font-semibold text-base px-0" />
+          <input type="text" maxlength="1" value="8" aria-label="Digit 2" class="hg-input text-center font-mono font-semibold text-base px-0" />
+          <input type="text" maxlength="1" value="2" aria-label="Digit 3" class="hg-input text-center font-mono font-semibold text-base px-0" />
+          <input type="text" maxlength="1" value="9" aria-label="Digit 4" class="hg-input text-center font-mono font-semibold text-base px-0" />
+          <input type="text" maxlength="1" value="1" aria-label="Digit 5" class="hg-input text-center font-mono font-semibold text-base px-0" />
+          <input type="text" maxlength="1" value="6" aria-label="Digit 6" class="hg-input text-center font-mono font-semibold text-base px-0" />
+        </div>
+
+        <a href="hostels-and-properties.html" class="hg-btn hg-btn-secondary w-full">Verify &amp; Open Admin Dashboard &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="max-w-5xl w-full mx-auto text-center py-2 text-xs text-[#68707C]">
+    HostelGrid Property Management System · Protected by 2-Step Verification
+  </footer>
+
+  <script>
+    function goToMfaStep() {
+      const s2 = document.getElementById("login-step-2");
+      if (window.gsap) {
+        gsap.fromTo(s2, { backgroundColor: "#ECFDF5" }, { backgroundColor: "#FFFFFF", duration: 0.8 });
+      }
+      s2.querySelector("input").focus();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+appId: com.hostelgrid.hostelgrid
+---
+# Comprehensive Full-App Screen & Modal Capture Flow (28 Residents Spectrum)
+
+- launchApp:
+    clearState: false
+
+# 1. Dashboard Page & Overview KPIs (28 Residents Scaled)
+- assertVisible: ".*Sri Balaji.*"
+- takeScreenshot: "p6_01_dashboard_full_scale"
+
+# 2. 2D Bed Matrix (Floor 1 & Floor 2)
+- tapOn: ".*2D Bed Matrix.*"
+- assertVisible: ".*Floor 1.*"
+- takeScreenshot: "p6_02_bed_matrix_f1"
+
+- runFlow:
+    when:
+      visible: ".*Floor 2.*"
+    commands:
+      - tapOn: ".*Floor 2.*"
+      - takeScreenshot: "p6_03_bed_matrix_f2"
+      - tapOn: ".*Floor 1.*"
+
+# 3. Vacant Bed Details Sheet
+- runFlow:
+    when:
+      visible: ".*105-D.*"
+    commands:
+      - tapOn: ".*105-D.*"
+      - takeScreenshot: "p6_04_bed_details_vacant_sheet"
+      - back
+
+# 4. Occupied Bed Details Sheet (Rahul Sharma / 101-A)
+- runFlow:
+    when:
+      visible: ".*101-A.*"
+    commands:
+      - tapOn: ".*101-A.*"
+      - takeScreenshot: "p6_05_bed_details_occupied_sheet"
+      - back
+
+# 5. Dues & Collections Hub
+- tapOn: ".*Dues.*"
+- takeScreenshot: "p6_06_dues_all_unpaid"
+
+- runFlow:
+    when:
+      visible: ".*Overdue.*"
+    commands:
+      - tapOn: ".*Overdue.*"
+      - takeScreenshot: "p6_07_dues_overdue"
+
+- runFlow:
+    when:
+      visible: ".*Breach / Lockout.*"
+    commands:
+      - tapOn: ".*Breach / Lockout.*"
+      - takeScreenshot: "p6_08_dues_breach_queue"
+
+- runFlow:
+    when:
+      visible: ".*Promise to Pay.*"
+    commands:
+      - tapOn: ".*Promise to Pay.*"
+      - takeScreenshot: "p6_09_dues_ptp_queue"
+
+# 6. Walk-in Admission Form
+- tapOn: ".*Dashboard.*"
+- tapOn: ".*+ Walk-in Resident.*"
+- takeScreenshot: "p6_10_walkin_admission_form"
+- back
+
+# 7. Vacating Pipeline & Turnover Projection
+- tapOn: ".*Notice Pipeline.*"
+- takeScreenshot: "p6_11_vacating_pipeline_projection"
+
+- runFlow:
+    when:
+      visible: ".*Checkout.*"
+    commands:
+      - tapOn: ".*Checkout.*"
+      - takeScreenshot: "p6_12_checkout_settlement_dialog"
+      - back
+
+- back
+
+# 8. Incidents & User Complaints Diary
+- tapOn: ".*Incidents.*"
+- takeScreenshot: "p6_13_incidents_diary_infractions"
+
+- runFlow:
+    when:
+      visible: ".*User Logs.*"
+    commands:
+      - tapOn: ".*User Logs.*"
+      - takeScreenshot: "p6_14_incidents_diary_user_logs"
+
+# 9. Settings Hub & Sub-Screens
+- tapOn: ".*Settings.*"
+- takeScreenshot: "p6_15_settings_hub"
+
+- runFlow:
+    when:
+      visible: ".*Due Automation.*"
+    commands:
+      - tapOn: ".*Due Automation.*"
+      - takeScreenshot: "p6_16_settings_due_automation"
+      - back
+
+- runFlow:
+    when:
+      visible: ".*Rules.*"
+    commands:
+      - tapOn: ".*Rules.*"
+      - takeScreenshot: "p6_17_settings_rules"
+      - back

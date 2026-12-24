@@ -1,0 +1,33 @@
+appId: com.hostelgrid.hostelgrid
+name: Resident Directory & Search Flow
+---
+- launchApp:
+    clearState: false
+
+- tapOn: ".*Dashboard.*"
+- assertVisible: ".*Sri Balaji.*"
+
+# 1. Tap Residents Overview Card
+- tapOn:
+    text: ".*Residents.*"
+    index: 0
+- assertVisible: ".*Resident.*"
+- takeScreenshot: "18_resident_directory"
+
+# 2. Test Search
+- tapOn: ".*Search.*"
+- inputText: "Rahul"
+- hideKeyboard
+- takeScreenshot: "19_resident_search_rahul"
+
+# 3. Check Vacated or Inactive Filter
+- eraseText: 5
+- hideKeyboard
+- runFlow:
+    when:
+      visible: ".*Vacated.*"
+    commands:
+      - tapOn: ".*Vacated.*"
+      - takeScreenshot: "20_vacated_residents_tab"
+
+- back

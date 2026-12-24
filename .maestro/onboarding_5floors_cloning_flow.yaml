@@ -1,0 +1,126 @@
+appId: com.hostelgrid.hostelgrid
+---
+# Step 1: Launch and Property Identity
+- launchApp:
+    clearState: true
+
+- assertVisible: "HostelGrid Onboarding"
+- assertVisible: "1. Property"
+- assertVisible: "Hostel Identity & Rules"
+
+- tapOn:
+    text: ".*Hostel / PG Name.*"
+- inputText: "Sri Balaji PG"
+
+- tapOn:
+    text: ".*Contact Phone.*"
+- inputText: "9876543210"
+
+- tapOn:
+    text: ".*Next: Rooms & Beds.*"
+
+# Step 2: Rooms & Floors Configuration (5 Floors, 5 Sharing Types, 25 Rooms)
+- assertVisible: "2. Rooms"
+- assertVisible: ".*Rooms & Bed Inventory.*"
+
+# Configure 5 Floors
+- tapOn:
+    text: ".*Number of Floors.*"
+- eraseText: 2
+- inputText: "5"
+
+- tapOn:
+    text: ".*Create Floors.*"
+
+# Verify 5 Active Sharing Models
+- scrollUntilVisible:
+    element:
+      text: ".*Sharing Types & Rents.*"
+    direction: DOWN
+
+- assertVisible: ".*5 Active.*"
+
+# Add 5 Rooms with 5 Sharing Types on Floor 1
+- scrollUntilVisible:
+    element:
+      text: ".*Add Room to Inventory.*"
+    direction: DOWN
+
+# Room 101 (1-Share, default ₹10,000)
+- tapOn:
+    text: ".*Add Room to Inventory.*"
+
+# Room 102 (2-Share, default ₹9,000)
+- tapOn:
+    text: ".*Sharing.*"
+- tapOn:
+    text: "2 Sharing"
+- tapOn:
+    text: ".*Add Room to Inventory.*"
+
+# Room 103 (3-Share, default ₹8,000)
+- tapOn:
+    text: ".*Sharing.*"
+- tapOn:
+    text: "3 Sharing"
+- tapOn:
+    text: ".*Add Room to Inventory.*"
+
+# Room 104 (4-Share, default ₹7,000)
+- tapOn:
+    text: ".*Sharing.*"
+- tapOn:
+    text: "4 Sharing"
+- tapOn:
+    text: ".*Add Room to Inventory.*"
+
+# Room 105 (5-Share, default ₹6,000)
+- tapOn:
+    text: ".*Sharing.*"
+- tapOn:
+    text: "5 Sharing"
+- tapOn:
+    text: ".*Add Room to Inventory.*"
+
+# Test Floor Cloning Functionality (Floor 1 Template -> Floors 2, 3, 4, 5)
+- scrollUntilVisible:
+    element:
+      text: ".*Clone Floor 1 to other floors.*"
+    direction: DOWN
+
+- tapOn:
+    text: ".*Clone Floor 1 to other floors.*"
+
+- assertVisible: ".*Clone Floor 1 Template.*"
+- assertVisible: ".*Select Target Floors to Clone to.*"
+
+- tapOn:
+    text: ".*Clone to 4 Floors.*"
+
+- tapOn:
+    text: ".*Next: Policies & Rules.*"
+
+# Step 3: Policies & House Rules
+- assertVisible: "3. Rules"
+- assertVisible: ".*Policies & House Rules.*"
+
+- tapOn:
+    text: ".*Skip & Use Defaults.*"
+
+# Step 4: Blueprint Confirmation & Launch
+- assertVisible: "4. Confirm"
+- assertVisible: ".*Sri Balaji PG.*"
+
+# Verify Blueprint Metrics
+- assertVisible: ".*Total Floors.*"
+- assertVisible: ".*Total Rooms.*"
+- assertVisible: ".*Total Beds.*"
+
+- tapOn:
+    text: ".*Confirm & Launch HostelGrid.*"
+
+# Live Dashboard Gate Assertions
+- assertVisible: ".*Sri Balaji PG.*"
+- assertVisible: ".*Bed Matrix.*"
+- assertVisible: ".*0 Residents.*"
+- assertVisible: ".*₹0 Due.*"

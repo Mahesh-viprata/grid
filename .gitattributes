@@ -1,0 +1,54 @@
+# ==============================================================================
+# Cross-Platform Line Ending Normalization (Windows main/dev <-> macOS ios-setup)
+# Prevents whole-file CRLF vs LF merge conflicts across the 3 setups.
+# ==============================================================================
+* text=auto eol=lf
+
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.dart text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.sh text eol=lf
+*.sql text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.xml text eol=lf
+*.plist text eol=lf
+*.xcconfig text eol=lf
+*.pbxproj text eol=lf
+*.gradle text eol=lf
+*.kts text eol=lf
+.gitignore text eol=lf
+.ignore text eol=lf
+.gitattributes text eol=lf
+
+# Windows-only scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.mp4 binary
+*.mp3 binary
+*.wav binary
+*.pth binary
+*.onnx binary
+*.sqlite binary
+*.sqlite3 binary
+*.db binary

@@ -1,0 +1,11 @@
+{
+  "gate": "GATE 1: Planning & R&D",
+  "phase": 1,
+  "phaseDescription": "Phase 1 — Planning & R&D",
+  "passed": false,
+  "status": "PENDING",
+  "signedBy": null,
+  "timestamp": null,
+  "artifactDigest": null,
+  "deliverables": []
+}

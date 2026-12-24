@@ -1,0 +1,55 @@
+appId: com.hostelgrid.hostelgrid
+name: Dues Collections & 1-Tap WhatsApp Reminder Flow
+---
+- launchApp:
+    clearState: false
+
+# 1. Navigate to Dues & Collections Tab
+- tapOn: ".*Dues.*"
+- assertVisible: ".*Collections.*"
+- takeScreenshot: "dues_01_all_unpaid_list"
+
+# 2. Filter to Overdue / Breach Tab
+- runFlow:
+    when:
+      visible: ".*Overdue.*"
+    commands:
+      - tapOn: ".*Overdue.*"
+      - takeScreenshot: "dues_02_overdue_queue"
+
+# 3. Trigger 1-Tap WhatsApp Reminder Dialog
+- runFlow:
+    when:
+      visible: ".*Remind.*"
+    commands:
+      - tapOn:
+          text: ".*Remind.*"
+          index: 0
+      - assertVisible: ".*WhatsApp Reminder.*"
+      - assertVisible: ".*Formatted message intent.*"
+      - takeScreenshot: "dues_03_whatsapp_reminder_modal"
+      - tapOn: ".*Copy Message.*"
+      - assertVisible: ".*Message copied.*"
+      - takeScreenshot: "dues_04_message_copied_snackbar"
+
+# 4. Trigger Urgent Breach Notice if present
+- runFlow:
+    when:
+      visible: ".*Urgent Notice.*"
+    commands:
+      - tapOn:
+          text: ".*Urgent Notice.*"
+          index: 0
+      - runFlow:
+          when:
+            visible: ".*Urgent Breach Notice.*"
+          commands:
+            - tapOn: ".*Urgent Breach Notice.*"
+      - assertVisible: ".*WhatsApp Reminder.*"
+      - takeScreenshot: "dues_05_breach_whatsapp_modal"
+      - back
+
+# 5. Return to Dashboard
+- tapOn: ".*Dashboard.*"
+- assertVisible: ".*Sri Balaji.*"
+- takeScreenshot: "dues_06_returned_dashboard"

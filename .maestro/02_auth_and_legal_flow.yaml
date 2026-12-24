@@ -1,0 +1,30 @@
+appId: com.hostelgrid.hostelgrid
+name: Auth & Legal Agreement Flow
+---
+# If currently on Privacy Policy, capture and return to Login
+- runFlow:
+    when:
+      visible: ".*Local-First Architecture.*"
+    commands:
+      - takeScreenshot: "auth_03_privacy_policy"
+      - back
+
+# If on Login screen without having visited legal pages, test them
+- runFlow:
+    when:
+      visible: ".*Email Address.*"
+    commands:
+      - assertVisible: ".*Password.*"
+      - assertVisible: ".*Terms & Conditions.*"
+      - takeScreenshot: "auth_01_login_initial"
+
+# Check Agreement Checkbox
+- tapOn:
+    point: "127,1006"
+
+# Tap Login Button
+- tapOn: ".*Login.*"
+
+# Verify Navigation to Dashboard
+- assertVisible: ".*Sri Balaji.*"
+- takeScreenshot: "auth_04_dashboard_landed"

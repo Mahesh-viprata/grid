@@ -1,0 +1,28 @@
+appId: com.hostelgrid.hostelgrid
+name: Verify Collect Rent Dialog No Overflow with 15-Day and Discount
+---
+- launchApp:
+    clearState: false
+
+- tapOn: ".*Bed Matrix.*"
+- tapOn: ".*102-A.*"
+- tapOn: ".*Collect Rent.*"
+
+# Initial dialog
+- takeScreenshot: maestro_collect_initial
+
+# Tap 15-Day tenure chip
+- tapOn: "15-Day"
+- takeScreenshot: maestro_collect_15_days
+
+# Tap Discount field and enter 500
+- tapOn: "Discount (₹)"
+- inputText: "500"
+- takeScreenshot: maestro_collect_discount_keyboard_open
+
+# Hide keyboard
+- hideKeyboard
+- takeScreenshot: maestro_collect_discount_keyboard_closed
+
+# Cancel to leave bed state clean
+- tapOn: "Cancel"

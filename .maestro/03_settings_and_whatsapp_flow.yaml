@@ -1,0 +1,43 @@
+appId: com.hostelgrid.hostelgrid
+name: Settings Hub & WhatsApp Templates Editor Flow
+---
+# 1. Assert Dashboard & Navigate to Settings Hub
+- assertVisible: ".*Sri Balaji.*"
+- tapOn: ".*Settings.*"
+- assertVisible: ".*WhatsApp Reminder Templates.*"
+- takeScreenshot: "wa_01_settings_hub"
+
+# 2. Open WhatsApp Reminder Templates Detail Page
+- tapOn: ".*WhatsApp Reminder Templates.*"
+- assertVisible: ".*Customizable WhatsApp Triggers.*"
+- assertVisible: ".*Live WhatsApp Preview.*"
+- takeScreenshot: "wa_02_templates_editor_predue"
+
+# 3. Switch to Overdue Alert Template Tab
+- tapOn: ".*Overdue Alert.*"
+- assertVisible: ".*Live WhatsApp Preview.*"
+- takeScreenshot: "wa_03_templates_editor_overdue"
+
+# 4. Switch to Payment Receipt Template Tab
+- tapOn: ".*Payment Receipt.*"
+- assertVisible: ".*Live WhatsApp Preview.*"
+- takeScreenshot: "wa_04_templates_editor_receipt"
+
+# 5. Switch to Vacating Notice Template Tab
+- tapOn: ".*Vacating Notice.*"
+- assertVisible: ".*Live WhatsApp Preview.*"
+- takeScreenshot: "wa_05_templates_editor_vacating"
+
+# 6. Test Token Interaction
+- tapOn: ".*\\{hostel_name\\}.*"
+- takeScreenshot: "wa_06_token_inserted"
+
+# 7. Save Templates & Verify Success Feedback
+- tapOn: ".*Save WhatsApp Templates.*"
+- assertVisible: ".*saved successfully.*"
+- takeScreenshot: "wa_07_templates_saved_snackbar"
+
+# 8. Return to Settings Hub
+- back
+- assertVisible: ".*Hostel Profile.*"
+- takeScreenshot: "wa_08_returned_settings_hub"

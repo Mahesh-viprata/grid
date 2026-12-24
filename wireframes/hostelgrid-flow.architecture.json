@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "HostelGrid Operational User Journey Architecture",
+    "subtitle": "Physical Hardware-Verified 8-Flow Operational Lifecycle (28 Residents, Offline SQLite)",
+    "output": "wireframes/hostelgrid-archify-flow.html",
+    "visual_preset": "signal-flow",
+    "quality_profile": "standard"
+  },
+  "components": [
+    { "id": "manager", "type": "external", "icon": "person", "label": "Hostel Manager", "sublabel": "PG Owner / Admin", "pos": [40, 80], "size": [130, 60] },
+    { "id": "splash", "type": "frontend", "icon": "start", "label": "App Boot", "sublabel": "/splash • DB Check", "pos": [220, 80], "size": [140, 60], "tag": "0ms local" },
+    { "id": "setup", "type": "frontend", "icon": "briefcase", "label": "Property Setup", "sublabel": "/setup • Floors & Rules", "pos": [430, 80], "size": [160, 64] },
+    { "id": "dashboard", "type": "frontend", "icon": "frontend", "label": "Operations Hub", "sublabel": "/ • 24 Occ • ₹90k Due", "pos": [660, 80], "size": [170, 64], "tag": "Cockpit" },
+    { "id": "settings", "type": "frontend", "icon": "backend", "label": "Settings Hub", "sublabel": "/settings • UPI & Grace", "pos": [920, 80], "size": [160, 60] },
+
+    { "id": "availability", "type": "frontend", "icon": "active", "label": "Spot Availability", "sublabel": "/availability • Target Date", "pos": [440, 160], "size": [160, 60], "tag": "Vacancy Finder" },
+
+    { "id": "matrix", "type": "frontend", "icon": "frontend", "label": "2D Bed Matrix", "sublabel": "/matrix • Floors 1 & 2", "pos": [180, 260], "size": [160, 64] },
+    { "id": "v_sheet", "type": "frontend", "icon": "active", "label": "Vacant Bed Sheet", "sublabel": "Bed 105-D Roommate Fit", "pos": [440, 260], "size": [160, 60] },
+    { "id": "admission", "type": "frontend", "icon": "active", "label": "60s Walk-in Form", "sublabel": "/admission • 10 Fields", "pos": [700, 260], "size": [160, 64], "tag": "60s SLA" },
+    { "id": "incidents", "type": "frontend", "icon": "flag", "label": "Incidents Diary", "sublabel": "/incidents • Triage", "pos": [940, 260], "size": [160, 60] },
+
+    { "id": "dues", "type": "frontend", "icon": "security", "label": "Dues Ledger", "sublabel": "/dues • 🚨 Breach Queue", "pos": [180, 400], "size": [160, 64] },
+    { "id": "ptp_sheet", "type": "frontend", "icon": "clock", "label": "Set PTP Sheet", "sublabel": "Presets +2d/+3d • Snooze", "pos": [440, 400], "size": [160, 60] },
+    { "id": "whatsapp", "type": "messagebus", "icon": "messagebus", "label": "WhatsApp Gateway", "sublabel": "Auto Legal Demand", "pos": [700, 400], "size": [160, 60], "tag": "Deep Link" },
+    { "id": "vacating", "type": "frontend", "icon": "calendar", "label": "15d Vacating", "sublabel": "/vacating • 7d/15d/30d", "pos": [940, 400], "size": [160, 64] },
+
+    { "id": "bloc_layer", "type": "backend", "icon": "backend", "label": "Flutter BLoC Layer", "sublabel": "App State Machines", "pos": [180, 540], "size": [180, 60] },
+    { "id": "sqlite", "type": "database", "icon": "database", "label": "Local SQLite Engine", "sublabel": "Offline ACID Storage", "pos": [440, 540], "size": [180, 60], "tag": "Zero Latency" },
+    { "id": "settle", "type": "frontend", "icon": "success", "label": "Settlement Sheet", "sublabel": "Deposit ₹5k Net Refund", "pos": [940, 540], "size": [160, 60] }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "HostelGrid Mobile Client (Flutter UI & BLoC Engine)",
+      "wraps": ["splash", "setup", "dashboard", "settings", "availability", "matrix", "v_sheet", "admission", "incidents", "dues", "ptp_sheet", "vacating", "settle", "bloc_layer"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Local Offline Storage & Gateway Authority",
+      "wraps": ["sqlite", "whatsapp"]
+    }
+  ],
+  "connections": [
+    { "id": "mgr-boot", "from": "manager", "to": "splash", "label": "App Open", "variant": "emphasis" },
+    { "id": "boot-setup", "from": "splash", "to": "setup", "label": "First Run", "variant": "default" },
+    { "id": "setup-dash", "from": "setup", "to": "dashboard", "variant": "emphasis" },
+    { "id": "dash-avail", "from": "dashboard", "to": "availability", "label": "🔍 Spot Beds", "variant": "emphasis", "labelAt": [630, 158] },
+    { "id": "avail-admit", "from": "availability", "to": "admission", "label": "1-Tap Admit", "variant": "default", "labelAt": [624, 234] },
+    { "id": "dash-matrix", "from": "dashboard", "to": "matrix", "label": "🛏️ Matrix", "variant": "default", "labelAt": [320, 200] },
+    { "id": "matrix-vsheet", "from": "matrix", "to": "v_sheet", "label": "Tap Vacant", "variant": "default" },
+    { "id": "vsheet-admit", "from": "v_sheet", "to": "admission", "label": "⚡ Admit", "variant": "emphasis" },
+    { "id": "dash-admit", "from": "dashboard", "to": "admission", "label": "+ Walk-in", "variant": "default" },
+    { "id": "dash-dues", "from": "dashboard", "to": "dues", "label": "💳 Collect", "variant": "default" },
+    { "id": "dues-ptp", "from": "dues", "to": "ptp_sheet", "label": "Set PTP", "variant": "default" },
+    { "id": "dues-wa", "from": "dues", "to": "whatsapp", "variant": "security" },
+    { "id": "dash-vacating", "from": "dashboard", "to": "vacating", "label": "Notice (4)", "variant": "default" },
+    { "id": "vacating-settle", "from": "vacating", "to": "settle", "variant": "emphasis" },
+    { "id": "dash-incidents", "from": "dashboard", "to": "incidents", "label": "Diary", "variant": "default" },
+    { "id": "dash-settings", "from": "dashboard", "to": "settings", "label": "⚙️ Settings", "variant": "default" },
+    { "id": "ui-bloc", "from": "bloc_layer", "to": "sqlite", "label": "ACID SQL", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Flow 0 & 1: Genesis Setup & Executive Hub",
+      "items": [
+        "Step 1: Onboarding sets up property profile, 3 floors, room configurations, and 13 house rules",
+        "Step 2: Dashboard hub displays live 69% occupancy, ₹90k receivables, and inventory status bars"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Flow 2 & 3: Spatial Matrix & 60s Walk-in",
+      "items": [
+        "Step 3: RedBus spatial grid displays real-time bed status with floor filters and roommate fit glance",
+        "Step 4: 10-field walk-in form commits atomic SQLite admission and locks bed to occupied"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Flow 4 & 5: Dues Breach & Vacating Pipeline",
+      "items": [
+        "Step 5: Dual-threshold breach (unpaid > 15d & dues > deposit) auto-triggers WhatsApp demand notice",
+        "Step 6: Vacating pipeline projects 7d/15d/30d exits and reconciles ₹5,000 security deposit refund"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Flow 8: Spot Bed Availability & Vacancy Finder",
+      "items": [
+        "Step 7: Instant query across vacant beds and upcoming vacating departures filtered by move-in date and sharing type",
+        "Step 8: Roommate profile preview (Aman Verma, SWE @ TCS) guarantees lifestyle harmony before 1-tap admission prefill"
+      ]
+    }
+  ]
+}

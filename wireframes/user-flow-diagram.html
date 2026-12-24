@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HostelGrid — Complete User Journey Flow Diagram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --primary: #0d9488;
+      --primary-light: #2dd4bf;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #1e293b;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #0d9488, #059669);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: white;
+    }
+    .header-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .header-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #334155;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      background: #475569;
+      border-color: #64748b;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary-light);
+    }
+    .btn-primary:hover {
+      background: #0f766e;
+    }
+    .controls-bar {
+      background: #1e293b;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .p-genesis { background: #e0f2fe; color: #0369a1; }
+    .p-hub { background: #ccfbf1; color: #0f766e; }
+    .p-matrix { background: #dcfce7; color: #15803d; }
+    .p-admit { background: #ecfdf5; color: #047857; }
+    .p-dues { background: #fef3c7; color: #b45309; }
+    .p-breach { background: #ffe4e6; color: #be123c; }
+    .p-vacate { background: #ffedd5; color: #c2410c; }
+    .p-incident { background: #ede9fe; color: #6d28d9; }
+    .p-settings { background: #f1f5f9; color: #1e293b; }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .zoom-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: #334155;
+      border: 1px solid var(--border);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .zoom-btn:hover {
+      background: #475569;
+    }
+
+    #diagramCanvas {
+      flex: 1;
+      padding: 40px 20px;
+      background: #ffffff;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 120px);
+    }
+    #diagramWrapper {
+      transform-origin: top center;
+      transition: transform 0.15s ease-out;
+      width: 100%;
+      max-width: 1400px;
+      display: flex;
+      justify-content: center;
+    }
+    #mermaidTarget svg {
+      max-width: 100% !important;
+      height: auto !important;
+      filter: drop-shadow(0 4px 20px rgba(0,0,0,0.06));
+    }
+    .loading-spin {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f766e;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 60px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <div class="logo-badge">H</div>
+      <div>
+        <div class="header-title">HostelGrid — Complete User Journey Flow Architecture</div>
+        <div class="header-subtitle">All 8 Core Flows: Genesis Onboarding • Operations Hub • Spatial Matrix • 60s Intake • Breach Ledger • 15d Vacating • Incidents • Settings</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn" onclick="downloadSVG()">⬇️ Download SVG Vector</button>
+      <a href="interactive-flow-board.html" class="btn btn-primary">📱 Open Native Simulator</a>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="legend-pills">
+      <span class="pill p-genesis">🚀 Flow 0: Genesis &amp; Onboarding</span>
+      <span class="pill p-hub">🏢 Flow 1: Central Operations Hub</span>
+      <span class="pill p-matrix">🛏️ Flow 2: 2D Spatial Bed Matrix</span>
+      <span class="pill p-admit">⚡ Flow 3: 60s Walk-in Intake</span>
+      <span class="pill p-dues">💰 Flow 4: Accounts Receivable</span>
+      <span class="pill p-breach">🚨 Breach Criteria Queue</span>
+      <span class="pill p-vacate">🚪 Flow 5: 15-Day Vacating</span>
+      <span class="pill p-incident">🛡️ Flow 6: Incidents &amp; Triage</span>
+      <span class="pill p-settings">⚙️ Flow 7: Settings Hub</span>
+    </div>
+
+    <div class="zoom-controls">
+      <span style="color: var(--text-muted); font-size: 11px; margin-right: 6px;" id="zoomLabel">100%</span>
+      <button class="zoom-btn" onclick="zoom(-0.15)">-</button>
+      <button class="zoom-btn" onclick="resetZoom()">1:1</button>
+      <button class="zoom-btn" onclick="zoom(0.15)">+</button>
+    </div>
+  </div>
+
+  <main id="diagramCanvas">
+    <div id="diagramWrapper">
+      <div id="mermaidTarget">
+        <div class="loading-spin">
+          <span>⚡</span> Compiling Comprehensive 8-Flow Architectural Diagram...
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'neutral',
+      themeVariables: {
+        fontFamily: "'Plus Jakarta Sans', sans-serif",
+        fontSize: "13px",
+        lineColor: "#0d9488",
+        curve: "basis"
+      },
+      flowchart: {
+        htmlLabels: true,
+        useMaxWidth: false
+      }
+    });
+
+    const flowDiagramSource = `flowchart TD
+    %% ==========================================
+    %% HOSTELGRID — COMPLETE END-TO-END USER FLOW
+    %% ==========================================
+
+    classDef genesis fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1;
+    classDef hub fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#0f766e;
+    classDef matrix fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#15803d;
+    classDef admission fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#047857;
+    classDef dues fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#b45309;
+    classDef breach fill:#ffe4e6,stroke:#e11d48,stroke-width:2px,color:#be123c;
+    classDef vacating fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#c2410c;
+    classDef incidents fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#6d28d9;
+    classDef settings fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#1e293b;
+    classDef decision fill:#ffffff,stroke:#0f172a,stroke-dasharray: 4 4,stroke-width:2px,color:#0f172a;
+
+    %% ------------------------------------------
+    %% FLOW 0: GENESIS & PROPERTY ONBOARDING
+    %% ------------------------------------------
+    subgraph Flow0 ["🚀 Flow 0: Launch & Property Onboarding Setup"]
+        Launch["App Boot (/splash)<br/><i>Check SQLite DB</i>"]:::genesis
+        IsConfigured{"Property<br/>Exists?"}:::decision
+        
+        Setup1["Step 1: Hostel Profile<br/>• Name: Sri Balaji Luxury PG<br/>• Owner Mobile & UPI ID<br/>• Notice Policy: 15 Days<br/>• Grace Days: 3d • Late Fine: ₹50/d"]:::genesis
+        Setup2["Step 2: Room & Inventory Matrix<br/>• Configure Floors (Fl 1, Fl 2, Fl 3)<br/>• Add Rooms (2-share, 3-share, 4-share)<br/>• Base Rent (₹9k, ₹8.5k, ₹7k) & Deposit (₹5k)"]:::genesis
+        Setup3["Step 3: 13 House Rules Review<br/>• Curfew, Noise, Visitors, Electricity<br/>• Penalty Fines Agreement"]:::genesis
+        SetupSave["Atomic Setup Save<br/><code>INSERT INTO properties...</code><br/><code>INSERT INTO rooms...; INSERT INTO beds...;</code>"]:::genesis
+
+        Launch --> IsConfigured
+        IsConfigured -->|"No (First Run)"| Setup1
+        Setup1 --> Setup2
+        Setup2 --> Setup3
+        Setup3 --> SetupSave
+    end
+
+    %% ------------------------------------------
+    %% FLOW 1: CENTRAL OPERATIONS HUB (DASHBOARD)
+    %% ------------------------------------------
+    subgraph Flow1 ["🏢 Flow 1: Central Operations Dashboard Hub (/)"]
+        Dash["Executive Operations Dashboard<br/><b>Sri Balaji Luxury PG</b> (HostelGrid Live 0ms)<br/>• Occupancy: 24/35 Beds (69%)<br/>• Pending Dues: ₹90,000<br/>• Notice Pipeline: 4 Exits<br/>• Inventory: 5 Vacant, 24 Occupied, 4 Vacating, 2 Hold"]:::hub
+
+        QuickAdmit["Tap '+ Walk-in'"]:::hub
+        QuickCollect["Tap '💳 Collect'"]:::hub
+        QuickMatrix["Tap '🛏️ Matrix'"]:::hub
+        QuickSpot["Tap '🔍 Spot Beds'"]:::hub
+
+        KpiResidents["KPI: 24 Residents<br/><i>(Tap to inspect beds)</i>"]:::hub
+        KpiDues["KPI: ₹90,000 Due<br/><i>(Tap to collect receivables)</i>"]:::hub
+        KpiNotice["KPI: 4 Notice<br/><i>(Tap to manage exits)</i>"]:::hub
+        GearIcon["Tap '⚙️ Settings'"]:::hub
+
+        Dash --> QuickAdmit
+        Dash --> QuickCollect
+        Dash --> QuickMatrix
+        Dash --> QuickSpot
+        Dash --> KpiResidents
+        Dash --> KpiDues
+        Dash --> KpiNotice
+        Dash --> GearIcon
+    end
+
+    IsConfigured -->|"Yes (Configured)"| Dash
+    SetupSave --> Dash
+
+    %% ------------------------------------------
+    %% FLOW 2: 2D SPATIAL BED MATRIX
+    %% ------------------------------------------
+    subgraph Flow2 ["🛏️ Flow 2: 2D Spatial Bed Matrix (/matrix)"]
+        MatrixView["2D Bed Matrix Grid<br/>• Filters: All (24/35) • Fl 1 (12/15) • Fl 2 (10/16)<br/>• Live Search (e.g. 102, Venkatesh)<br/>• Color Pills: Vacant, Occupied, Vacating, Hold"]:::matrix
+        
+        Room101["Room 101 (Fl 1 • 2-Share • ₹9k)<br/>• Bed 101-A: Rahul Sharma (Occupied)<br/>• Bed 101-B: Amit Patel (Occupied)"]:::matrix
+        Room102["Room 102 (Fl 1 • 2-Share • ₹9k)<br/>• Bed 102-A: Venkatesh R (Vacating • 4d)<br/>• Bed 102-B: Suresh Kumar (Occupied)"]:::matrix
+        Room105["Room 105 (Fl 1 • 4-Share • ₹7k)<br/>• Bed 105-A: Kiran Reddy (Occupied)<br/>• Bed 105-B: Anand S. (₹8.5k Due)<br/>• Bed 105-C: Gautam Mehta (Occupied)<br/>• Bed 105-D: VACANT (+ Book Bed)"]:::matrix
+        Room201["Room 201 (Fl 2 • 2-Share • AC • ₹9.5k)<br/>• Bed 201-A: Deepak Joshi (Vacating • 8d)<br/>• Bed 201-B: Vikram Malhotra (PTP: Oct 10)"]:::matrix
+
+        VacantSheet["Vacant Bed Sheet (Modal)<br/><b>Bed 105-D Details</b><br/>• Roommate Fit Glance:<br/>  - Kiran (Software Eng)<br/>  - Anand (Fintech Analyst)<br/>  - Gautam (Data Science)<br/>• CTAs: '⚡ Admit Resident' • 'Full Form'"]:::matrix
+        OccupiedSheet["Occupied Bed Sheet (Modal)<br/><b>Bed 101-A Details</b><br/>• Resident: Rahul Sharma<br/>• Phone: 9845012345 • Rent: ₹9,000<br/>• Dues Status: Fully Paid"]:::matrix
+
+        MatrixView --> Room101
+        MatrixView --> Room102
+        MatrixView --> Room105
+        MatrixView --> Room201
+        Room105 -->|"Tap Bed 105-D"| VacantSheet
+        Room101 -->|"Tap Bed 101-A"| OccupiedSheet
+    end
+
+    QuickMatrix --> MatrixView
+    KpiResidents --> MatrixView
+
+    %% ------------------------------------------
+    %% FLOW 3: 60-SECOND WALK-IN ADMISSION
+    %% ------------------------------------------
+    subgraph Flow3 ["⚡ Flow 3: 60-Second Walk-in Engine (/admission)"]
+        AdmissionForm["10-Field Walk-in Admission Form<br/><b>1. Bed Allotment:</b> Floor & Sharing filters<br/><b>2. Selected:</b> Bed 105-D (Room 105, ₹7k/mo)<br/><b>3. Live Roommate Fit Glance box</b><br/><b>4. Resident Fields:</b><br/>• Full Name * • Mobile (10 digits) *<br/>• Guardian Name • Emergency Contact *<br/>• Workplace/College * • Aadhaar/ID *<br/>• Check-in Date • Agreed Rent (₹7k)<br/>• Security Deposit (₹5k) • Payment Mode"]:::admission
+
+        AdmitValidate{"Form Valid?<br/>(All required fields)"}:::decision
+        AdmitSave["Atomic Admission Transaction<br/><code>INSERT INTO residents (...);</code><br/><code>UPDATE beds SET status='occupied';</code><br/><code>INSERT INTO dues (deposit, advance);</code>"]:::admission
+
+        AdmissionForm --> AdmitValidate
+        AdmitValidate -->|"Valid"| AdmitSave
+        AdmitValidate -->|"Missing Field"| AdmissionForm
+        AdmitSave -->|"Bed Locked"| MatrixView
+    end
+
+    QuickAdmit --> AdmissionForm
+    VacantSheet -->|"⚡ Admit to Bed 105-D"| AdmissionForm
+
+    %% ------------------------------------------
+    %% FLOW 4: ACCOUNTS RECEIVABLE & DUES
+    %% ------------------------------------------
+    subgraph Flow4 ["💰 Flow 4: Accounts Receivable & Breach Queue (/dues)"]
+        DuesLedger["Dues & Collections Ledger<br/>• Outstanding: ₹94,250 (10 Unpaid)<br/>• Filter Chips: All • 🚨 Breach • Overdue • PTP • Paid"]:::dues
+
+        BreachCheck{"Dual-Threshold<br/>Breach Criteria?"}:::decision
+        
+        BreachCard["🚨 Breach Queue Item<br/><b>Vijay Devarakonda</b> (₹16,200 • 27d Overdue)<br/><b>Sandeep Singh</b> (₹10,950 • 22d Overdue)<br/><i>Policy Breach: 27d unpaid > 15d notice policy<br/>& Dues ₹15,000 exceed Deposit ₹6,000 by ₹9,000</i>"]:::breach
+
+        WhatsAppNotice["Send Formal WhatsApp Notice<br/>• Legal clause demand<br/>• Instant payment link"]:::breach
+        CollectPayment["Record Payment Cash/UPI<br/>• Settle dues to ₹0<br/>• Generate receipt"]:::dues
+        
+        PTPDialog["Set PTP Commitment Sheet (Modal)<br/>• Quick Presets: +2d, +3d, Friday 5 PM, Next Monday<br/>• Promised Date & Time Picker<br/>• Commitment Note<br/>• Automated WhatsApp Alert Suppression"]:::dues
+        PTPQueue["PTP Snoozed Queue<br/><b>Vikram Malhotra</b> (PTP: Oct 10)<br/><b>Manish Tiwari</b> (PTP: Oct 9)<br/><i>Reminder alerts paused until date</i>"]:::dues
+
+        DuesLedger --> BreachCheck
+        BreachCheck -->|"Unpaid > 15d & Dues > Deposit"| BreachCard
+        BreachCard -->|"Urgent Notice"| WhatsAppNotice
+        BreachCard -->|"Collect"| CollectPayment
+        BreachCard -->|"Set PTP"| PTPDialog
+        PTPDialog -->|"Confirm Commitment"| PTPQueue
+    end
+
+    QuickCollect --> DuesLedger
+    KpiDues --> DuesLedger
+    Room105 -->|"Tap Anand (₹8.5k Due)"| DuesLedger
+    Room201 -->|"Tap Vikram (PTP)"| PTPDialog
+
+    %% ------------------------------------------
+    %% FLOW 5: VACATING PIPELINE & SETTLEMENT
+    %% ------------------------------------------
+    subgraph Flow5 ["🚪 Flow 5: 15-Day Vacating Pipeline & Settlement (/vacating)"]
+        VacatePipeline["15-Day Vacating Pipeline<br/><b>Turnover Projections Matrix:</b><br/>• 7d / 15d / 30d Horizons<br/>• Exits: 4 Beds (₹34.5k/mo risk)<br/>• Move-Ins: 2 Beds (₹3k secured)<br/>• Net Inventory: +2 Beds Balance"]:::vacating
+
+        UpcomingList["Upcoming Vacancies (4):<br/>• Venkatesh R (Room 102-A • 4d left)<br/>• Deepak Joshi (Room 201-A • 8d left)<br/>• Harish Chander (Room 202-B • 12d left)<br/>• Mahesh Babu (Room 205-A • 14d left)"]:::vacating
+
+        SettleSheet["Checkout & Settlement Sheet (Modal)<br/><b>Resident: Deepak Joshi</b> (Room 201-A)<br/>• Security Deposit Held: +₹5,000<br/>• Pending Dues: -₹0<br/>• Incident Fines: -₹0 (Clean Record)<br/>• Net Refund to Resident: <b>₹5,000</b><br/>• Mode: UPI / Cash / Bank"]:::vacating
+
+        SettleAction["Confirm Checkout & Bed Release<br/><code>UPDATE beds SET status='vacant', resident_id=NULL;</code><br/><code>UPDATE residents SET is_active=0;</code>"]:::vacating
+
+        VacatePipeline --> UpcomingList
+        UpcomingList -->|"Tap Deepak Joshi"| SettleSheet
+        SettleSheet -->|"Complete Checkout"| SettleAction
+        SettleAction -->|"Bed 201-A Released"| MatrixView
+    end
+
+    KpiNotice --> VacatePipeline
+    Room102 -->|"Tap Venkatesh (Vacating)"| VacatePipeline
+    Room201 -->|"Tap Deepak (Vacating)"| SettleSheet
+
+    %% ------------------------------------------
+    %% FLOW 6: INCIDENTS DIARY & FACILITY TRIAGE
+    %% ------------------------------------------
+    subgraph Flow6 ["🛡️ Flow 6: Incidents Diary & Facility Triage (/incidents)"]
+        IncidentHub["Incident Diary Hub<br/>• Toggle: 1. Infractions (4) • 2. User Logs (4)"]:::incidents
+
+        InfractionLogs["Disciplinary Infractions Logs:<br/>• Property Damage (Venkatesh R • ₹500 fine)<br/>• Electricity Waste (Manoj Verma • ₹250 fine)<br/>• Late Night Noise (Kunal Shah • ₹500 fine)<br/>• Unauthorized Smoking (Karthik Reddy • ₹1,000)"]:::incidents
+        FacilityLogs["User Facility Triage:<br/>• Plumbing: Bathroom tap leaking (In Progress)<br/>• Wi-Fi: Floor 2 Router Down (High Priority, Open)<br/>• Geyser: MCB tripping (Resolved)"]:::incidents
+
+        FineToLedger["Link Fine to Resident Dues Ledger<br/><i>(Auto-deducted at Settlement)</i>"]:::incidents
+
+        IncidentHub -->|"Tab 1"| InfractionLogs
+        IncidentHub -->|"Tab 2"| FacilityLogs
+        InfractionLogs --> FineToLedger
+        FineToLedger --> SettleSheet
+    end
+
+    Dash -->|"Bottom Nav 'Incidents'"| IncidentHub
+
+    %% ------------------------------------------
+    %% FLOW 7: SETTINGS HUB & POLICY AUTOMATION
+    %% ------------------------------------------
+    subgraph Flow7 ["⚙️ Flow 7: Settings Hub & Policy Configuration (/settings)"]
+        SettingsMenu["Settings Hub Menu<br/><b>Sri Balaji Luxury PG</b> (+91 9876543210)<br/>• Hostel Profile & UPI QR Config<br/>• Due Automation & Late Fines<br/>• 13 Standard House Rules<br/>• WhatsApp Reminder Templates<br/>• Local-First SQLite Health"]:::settings
+
+        DueRules["Due Automation Detail (/settings/automation)<br/>• Reminder Horizon: 4 Days Prior<br/>• Grace Period: 3 Days<br/>• Daily Late Fee: ₹50/day"]:::settings
+        HouseRules["13 House Rules Detail (/settings/rules)<br/>• Quiet hours, visitor curfew, damages<br/>• 15-day mandatory departure notice"]:::settings
+
+        SettingsMenu --> DueRules
+        SettingsMenu --> HouseRules
+        DueRules --> DuesLedger
+        HouseRules --> InfractionLogs
+    end
+
+    GearIcon --> SettingsMenu
+    Dash -->|"Bottom Nav 'Settings'"| SettingsMenu
+
+    %% ------------------------------------------
+    %% FLOW 8: SPOT BED AVAILABILITY & VACANCY FINDER
+    %% ------------------------------------------
+    subgraph Flow8 ["🔍 Flow 8: Spot Bed Availability & Future Vacancy Finder (/availability)"]
+        SpotFinder["Spot Availability Search Engine<br/>• Target Move-In Date (Today, +7d, +15d, Custom)<br/>• Sharing Filter (All, 1, 2, 3, 4-Sharing)<br/>• Floor Filter (All, Fl 1, Fl 2, Fl 3)"]:::admission
+
+        SpotQuery["0ms SQLite Evaluator<br/>• Vacant Beds (Instant Ready)<br/>• Departing Beds (notice_served <= targetDate)"]:::hub
+
+        BedCards["Matching Bed Inventory:<br/>• Bed 201-B (Ready Now • ₹8.5k • 2-Share)<br/>• Bed 102-A (Available in 4d • ₹9k • 2-Share)"]:::matrix
+
+        RoommatePreview["Roommate Harmony Preview Sheet<br/>• Aman Verma (Software Engg @ TCS)<br/>• Lifestyle & Hygiene Match Verified"]:::hub
+
+        OneTapAction{"Manager Action"}:::decision
+        PreBook["1-Tap Walk-In Admission (/admission)<br/><i>Pre-fills Bed 201-B & Tariff</i>"]:::admission
+        HoldBed["Advance Bed Hold Sheet<br/><i>Deposit & Date reservation</i>"]:::genesis
+
+        SpotFinder --> SpotQuery
+        SpotQuery --> BedCards
+        BedCards --> RoommatePreview
+        RoommatePreview --> OneTapAction
+        OneTapAction -->|"Instant Admit"| PreBook
+        OneTapAction -->|"Advance Hold"| HoldBed
+        PreBook --> AdmissionForm
+    end
+
+    QuickSpot --> SpotFinder
+    Dash -->|"Inventory Banner 'Room Finder'"| SpotFinder`;
+
+    // Render Mermaid
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const { svg } = await mermaid.render('renderedSvgFlow', flowDiagramSource);
+        document.getElementById('mermaidTarget').innerHTML = svg;
+      } catch (err) {
+        document.getElementById('mermaidTarget').innerHTML = '<div style="color: #ef4444; padding: 20px;">Render Error: ' + err.message + '</div>';
+        console.error(err);
+      }
+    });
+
+    // Pan & Zoom Controls
+    let currentZoom = 1.0;
+    function zoom(delta) {
+      currentZoom = Math.min(Math.max(0.3, currentZoom + delta), 2.5);
+      applyZoom();
+    }
+    function resetZoom() {
+      currentZoom = 1.0;
+      applyZoom();
+    }
+    function applyZoom() {
+      document.getElementById('diagramWrapper').style.transform = `scale(${currentZoom})`;
+      document.getElementById('zoomLabel').textContent = Math.round(currentZoom * 100) + '%';
+    }
+
+    function downloadSVG() {
+      const svgEl = document.querySelector('#mermaidTarget svg');
+      if (!svgEl) {
+        alert('SVG not yet rendered.');
+        return;
+      }
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hostelgrid-complete-user-flow.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+appId: com.hostelgrid.hostelgrid
+name: Final Live Verification Flow
+---
+- launchApp:
+    clearState: false
+
+# -----------------------------------------------------------------------------
+# 1. Dashboard Entry
+# -----------------------------------------------------------------------------
+- tapOn:
+    point: "10%,96%" # Home
+- assertVisible: ".*HostelGrid.*"
+- takeScreenshot: "final_01_dashboard"
+
+# -----------------------------------------------------------------------------
+# 2. Incident Diary: Tab Ordering & Monthly Grouping
+# -----------------------------------------------------------------------------
+- tapOn:
+    point: "70%,96%" # Incidents tab on Bottom Nav
+- assertVisible: ".*1. User Logs.*"
+- takeScreenshot: "final_02_user_logs_default_tab"
+
+# Switch to Incident Logs (Secondary Tab)
+- tapOn:
+    point: "75%,15%" # 2. Incident Logs Tab Header
+- assertVisible: ".*Incident Diary.*"
+- takeScreenshot: "final_03_incident_logs_monthly_view"
+
+# Test Month filtering
+- runFlow:
+    when:
+      visible: ".*All months.*"
+    commands:
+      - tapOn: ".*All months.*"
+      - takeScreenshot: "final_04_incident_logs_all_months"
+
+# Test Status filtering
+- runFlow:
+    when:
+      visible: ".*Open.*"
+    commands:
+      - tapOn: ".*Open.*"
+      - takeScreenshot: "final_05_incident_logs_status_filter"
+
+# -----------------------------------------------------------------------------
+# 3. Bed Matrix Lifecycle & Guarded Status Sheets
+# -----------------------------------------------------------------------------
+- tapOn:
+    point: "30%,96%" # Bed Matrix tab
+- assertVisible: ".*2D Bed Matrix.*"
+- takeScreenshot: "final_06_bed_matrix_overview"
+
+# Inspect Occupied Bed 101-A
+- runFlow:
+    when:
+      visible: ".*101-A.*"
+    commands:
+      - tapOn: ".*101-A.*"
+      - assertVisible: ".*Occupied by Rahul Sharma.*"
+      - takeScreenshot: "final_07_occupied_bed_sheet"
+      - back
+
+# Inspect Vacant Bed 102-A
+- runFlow:
+    when:
+      visible: ".*102-A.*"
+    commands:
+      - tapOn: ".*102-A.*"
+      - takeScreenshot: "final_08_vacant_bed_sheet"
+      - back
+
+# -----------------------------------------------------------------------------
+# 4. Vacating Pipeline & Checkout Settlement (Fine Evaluation Check)
+# -----------------------------------------------------------------------------
+- tapOn:
+    point: "10%,96%" # Home
+- assertVisible: ".*HostelGrid.*"
+
+- tapOn: ".*Notice Pipeline.*"
+- assertVisible: ".*Vacating Pipeline.*"
+- takeScreenshot: "final_09_vacating_pipeline"
+
+# Scroll and open Checkout Settlement for resident on notice
+- scroll
+- runFlow:
+    when:
+      visible: ".*Complete Vacate.*"
+    commands:
+      - tapOn: ".*Complete Vacate.*"
+      - assertVisible: ".*Checkout & Settlement Sheet.*"
+      - assertVisible: ".*Incident Fines / Breaches.*"
+      - takeScreenshot: "final_10_checkout_settlement_ledger"
+      - back
+
+# Return to Dashboard
+- back
+- tapOn:
+    point: "10%,96%" # Home
+- assertVisible: ".*HostelGrid.*"
+- takeScreenshot: "final_11_dashboard_return"

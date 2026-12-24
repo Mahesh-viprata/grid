@@ -1,0 +1,40 @@
+<!-- HostelGrid Super Admin Header — Clean, Uncluttered, Zero Crypto/DB Jargon -->
+<header class="h-16 bg-[#FAF9F5] border-b border-[#E6E4DD] px-8 flex items-center justify-between shrink-0">
+  <!-- Left: Clear Human Page Title -->
+  <div>
+    <h1 class="text-lg font-bold text-[#141619] tracking-tight leading-tight">
+      Hostels &amp; Properties
+    </h1>
+    <p class="text-xs text-[#68707C]">
+      Manage registered hostels, warden assignments, and subscription status
+    </p>
+  </div>
+
+  <!-- Right: Search + Primary CTA Button -->
+  <div class="flex items-center gap-3">
+    <div class="relative w-80">
+      <svg class="w-4 h-4 text-[#68707C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+      </svg>
+      <input
+        type="search"
+        id="hostel-search-input"
+        placeholder="Search hostel, city, or warden..."
+        aria-label="Search hostels, cities, or wardens"
+        class="hg-input pl-9"
+      />
+    </div>
+
+    <button
+      type="button"
+      id="open-add-hostel-btn"
+      onclick="document.getElementById('add-hostel-drawer').showModal()"
+      class="hg-btn hg-btn-primary"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+      </svg>
+      <span>Add New Hostel</span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,10 @@
+appId: com.hostelgrid.hostelgrid
+---
+- tapOn:
+    point: "10%,96%" # Home
+- tapOn: ".*15-Day Exit Pipeline.*"
+- scroll
+- tapOn: ".*Complete Vacate.*"
+- takeScreenshot: "p6_10_checkout_settlement_dialog"
+- back
+- back

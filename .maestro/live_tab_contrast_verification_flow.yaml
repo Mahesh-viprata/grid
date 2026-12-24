@@ -1,0 +1,41 @@
+appId: com.hostelgrid.hostelgrid
+name: Live Tab and Chip Contrast Verification Flow
+---
+- launchApp:
+    clearState: false
+
+# 1. Entry into Incidents Diary
+- tapOn:
+    point: "70%,96%"
+- assertVisible: ".*User Logs.*"
+- takeScreenshot: "contrast_01_user_logs_active_tab"
+
+# Switch to Incident Logs tab (Rose background with crisp white text & icon)
+- tapOn:
+    point: "75%,12%"
+- assertVisible: ".*Incident Diary.*"
+- takeScreenshot: "contrast_02_incident_logs_active_tab"
+
+# Switch back to User Logs tab to inspect location & filter chips
+- tapOn:
+    point: "25%,12%"
+- assertVisible: ".*Filter by location.*"
+- takeScreenshot: "contrast_03_user_logs_filter_chips_contrast"
+
+# 2. Check Dues Page Chips
+- tapOn:
+    point: "50%,96%"
+- assertVisible: ".*Outstanding.*"
+- takeScreenshot: "contrast_04_dues_page_chips"
+
+# 3. Check Walk-in Admission Chips from Dashboard
+- tapOn:
+    point: "10%,96%"
+- assertVisible: ".*HostelGrid.*"
+- tapOn: ".*Walk-in Resident.*"
+- assertVisible: ".*Floor Filter.*"
+- takeScreenshot: "contrast_05_admission_chips"
+- back
+- assertVisible: ".*HostelGrid.*"
+- takeScreenshot: "contrast_06_dashboard_return"
+

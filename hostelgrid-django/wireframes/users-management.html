@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users Management — HostelGrid Super Admin Suite</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/hallmark-light.css" />
+</head>
+
+<body data-page="users" class="min-h-screen flex flex-col">
+  <div class="flex flex-1 min-h-screen">
+    <!-- ======================================================================
+         LEFT NAVIGATION SIDEBAR — Working Links to All Tab HTML Files
+         ====================================================================== -->
+    <aside class="w-64 bg-[#F3F1EC] border-r border-[#E6E4DD] flex flex-col justify-between shrink-0 select-none">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-[#E6E4DD]">
+          <a href="hostels-and-properties.html" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#0F766E] text-white flex items-center justify-center font-display font-bold text-base shadow-sm">
+              H
+            </div>
+            <div>
+              <span class="font-display font-semibold text-[16px] text-[#141619] tracking-tight block leading-none">
+                HostelGrid
+              </span>
+              <span class="text-[11px] text-[#68707C] font-medium block mt-1">
+                Property Admin Suite
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="p-3 space-y-1" aria-label="Super Admin Navigation">
+          <a href="hostels-and-properties.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Hostels &amp; Properties</span>
+            </span>
+            <span id="nav-count-hostels" class="text-xs font-mono text-[#68707C]">6</span>
+          </a>
+
+          <a href="users-management.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold bg-white text-[#141619] shadow-sm border border-[#E6E4DD]">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+              <span>Users Management</span>
+            </span>
+            <span id="nav-count-users" class="text-xs font-mono text-[#68707C] bg-[#F3F1EC] px-2 py-0.5 rounded-full">12</span>
+          </a>
+
+          <a href="groups-and-roles.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Groups &amp; Roles</span>
+            </span>
+            <span id="nav-count-groups" class="text-xs font-mono text-[#68707C]">7</span>
+          </a>
+
+          <a href="role-permissions.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Permissions Matrix</span>
+            </span>
+            <span id="nav-count-permissions" class="text-xs font-mono text-[#68707C]">24</span>
+          </a>
+
+          <a href="subscriptions-and-billing.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Subscriptions &amp; Billing</span>
+            </span>
+            <span id="nav-count-subscriptions" class="text-xs font-mono font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full">2 Due</span>
+          </a>
+
+          <a href="activity-and-sessions.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Activity &amp; Sessions</span>
+            </span>
+            <span id="nav-count-activity" class="text-xs font-mono text-[#68707C]">5</span>
+          </a>
+
+          <div class="pt-4 mt-4 border-t border-[#E6E4DD] space-y-1">
+            <p class="px-3 text-[11px] font-semibold text-[#68707C] mb-1.5">Design System &amp; Auth</p>
+            <a href="component-showcase.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-[#0F766E] bg-white/80 hover:bg-white border border-[#99F6E4] transition-colors">
+              <span>8-State UI Component Sheet</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="login.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+              <span>Sign-In &amp; 2-Step Auth</span>
+              <span>&rarr;</span>
+            </a>
+            <button type="button" onclick="window.resetAllSampleData()" class="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#68707C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+              <span>Reset Sample CRUD Data</span>
+              <span>&#8635;</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-[#E6E4DD] bg-[#EFECE5]">
+        <div class="flex items-center justify-between px-2 py-1.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-[#141619] text-white flex items-center justify-center text-xs font-semibold shrink-0">
+              AM
+            </div>
+            <div class="truncate">
+              <p class="text-xs font-semibold text-[#141619] truncate">Arjun Mehta</p>
+              <p class="text-[11px] text-[#68707C] truncate">Super Admin</p>
+            </div>
+          </div>
+          <a href="login.html" class="text-xs font-medium text-[#4B525C] hover:text-[#141619] px-2 py-1 rounded hover:bg-black/5">
+            Sign out
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN CONTENT AREA — Tab 2: Users Management (All 5 Roles + Overrides)
+         ====================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-[#FAF9F5] border-b border-[#E6E4DD] px-8 flex items-center justify-between shrink-0">
+        <div>
+          <h1 class="text-lg font-bold text-[#141619] tracking-tight leading-tight">Users Management</h1>
+          <p class="text-xs text-[#68707C]">Manage Super Admins, Enterprise Owners, Chief Wardens, Staff, and individual permission overrides</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative w-80">
+            <svg class="w-4 h-4 text-[#68707C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input id="users-search-input" type="search" placeholder="Search user, email, role, or hostel..." aria-label="Search users" class="hg-input pl-9" />
+          </div>
+
+          <button type="button" onclick="window.openAddUserModal()" class="hg-btn hg-btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add / Invite User</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-8 py-7 pb-12 max-w-[1440px] w-full mx-auto space-y-7">
+        <!-- 1. UNIFIED 4-METRIC SUMMARY STRIP -->
+        <section aria-label="Users Summary" class="bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E6E4DD]">
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Total Platform Users</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-users-total" class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">12</span>
+              <span class="hg-badge hg-badge-success">5 Role Tiers</span>
+            </div>
+            <p class="mt-1.5 text-xs text-[#68707C]">Across all hostels &amp; departments</p>
+          </div>
+
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Chief Wardens &amp; Owners</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-users-wardens" class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">4</span>
+              <span class="text-xs font-medium text-[#075985] bg-[#F0F9FF] border border-[#BAE6FD] px-2.5 py-0.5 rounded-full"><span id="kpi-users-owners">2</span> Enterprise Owners</span>
+            </div>
+            <p class="mt-1.5 text-xs text-[#68707C]">Managing single &amp; multi-hostel portfolios</p>
+          </div>
+
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Staff &amp; Super Admins</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-users-staff" class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">5</span>
+              <span class="hg-badge hg-badge-teal">2-Step Auth Active</span>
+            </div>
+            <p class="mt-1.5 text-xs text-[#68707C]">Finance, Onboarding Ops &amp; Support Desk</p>
+          </div>
+
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Custom User Overrides</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-users-overrides" class="text-3xl font-bold text-[#0F766E] tabular-nums tracking-tight">5</span>
+              <span class="hg-badge hg-badge-neutral">+Grant / -Restrict</span>
+            </div>
+            <p class="mt-1.5 text-xs text-[#68707C]">Click 'Permissions' on any row to customize</p>
+          </div>
+        </section>
+
+        <!-- 2. USERS DIRECTORY TABLE -->
+        <section class="bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#E6E4DD] flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-1 bg-[#F3F1EC] p-1 rounded-lg border border-[#E6E4DD]">
+              <button type="button" data-user-tab="All" onclick="window.setUserRoleFilter('All')" id="user-tab-all" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#141619] shadow-sm">All Users (12)</button>
+              <button type="button" data-user-tab="Chief Warden" onclick="window.setUserRoleFilter('Chief Warden')" id="user-tab-warden" class="px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">Chief Wardens (4)</button>
+              <button type="button" data-user-tab="Enterprise Owner" onclick="window.setUserRoleFilter('Enterprise Owner')" id="user-tab-owner" class="px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">Enterprise Owners (2)</button>
+              <button type="button" data-user-tab="Staff" onclick="window.setUserRoleFilter('Staff')" id="user-tab-staff" class="px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">Staff &amp; Admins (5)</button>
+              <button type="button" data-user-tab="Student Resident" onclick="window.setUserRoleFilter('Student Resident')" class="px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">Residents</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <a href="groups-and-roles.html" class="hg-btn hg-btn-secondary hg-btn-sm">Manage Role Groups &rarr;</a>
+              <a href="role-permissions.html" class="hg-btn hg-btn-secondary hg-btn-sm">Permissions Matrix &rarr;</a>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#FAF9F5] border-b border-[#E6E4DD] text-[12px] font-semibold text-[#68707C] whitespace-nowrap">
+                  <th class="py-3 pl-6 pr-3">User &amp; Contact</th>
+                  <th class="py-3 px-3">Role, Group &amp; Property Scope</th>
+                  <th class="py-3 px-3">Individual Overrides</th>
+                  <th class="py-3 px-3">Status &amp; Activity</th>
+                  <th class="py-3 pl-3 pr-6 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body" class="divide-y divide-[#E6E4DD] text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: ADD / EDIT USER ACCOUNT
+       ======================================================================== -->
+  <dialog id="user-modal" class="m-0 ml-auto h-screen max-h-screen w-full max-w-lg bg-white border-l border-[#E6E4DD] p-0 shadow-2xl text-[#141619]">
+    <form id="user-form" onsubmit="window.saveUserForm(event)" class="hg-modal-panel h-full flex flex-col justify-between">
+      <input type="hidden" id="user-edit-id" value="" />
+      <div>
+        <div class="px-6 py-5 border-b border-[#E6E4DD] flex items-center justify-between">
+          <div>
+            <h2 id="user-modal-title" class="text-base font-bold text-[#141619]">Add or Invite User Account</h2>
+            <p class="text-xs text-[#68707C] mt-0.5">Assign role, department group, and property access scope</p>
+          </div>
+          <button type="button" onclick="window.closeModalWithGsap('user-modal')" class="text-sm text-[#68707C] hover:text-[#141619] px-2 py-1 rounded">Close</button>
+        </div>
+
+        <div class="p-6 space-y-4 overflow-y-auto max-h-[calc(100vh-140px)]">
+          <div>
+            <label for="user-name" class="block text-xs font-semibold text-[#141619] mb-1.5">Full Name</label>
+            <input id="user-name" type="text" required placeholder="e.g., Siddharth Menon" class="hg-input" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="user-email" class="block text-xs font-semibold text-[#141619] mb-1.5">Email Address</label>
+              <input id="user-email" type="email" required placeholder="siddharth@hostelgrid.in" class="hg-input" />
+            </div>
+            <div>
+              <label for="user-phone" class="block text-xs font-semibold text-[#141619] mb-1.5">Mobile Number</label>
+              <input id="user-phone" type="tel" required placeholder="+91 98450 12345" class="hg-input font-mono" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 pt-2 border-t border-[#E6E4DD]">
+            <div>
+              <label for="user-role" class="block text-xs font-semibold text-[#141619] mb-1.5">Primary Role Tier</label>
+              <select id="user-role" class="hg-input">
+                <option value="Chief Warden">Chief Warden</option>
+                <option value="Enterprise Owner">Enterprise Owner</option>
+                <option value="Staff Member">Staff Member</option>
+                <option value="Super Admin">Super Admin</option>
+                <option value="Student Resident">Student Resident</option>
+              </select>
+            </div>
+            <div>
+              <label for="user-group" class="block text-xs font-semibold text-[#141619] mb-1.5">Assigned Role Group</label>
+              <select id="user-group" class="hg-input"></select>
+            </div>
+          </div>
+
+          <div>
+            <label for="user-scope" class="block text-xs font-semibold text-[#141619] mb-1.5">Assigned Hostel or Portfolio Scope</label>
+            <input id="user-scope" type="text" required placeholder="e.g., GreenView Boys Residency (HG-BLR-01)" class="hg-input" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 pt-2 border-t border-[#E6E4DD]">
+            <div>
+              <label for="user-mfa" class="block text-xs font-semibold text-[#141619] mb-1.5">2-Step Verification Method</label>
+              <select id="user-mfa" class="hg-input">
+                <option value="Email Code">Email Code</option>
+                <option value="Authenticator App">Authenticator App</option>
+                <option value="SMS OTP">SMS OTP</option>
+              </select>
+            </div>
+            <div>
+              <label for="user-status" class="block text-xs font-semibold text-[#141619] mb-1.5">Account Status</label>
+              <select id="user-status" class="hg-input">
+                <option value="Active">Active</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#FAF9F5] border-t border-[#E6E4DD] flex items-center justify-end gap-3">
+        <button type="button" onclick="window.closeModalWithGsap('user-modal')" class="hg-btn hg-btn-secondary">Cancel</button>
+        <button id="user-submit-btn" type="submit" class="hg-btn hg-btn-primary">Create User &amp; Send Credentials</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ========================================================================
+       MODAL 2: PER-USER INDIVIDUAL PERMISSION OVERRIDES (+GRANT / -RESTRICT)
+       ======================================================================== -->
+  <dialog id="user-overrides-modal" class="m-0 ml-auto h-screen max-h-screen w-full max-w-2xl bg-white border-l border-[#E6E4DD] p-0 shadow-2xl text-[#141619]">
+    <div class="hg-modal-panel h-full flex flex-col justify-between">
+      <input type="hidden" id="override-user-id" value="" />
+      <div>
+        <div class="px-6 py-5 border-b border-[#E6E4DD] flex items-center justify-between">
+          <div>
+            <h2 id="override-user-title" class="text-base font-bold text-[#141619]">Individual User Permissions</h2>
+            <p id="override-user-subtitle" class="text-xs text-[#68707C] mt-0.5">Grant or restrict specific capabilities for this user without altering their Role Group</p>
+          </div>
+          <button type="button" onclick="window.closeModalWithGsap('user-overrides-modal')" class="hg-btn hg-btn-secondary hg-btn-sm">Done</button>
+        </div>
+
+        <div id="override-permissions-list" class="overflow-y-auto max-h-[calc(100vh-140px)] divide-y divide-[#E6E4DD]"></div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#FAF9F5] border-t border-[#E6E4DD] flex items-center justify-between">
+        <p class="text-xs text-[#68707C]">Changes are saved immediately and recorded in the Activity Log.</p>
+        <button type="button" onclick="window.closeModalWithGsap('user-overrides-modal')" class="hg-btn hg-btn-primary">Close Inspector</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/hostelgrid_dataset.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

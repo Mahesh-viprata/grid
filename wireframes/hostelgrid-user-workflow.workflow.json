@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "HostelGrid Operational User Flow Engine",
+    "output": "wireframes/hostelgrid-user-workflow.html",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    { "id": "owner", "label": "Hostel Owner User" },
+    { "id": "mobile", "label": "HostelGrid Mobile UI" },
+    { "id": "bloc", "label": "BLoC State Machine" },
+    { "id": "sqlite", "label": "Local SQLite Engine" }
+  ],
+  "phases": [
+    { "id": "phase_setup", "label": "Genesis Setup", "fromCol": 0, "toCol": 1 },
+    { "id": "phase_intake", "label": "Matrix & Intake", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "phase_ledger", "label": "Dues & Turnover", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": [
+    "user_setup",
+    "ui_wizard",
+    "db_seed",
+    "ui_dash",
+    "user_matrix",
+    "ui_matrix",
+    "user_admit",
+    "ui_admit",
+    "bloc_admit",
+    "db_lock",
+    "user_dues",
+    "ui_dues",
+    "user_vacate",
+    "ui_vacate",
+    "db_release"
+  ],
+  "nodes": [
+    { "id": "user_setup", "lane": "owner", "col": 0, "type": "frontend", "label": "1. Launch Setup", "sublabel": "Hostel rules & UPI" },
+    { "id": "ui_wizard", "lane": "mobile", "col": 0, "type": "frontend", "label": "Property Wizard", "sublabel": "Floors 1-3 • 28 beds", "tag": "/setup" },
+    { "id": "db_seed", "lane": "sqlite", "col": 0, "type": "database", "label": "Seed Schema", "sublabel": "properties, rooms, beds" },
+
+    { "id": "ui_dash", "lane": "mobile", "col": 1, "type": "frontend", "label": "Operations Dashboard", "sublabel": "24 Occ • 4 Vac • 9 Breach", "tag": "Flow 1 (/)" },
+    { "id": "bloc_dash", "lane": "bloc", "col": 1, "type": "backend", "label": "DashboardBloc", "sublabel": "Stream real-time stats" },
+
+    { "id": "user_matrix", "lane": "owner", "col": 2, "type": "frontend", "label": "2. Inspect Beds", "sublabel": "Tap vacant Bed 105-D", "tag": "Flow 2" },
+    { "id": "ui_matrix", "lane": "mobile", "col": 2, "type": "frontend", "label": "2D Bed Matrix", "sublabel": "RedBus spatial grid", "tag": "/matrix" },
+    { "id": "bloc_matrix", "lane": "bloc", "col": 2, "type": "backend", "label": "BedMatrixBloc", "sublabel": "Filter floors & state" },
+
+    { "id": "user_admit", "lane": "owner", "col": 3, "type": "frontend", "label": "3. 60s Walk-in", "sublabel": "10 fields • Instant lock", "tag": "Flow 3" },
+    { "id": "ui_admit", "lane": "mobile", "col": 3, "type": "frontend", "label": "Walk-in Admission", "sublabel": "Roommate fit & Rent", "tag": "/admission" },
+    { "id": "bloc_admit", "lane": "bloc", "col": 3, "type": "backend", "label": "AdmissionBloc", "sublabel": "Validate Aadhaar + Lock" },
+    { "id": "db_lock", "lane": "sqlite", "col": 3, "type": "database", "label": "Atomic Lock Bed", "sublabel": "UPDATE beds SET occupied" },
+
+    { "id": "user_dues", "lane": "owner", "col": 4, "type": "frontend", "label": "4. Collect Dues", "sublabel": "Dual breach & PTP", "tag": "Flow 4" },
+    { "id": "ui_dues", "lane": "mobile", "col": 4, "type": "frontend", "label": "Dues Ledger", "sublabel": "All Unpaid • Breach • PTP", "tag": "/dues" },
+    { "id": "bloc_dues", "lane": "bloc", "col": 4, "type": "backend", "label": "DuesBloc", "sublabel": "Breach logic & WhatsApp" },
+
+    { "id": "user_vacate", "lane": "owner", "col": 5, "type": "frontend", "label": "5. Turnover Exit", "sublabel": "15d notice & Checkout", "tag": "Flow 5" },
+    { "id": "ui_vacate", "lane": "mobile", "col": 5, "type": "frontend", "label": "Vacating Pipeline", "sublabel": "Deposit settlement", "tag": "/vacating" },
+    { "id": "db_release", "lane": "sqlite", "col": 5, "type": "database", "label": "Release Bed Vacant", "sublabel": "Refund ₹5k deposit" }
+  ],
+  "edges": [
+    { "from": "user_setup", "to": "ui_wizard" },
+    { "from": "ui_wizard", "to": "db_seed", "variant": "emphasis" },
+    { "from": "db_seed", "to": "ui_dash" },
+    { "from": "ui_dash", "to": "bloc_dash" },
+    { "from": "ui_dash", "to": "user_matrix" },
+    { "from": "user_matrix", "to": "ui_matrix" },
+    { "from": "ui_matrix", "to": "bloc_matrix" },
+    { "from": "ui_matrix", "to": "user_admit" },
+    { "from": "user_admit", "to": "ui_admit" },
+    { "from": "ui_admit", "to": "bloc_admit" },
+    { "from": "bloc_admit", "to": "db_lock", "variant": "emphasis" },
+    { "from": "db_lock", "to": "user_dues" },
+    { "from": "user_dues", "to": "ui_dues" },
+    { "from": "ui_dues", "to": "bloc_dues" },
+    { "from": "ui_dues", "to": "user_vacate" },
+    { "from": "user_vacate", "to": "ui_vacate" },
+    { "from": "ui_vacate", "to": "db_release", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Local First 0ms Response",
+      "items": [
+        "100% offline-ready SQLite transaction guarantees zero wait times",
+        "Bed locking and admission occur within a single SQLite ACID transaction",
+        "RedBus 2D matrix renders 70+ beds synchronously with zero network lag"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Dual-Threshold Breach Enforcement",
+      "items": [
+        "Threshold 1: 5-Day Rent Overdue triggers soft WhatsApp reminder",
+        "Threshold 2: Arrears exceed Security Deposit triggering formal eviction clause",
+        "PTP (Promise to Pay) commitment snoozes alert until agreed promise date"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "15-Day Turnover Pipeline",
+      "items": [
+        "Advance notice tracking prevents vacant bed income leakage",
+        "Automated checkout settlement deducts unpaid utility and incident fines",
+        "Bed automatically transitions back to VACANT upon deposit release"
+      ]
+    }
+  ]
+}

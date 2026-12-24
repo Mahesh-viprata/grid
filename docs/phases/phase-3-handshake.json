@@ -1,0 +1,52 @@
+{
+  "gate": "GATE 3: Design System",
+  "phase": 3,
+  "phaseDescription": "Phase 3 \u2014 Design System & Accessibility",
+  "passed": false,
+  "status": "AWAITING_CAPTAIN_APPROVAL",
+  "signedBy": null,
+  "timestamp": "2026-09-09T14:45:00Z",
+  "artifactDigest": "dfa6b87f1a44dcd09d80fa9d935fc7da9d64e11bc674f4a7cac8d1e6b1445374",
+  "deliverables": [
+    {
+      "path": "projects/stayflow/docs/design-system.md",
+      "description": "Comprehensive design system specification covering dark luxury canvas, RedBus bed status palette, Outfit/Plus Jakarta Sans/JetBrains Mono typography, widget APIs, states, and WCAG AA guidelines.",
+      "sha256": "1b64df93f93db39c57e03f4ced68f012afa318926fbcf0de23b72546e30efb9a"
+    },
+    {
+      "path": "projects/stayflow/docs/tokens.json",
+      "description": "Canonical DTCG/Material 3 machine-readable design tokens for colors, typography, spacing, radius, shadows, touch targets, and breakpoints.",
+      "sha256": "7c728016a8e6c325be6c4795c3ed21b0ada44e6ae0162a67cde51df4e9454e13"
+    },
+    {
+      "path": "projects/stayflow/docs/tokens.css",
+      "description": "Web and review CSS custom properties providing direct token variables, focus outlines, button styles, and utility classes.",
+      "sha256": "a1b552125f5e3acc0b6839c9b2af3c0f3e04d672bd5a93977daf02106ed74568"
+    },
+    {
+      "path": "projects/stayflow/docs/design-review.md",
+      "description": "Formal accessibility audit report verifying WCAG 2.1 AA contrast ratios, touch target minimums (>= 44x44dp), color blindness mitigation, and responsive viewports.",
+      "sha256": "86f48eabe1943eea93c30310820678cfdc7de05ec6d8a05594aa518b3588c643"
+    },
+    {
+      "path": "projects/stayflow/docs/design-system-preview.html",
+      "description": "Self-contained interactive visual preview showcasing the phone simulator, 60 FPS RedBus Bed Matrix, Dues item, infraction stepper, bottom navigation, and color blindness filters.",
+      "sha256": "72d69d66963a5fd4cbacbe61db52b41a136e5351ce5a376d8bb6322ec08a9382"
+    },
+    {
+      "path": "projects/stayflow/wireframes/prototype.html",
+      "description": "Canonical Phase 3 interactive prototype demonstrating all 6 universal lifecycle states (success, empty, loading, error, offline, unauthorized) with interactive state controller.",
+      "sha256": "dfa6b87f1a44dcd09d80fa9d935fc7da9d64e11bc674f4a7cac8d1e6b1445374"
+    },
+    {
+      "path": "projects/stayflow/wireframes/mobile-app-prototype.html",
+      "description": "Complete 12-screen mobile app prototype with deep-link navigation, RedBus bed matrix, 60s admission, PTP engine, vacating pipeline, and universal states.",
+      "sha256": "2941188ad64c79fba02232800122a636ba0ed002b67b21dd44ccb6318322e81b"
+    },
+    {
+      "path": "projects/stayflow/lavish-review.html",
+      "description": "Lavish interactive review console with premier Screen-by-Screen Explorer, 12 screen navigation cards, embedded design questions (data-lavish-question), and Captain Suggestion Box with Markdown/JSON export.",
+      "sha256": "400b47d838f6cbb9b852ffba799d44e823923b09e28510cf9c9deb420647a8af"
+    }
+  ]
+}

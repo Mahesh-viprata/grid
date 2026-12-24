@@ -1,0 +1,42 @@
+appId: com.hostelgrid.hostelgrid
+name: Settings, WhatsApp Templates & Legal Flow
+---
+- launchApp:
+    clearState: false
+
+# Ensure on main navigation root
+- runFlow:
+    when:
+      visible: ".*Vacating Pipeline.*"
+    commands:
+      - back
+
+- runFlow:
+    when:
+      visible: ".*Resident Directory.*"
+    commands:
+      - back
+
+# 1. Tap Settings Tab
+- tapOn: ".*Settings.*"
+- assertVisible: ".*Hostel Profile.*"
+- takeScreenshot: "21_settings_hub"
+
+# 2. Inspect WhatsApp Reminder Templates
+- tapOn: ".*WhatsApp Reminder Templates.*"
+- assertVisible: ".*Template.*"
+- takeScreenshot: "22_whatsapp_templates_view"
+- back
+
+# 3. Scroll down in Settings to Legal section
+- scroll
+- takeScreenshot: "23_settings_legal_section"
+
+# 4. Tap Privacy Policy if visible
+- runFlow:
+    when:
+      visible: ".*Privacy Policy.*"
+    commands:
+      - tapOn: ".*Privacy Policy.*"
+      - takeScreenshot: "24_privacy_policy_page"
+      - back

@@ -1,0 +1,6 @@
+# ==============================================================================
+# File: deploy/cloudflared/config.yml
+# Project: HostelGrid Django 6.1 Backend
+# Purpose: Cloudflare Zero Trust Tunnel ingress rules routing public HTTPS traffic
+#          to internal Docker Nginx service with zero open inbound VPS ports.
+# ==============================================================================

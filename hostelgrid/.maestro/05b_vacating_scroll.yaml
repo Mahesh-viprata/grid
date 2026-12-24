@@ -1,0 +1,10 @@
+appId: com.hostelgrid.hostelgrid
+name: Vacating Pipeline Scroll & Detail
+---
+- launchApp:
+    clearState: false
+
+- tapOn: ".*Dashboard.*"
+- tapOn: ".*Notice Pipeline.*"
+- scroll
+- takeScreenshot: "16_vacating_scrolled"

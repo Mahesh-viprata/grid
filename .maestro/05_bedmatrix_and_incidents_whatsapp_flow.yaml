@@ -1,0 +1,50 @@
+appId: com.hostelgrid.hostelgrid
+name: Bed Matrix & Incidents WhatsApp Integration Flow
+---
+- launchApp:
+    clearState: false
+
+# 1. Navigate to Bed Matrix Tab
+- tapOn: ".*Bed Matrix.*"
+- assertVisible: ".*Floor 1.*"
+- takeScreenshot: "matrix_01_floor1_view"
+
+# 2. Inspect Occupied Bed 101-A
+- runFlow:
+    when:
+      visible: ".*101-A.*"
+    commands:
+      - tapOn: ".*101-A.*"
+      - assertVisible: ".*Occupied.*"
+      - takeScreenshot: "matrix_02_occupied_bed_sheet"
+      - back
+
+# 3. Navigate to Incidents Diary
+- tapOn: ".*Incidents.*"
+- assertVisible: ".*Infractions.*"
+- takeScreenshot: "incidents_01_infractions_log"
+
+# 4. Switch to User Complaints / Logs Tab
+- runFlow:
+    when:
+      visible: ".*User Logs.*"
+    commands:
+      - tapOn: ".*User Logs.*"
+      - takeScreenshot: "incidents_02_user_complaints_tab"
+
+# 5. Trigger WhatsApp Complaint Update Dialog if log exists
+- runFlow:
+    when:
+      visible: ".*WhatsApp.*"
+    commands:
+      - tapOn:
+          text: ".*WhatsApp.*"
+          index: 0
+      - assertVisible: ".*WhatsApp Complaint Update.*"
+      - takeScreenshot: "incidents_03_whatsapp_complaint_modal"
+      - back
+
+# 6. Return to Dashboard
+- tapOn: ".*Dashboard.*"
+- assertVisible: ".*Sri Balaji.*"
+- takeScreenshot: "incidents_04_returned_dashboard"

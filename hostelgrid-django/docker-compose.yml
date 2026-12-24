@@ -1,0 +1,6 @@
+# ==============================================================================
+# File: docker-compose.yml
+# Project: HostelGrid Django 6.1 Backend
+# Purpose: Local development stack (PostgreSQL 17, Redis 8, Django dev server,
+#          and background task worker).
+# ==============================================================================

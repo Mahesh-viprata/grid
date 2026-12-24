@@ -1,0 +1,58 @@
+appId: com.hostelgrid.hostelgrid
+name: Bed Matrix Actions & WhatsApp Test
+---
+- launchApp:
+    clearState: false
+
+- tapOn: ".*Bed Matrix.*"
+- assertVisible: ".*Floor.*"
+
+# Tap Floor 1 filter
+- tapOn: ".*Floor 1.*"
+- takeScreenshot: "07_bedmatrix_floor1"
+
+# 1. Tap on Bed 101-A (Occupied)
+- tapOn: ".*101-A.*"
+- takeScreenshot: "08_bed_101_sheet"
+- assertVisible: ".*Rahul Sharma.*"
+- assertVisible: ".*1-Tap WhatsApp.*"
+- assertVisible: ".*Collect Rent.*"
+
+# Test 1-Tap WhatsApp Dialog
+- tapOn: ".*1-Tap WhatsApp.*"
+- assertVisible: ".*1-Tap WhatsApp Reminder.*"
+- takeScreenshot: "08b_whatsapp_dialog"
+- tapOn: "Close"
+
+# Test Set PTP Promise Dialog
+- tapOn: ".*Set PTP Promise.*"
+- assertVisible: ".*Set PTP: Rahul Sharma.*"
+- takeScreenshot: "08c_ptp_dialog"
+- tapOn: "Cancel"
+
+# Dismiss Bed Details Sheet cleanly
+- tapOn:
+    text: ".*Close Sheet.*"
+    optional: true
+
+# 2. Tap on Advance Hold Bed 102-B
+- tapOn: ".*102-B.*"
+- takeScreenshot: "09_advance_hold_bed_sheet"
+- assertVisible: ".*Advance Hold Booking Active.*"
+- assertVisible: ".*Convert to Full Admission.*"
+
+# Dismiss Advance Hold Sheet cleanly
+- tapOn:
+    text: ".*Close Sheet.*"
+    optional: true
+
+# 3. Tap on Vacating Notice Bed 101-B
+- tapOn: ".*101-B.*"
+- takeScreenshot: "10_vacating_bed_sheet"
+- assertVisible: ".*Vacating Notice Active.*"
+- assertVisible: ".*Finalize Checkout & Free Bed.*"
+
+# Dismiss Vacating Sheet cleanly
+- tapOn:
+    text: ".*Close Sheet.*"
+    optional: true

@@ -1,0 +1,54 @@
+appId: com.hostelgrid.hostelgrid
+---
+# Step 1: Launch and Property Identity
+- launchApp:
+    clearState: false
+
+- assertVisible: "HostelGrid Onboarding"
+- assertVisible: "1. Property"
+- assertVisible: "Hostel Identity & Rules"
+
+- tapOn:
+    text: ".*Hostel / PG Name.*"
+- inputText: "Sri Balaji PG"
+
+- tapOn:
+    text: ".*Contact Phone.*"
+- inputText: "9876543210"
+
+- tapOn:
+    text: ".*Next: Rooms & Beds.*"
+
+# Step 2: Rooms & Floors Configuration
+- assertVisible: "2. Rooms"
+- assertVisible: ".*Rooms & Bed Inventory.*"
+
+# Scroll and Add Room 101 to Inventory
+- scrollUntilVisible:
+    element:
+      text: ".*Add Room to Inventory.*"
+    direction: DOWN
+
+- tapOn:
+    text: ".*Add Room to Inventory.*"
+
+- tapOn:
+    text: ".*Next: Policies & Rules.*"
+
+# Step 3: Policies & House Rules (Apply Baseline Defaults)
+- assertVisible: "3. Rules"
+- assertVisible: ".*Policies & House Rules.*"
+
+- tapOn:
+    text: ".*Skip & Use Defaults.*"
+
+# Step 4: Blueprint Confirmation & Launch
+- assertVisible: "4. Confirm"
+- assertVisible: ".*Sri Balaji PG.*"
+
+- tapOn:
+    text: ".*Confirm & Launch HostelGrid.*"
+
+# Live Dashboard Gate Assertions
+- assertVisible: ".*Sri Balaji PG.*"
+- assertVisible: ".*Bed Matrix.*"

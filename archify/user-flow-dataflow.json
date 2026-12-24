@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project": {
+    "name": "HostelGrid",
+    "version": "2.0.0",
+    "domain": "PG & Hostel Admin Mobile Application",
+    "benchmark": "Srinivasa Luxury Men's Hostel (Nellore, AP)",
+    "stack": {
+      "frontend": "Flutter (Dart 3.5+)",
+      "local_db": "Drift SQLite (Offline-First)",
+      "gateway": "Google Apps Script (GAS) RESTful Web App",
+      "backend_db": "Google Sheets (Relational Tabs)",
+      "messaging": "Native OS URI Scheme (whatsapp://send)",
+      "alarms": "Android AlarmManager / iOS Local Notifications",
+      "cost": "$0.00 / ₹0.00 Lifetime Free"
+    }
+  },
+  "stages": [
+    {
+      "id": "stage-setup",
+      "title": "Stage 1: First-Time Onboarding Setup Wizard",
+      "route": "/setup",
+      "description": "Initial setup flow when no property profile exists. Configures identity, dynamic floors, rooms, sharing capacities, and house policies.",
+      "guardrails": [
+        {
+          "id": "GR-SETUP-001",
+          "name": "Minimum Physical Inventory Guardrail",
+          "rule": "Floors >= 1 AND Rooms >= 1 AND Sharing >= 1",
+          "enforcement": "Hard block: 'Enter Dashboard' button disabled; route guard redirects /dashboard back to /setup until persisted.",
+          "error_message": "Configure at least 1 floor, 1 room, and 1 sharing capacity before proceeding."
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-setup-profile",
+          "title": "Hostel Identity Config",
+          "fields": ["name", "address", "city", "state", "contact_phone", "default_upi_id"],
+          "sample": {
+            "name": "Srinivasa Luxury Men's Hostel",
+            "city": "Nellore",
+            "default_upi_id": "srinivasa.hostel@okhdfcbank"
+          }
+        },
+        {
+          "id": "node-setup-floors-rooms",
+          "title": "Dynamic Floors & Rooms Builder",
+          "fields": ["total_floors", "rooms_per_floor", "room_number_pattern", "room_type"],
+          "sample": {
+            "floor_1": ["101", "102", "103", "104", "105"],
+            "floor_2": ["201", "202", "203", "204", "205"]
+          }
+        },
+        {
+          "id": "node-setup-sharing",
+          "title": "Sharing Types & Bed Auto-Generation",
+          "fields": ["sharing_type (1 to 5)", "base_rent", "bed_codes (A..E)"],
+          "sample": {
+            "room_101": { "sharing": 3, "beds": ["101-A", "101-B", "101-C"], "rent": 5500 }
+          }
+        },
+        {
+          "id": "node-setup-rules",
+          "title": "Hostel Policies & House Rules",
+          "fields": ["rule_number", "title", "description", "default_penalty_inr", "is_active"],
+          "preloaded_count": 13,
+          "benchmark_defaults": [
+            { "rule_4": "Linen Damage Fine ₹500" },
+            { "rule_7": "15-Day Vacating Notice" },
+            { "rule_9": "3-Day Grace + ₹50/day Late Fine" },
+            { "rule_12": "Overnight Guest ₹500/day" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-dashboard",
+      "title": "Stage 2: Main Application Dashboard & KPI Engine",
+      "route": "/dashboard",
+      "description": "Executive command center featuring high-density real-time metrics with dynamic calculation filters and 1-tap drilldowns.",
+      "cards": [
+        {
+          "id": "card-total-users",
+          "title": "Total Users / Occupancy",
+          "metric_formula": "COUNT(tenants WHERE status IN ('ACTIVE', 'NOTICE_PERIOD'))",
+          "subtext": "Occupancy % (Occupied Beds / Total Beds)",
+          "click_action": {
+            "route": "/residents",
+            "target_view": "ActiveResidentsListScreen",
+            "features": ["Instant search", "Floor filter", "Room drilldown"]
+          }
+        },
+        {
+          "id": "card-quick-add",
+          "title": "Add New User (Quick Action)",
+          "click_action": {
+            "route": "/onboarding/new",
+            "target_view": "TenantAdmissionWizardScreen",
+            "duration": "60 Seconds",
+            "features": [
+              "Vacant bed picker",
+              "9 mandatory Srinivasa form fields",
+              "Camera client compression (<100KB)",
+              "13 rules digital signoff",
+              "Auto-generates initial invoice"
+            ]
+          }
+        },
+        {
+          "id": "card-need-to-pay",
+          "title": "Need to Pay / Unpaid Users Count",
+          "metric_formula": "COUNT(DISTINCT tenant_id WHERE balance_due > 0 AND due_date - W <= CurrentDate AND (ptp IS NULL OR ptp.is_expired))",
+          "dynamic_parameters": {
+            "reminder_window_w": "Configurable in Settings (3 to 7 Days before Due Date)",
+            "default": "3 Days"
+          },
+          "click_action": {
+            "route": "/dues/unpaid",
+            "target_view": "UnpaidDuesListScreen",
+            "features": [
+              "Sorted by overdue severity",
+              "1-Tap WhatsApp reminder intent",
+              "Set Promise-to-Pay action"
+            ]
+          }
+        },
+        {
+          "id": "card-vacating-users",
+          "title": "Vacating Users Count",
+          "metric_formula": "COUNT(tenants WHERE status == 'NOTICE_PERIOD')",
+          "subtext": "Leaving in next 15 days; upcoming pre-bookable beds",
+          "click_action": {
+            "route": "/vacating/pipeline",
+            "target_view": "VacatingPipelineScreen",
+            "features": [
+              "15-day notice calculation",
+              "Shortfall penalty calculation",
+              "Exit inspection & deposit refund checklist"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage-tabs-views",
+      "title": "Stage 3: Screen Navigation Tabs & Detail Views",
+      "tabs": [
+        {
+          "id": "tab-dashboard",
+          "label": "Dashboard",
+          "icon": "dashboard",
+          "view": "Executive Overview & Alerts"
+        },
+        {
+          "id": "tab-matrix",
+          "label": "Bed Matrix",
+          "icon": "grid_view",
+          "view": "RedBus-Style 2D Floor & Room Matrix (States: VACANT, OCCUPIED, ADVANCE_LOCKED, VACATING_SOON, MAINTENANCE)"
+        },
+        {
+          "id": "tab-ledger",
+          "label": "Dues & Ledger",
+          "icon": "account_balance_wallet",
+          "view": "Billing Cycles, Unpaid Dues, Cash/UPI Payment Logging & Instant Receipts"
+        },
+        {
+          "id": "tab-incidents",
+          "label": "Rules & Fines",
+          "icon": "gavel",
+          "view": "13 Rules Infraction Counter, Misconduct Diary & Damage Assessments"
+        },
+        {
+          "id": "tab-settings",
+          "label": "Settings",
+          "icon": "settings",
+          "view": "Reminder Window Slider, WhatsApp Template Editor, Policy Editor, Sync Diagnostics"
+        }
+      ]
+    },
+    {
+      "id": "stage-payment-cycles",
+      "title": "Stage 4: Flexible Billing & Payment Cycles",
+      "supported_tenures": [
+        {
+          "id": "FIFTEEN_DAYS",
+          "name": "15-Day Cycle (Bi-Weekly)",
+          "target_demographic": "Short-term coaching students, interns, probationers",
+          "billing_interval_days": 15,
+          "grace_period_days": 2,
+          "late_fee_per_day": 50
+        },
+        {
+          "id": "ONE_MONTH",
+          "name": "1-Month Rolling Cycle (Default Standard)",
+          "target_demographic": "Standard working professionals & permanent residents",
+          "billing_interval": "1 Month from tenant join date anniversary",
+          "grace_period_days": 3,
+          "late_fee_per_day": 50
+        },
+        {
+          "id": "ADVANCE_LUMPSUM_1_TO_3M",
+          "name": "Advance Lumpsum Tenure (1 to 3 Months)",
+          "target_demographic": "Tenants paying multi-month advance up front",
+          "tenure_options": ["1 Month", "2 Months", "3 Months"],
+          "invoice_generation": "Single prepaid invoice; next invoice triggered at T - 7 days before cycle expiry"
+        }
+      ]
+    },
+    {
+      "id": "stage-notification-ptp",
+      "title": "Stage 5: Notification & Follow-up Engine",
+      "subsystems": [
+        {
+          "id": "sub-grace-expired",
+          "name": "Grace Period Expiration Sentinel",
+          "evaluation_schedule": "Daily at 08:00 AM IST",
+          "condition": "CurrentDate > invoice.due_date + 3 AND invoice.balance_due > 0",
+          "action": "Trigger high-priority alert to Owner; apply ₹50/day fine; tag OVERDUE."
+        },
+        {
+          "id": "sub-ptp",
+          "name": "Promise-to-Pay (PTP) Scheduling & Suppression",
+          "workflow": [
+            { "step": 1, "action": "Owner records promise date/time (e.g. Friday 5:00 PM) and notes." },
+            { "step": 2, "action": "System sets reminder_suppressed_until = promised_timestamp." },
+            { "step": 3, "action": "SUPPRESSION: General dues reminders & overdue badges are muted." },
+            { "step": 4, "action": "EXACT ALARM: AndroidAlarmManager registers alarm for promised time." },
+            { "step": 5, "action": "ALARM FIRES: Notification pops on Owner phone with 1-tap WhatsApp nudge or Record Pay." },
+            { "step": 6, "action": "If unpaid by 23:59 on promise date, mark BROKEN and re-alert." }
+          ]
+        },
+        {
+          "id": "sub-whatsapp",
+          "name": "Customizable WhatsApp Reminder Templates",
+          "channel": "Native OS URI Scheme (whatsapp://send)",
+          "available_tokens": [
+            "{tenant_name}",
+            "{room_bed}",
+            "{due_date}",
+            "{base_rent}",
+            "{late_fine}",
+            "{damage_fine}",
+            "{total_payable}",
+            "{upi_id}",
+            "{hostel_name}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-settings",
+      "title": "Stage 6: Centralized Settings Management",
+      "controls": [
+        {
+          "id": "setting-reminder-window",
+          "name": "Dynamic Reminder Window",
+          "widget": "Slider / Number Selector",
+          "range": [3, 7],
+          "default": 3,
+          "impact": "Controls how many days before due date tenants appear on Dashboard 'Need to Pay' card"
+        },
+        {
+          "id": "setting-templates",
+          "name": "WhatsApp Message Templates Editor",
+          "templates": [
+            "Upcoming Due Reminder",
+            "Grace Expired & Late Fine Notice",
+            "Promise-to-Pay Follow-up",
+            "Digital Payment Receipt",
+            "Vacating Acknowledgment"
+          ]
+        },
+        {
+          "id": "setting-rules",
+          "name": "Hostel Policy & Rules Editor",
+          "features": [
+            "Reorder 13 House Rules",
+            "Toggle active/inactive status",
+            "Edit penalty amounts (e.g. ₹500 Linen Damage, ₹500 Guest Stay)",
+            "Add custom house rules"
+          ]
+        },
+        {
+          "id": "setting-sync",
+          "name": "Backend Sync & Diagnostics",
+          "features": [
+            "Google Apps Script Web App URL & Key config",
+            "Pending Outbox count indicator",
+            "Force Full Sync Now",
+            "Offline JSON/CSV export"
+          ]
+        }
+      ]
+    }
+  ],
+  "signal_flows": [
+    {
+      "id": "flow-setup-submit",
+      "name": "First-Time Setup Submission",
+      "source": "SetupWizardUI",
+      "target": "LocalDriftSQLite",
+      "steps": [
+        "Validate Guardrail (Floors >= 1 && Rooms >= 1 && Sharing >= 1)",
+        "Write HostelProfile (is_configured = true) in SQLite",
+        "Generate Floor, Room, Bed rows atomically",
+        "Enqueue 'SETUP_INITIALIZE' to sync_outbox",
+        "Redirect GoRouter to /dashboard",
+        "Background Sync flushes Outbox to Google Sheets via GAS LockService"
+      ]
+    },
+    {
+      "id": "flow-due-calculation",
+      "name": "Dynamic Dashboard Due Calculation",
+      "source": "DashboardKpiBloc",
+      "target": "LocalDriftSQLite",
+      "steps": [
+        "Fetch reminder_window_days (W) from HostelProfile (e.g. 3 days)",
+        "Execute dynamic SQL: WHERE balance_due > 0 AND due_date - W <= Today",
+        "Filter out tenants with active unexpired Promise-to-Pay commitments",
+        "Emit Updated Dashboard KPI State (Unpaid Count + Total Overdue Dues)"
+      ]
+    },
+    {
+      "id": "flow-ptp-set",
+      "name": "Promise-to-Pay Scheduling & Alarm Registration",
+      "source": "UnpaidDuesListScreen",
+      "target": "AndroidAlarmManager",
+      "steps": [
+        "Owner inputs promise datetime (e.g. Friday 5:00 PM)",
+        "Save PromiseToPay record to SQLite (status = ACTIVE)",
+        "Update BillingCycle: is_suppressed = true",
+        "Register exact native Alarm at promised timestamp",
+        "Enqueue PTP_CREATE mutation to sync_outbox",
+        "Mute reminder notifications until alarm timestamp"
+      ]
+    },
+    {
+      "id": "flow-payment-record",
+      "name": "Payment Logging & WhatsApp Receipt Dispatch",
+      "source": "PaymentModal",
+      "target": "WhatsAppIntent",
+      "steps": [
+        "Owner logs cash/UPI payment of ₹5,500",
+        "Insert PaymentTransaction into SQLite",
+        "Update BillingCycle: balance_due = 0, status = PAID",
+        "If active PTP existed, mark PTP status = HONORED",
+        "Enqueue PAYMENT_LOGGED to sync_outbox",
+        "Generate formatted digital receipt from WhatsAppTemplate",
+        "Launch OS intent whatsapp://send with receipt text"
+      ]
+    }
+  ]
+}

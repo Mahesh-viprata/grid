@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HostelGrid — Hallmark 8-State UI Component &amp; Design System Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Hallmark · genre: modern-minimal · scope: component-preview · theme: warm-daylight */
+    :root {
+      --color-paper: #FAF9F5;
+      --color-paper-2: #F3F1EC;
+      --color-surface: #FFFFFF;
+      --color-rule: #E6E4DD;
+      --color-rule-2: #D5D2C8;
+      --color-ink: #141619;
+      --color-ink-2: #4B525C;
+      --color-muted: #68707C;
+      --color-accent: #0F766E;
+      --color-accent-ink: #FFFFFF;
+      --color-focus: #0F766E;
+      --color-error: #DC2626;
+      --color-success: #059669;
+    }
+    body {
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Hallmark 44px Control Contract — Zero Layout Shift */
+    .hg-btn {
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0 1.125rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      transition: transform 120ms cubic-bezier(0.2, 0.7, 0.3, 1), background-color 140ms, box-shadow 140ms;
+    }
+    .hg-input {
+      height: 44px;
+      width: 100%;
+      padding: 0 2.25rem 0 0.875rem;
+      background-color: #FFFFFF;
+      color: #141619;
+      border: 1px solid #D5D2C8;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      outline: 2px solid transparent;
+      outline-offset: 1px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 9999px;
+      animation: spin 650ms linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+  <!-- Clean Top Spec Header -->
+  <header class="bg-white border-b border-[#E6E4DD] sticky top-0 z-20">
+    <div class="max-w-[1360px] mx-auto px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-lg bg-[#0F766E] text-white flex items-center justify-center font-display font-bold text-base">H</span>
+        <div>
+          <h1 class="text-base font-bold text-[#141619] leading-none">HostelGrid UI Component &amp; Design System Sheet</h1>
+          <p class="text-xs text-[#68707C] mt-1">Built with <code class="font-mono text-[11px]">nutlope/hallmark</code> (8-State Matrix) + <code class="font-mono text-[11px]">anthropics/frontend-design</code> (Human-First Copywriting)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="users-management.html" class="hg-btn bg-white text-[#141619] border border-[#CFCCC2] !h-9 !px-3 !text-xs">Users Management</a>
+        <a href="groups-and-roles.html" class="hg-btn bg-white text-[#141619] border border-[#CFCCC2] !h-9 !px-3 !text-xs">Groups &amp; Roles</a>
+        <a href="role-permissions.html" class="hg-btn bg-white text-[#141619] border border-[#CFCCC2] !h-9 !px-3 !text-xs">Permissions Matrix</a>
+        <a href="hostels-and-properties.html" class="hg-btn bg-[#0F766E] text-white !h-9 !px-3.5 !text-xs">
+          &larr; Back to Admin Dashboard
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1360px] mx-auto px-8 pt-8 space-y-10">
+
+    <!-- SECTION 1: COLOR & SURFACE TOKENS (LIGHT-FIRST WARM PAPER) -->
+    <section class="bg-white border border-[#E6E4DD] rounded-xl p-7">
+      <div class="flex items-baseline justify-between border-b border-[#E6E4DD] pb-4 mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-[#141619]">1. Color &amp; Surface Tokens (Warm Daylight Palette)</h2>
+          <p class="text-xs text-[#68707C] mt-0.5">Tinted warm-stone paper (`oklch(97.8% 0.006 85)`), crisp white cards, deep charcoal ink, and &lt;5% Hospitality Teal accent</p>
+        </div>
+        <span class="text-xs font-mono text-[#065F46] bg-[#ECFDF5] border border-[#A7F3D0] px-2.5 py-1 rounded-full">WCAG AAA / APCA Lc ≥ 75</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="border border-[#E6E4DD] rounded-lg overflow-hidden">
+          <div class="h-16 bg-[#FAF9F5] border-b border-[#E6E4DD]"></div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-[#141619]">Warm Paper</p>
+            <p class="text-[11px] font-mono text-[#68707C] mt-0.5">#FAF9F5</p>
+            <p class="text-[11px] text-[#4B525C] mt-1">Page background</p>
+          </div>
+        </div>
+
+        <div class="border border-[#E6E4DD] rounded-lg overflow-hidden">
+          <div class="h-16 bg-[#F3F1EC] border-b border-[#E6E4DD]"></div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-[#141619]">Subtle Stone</p>
+            <p class="text-[11px] font-mono text-[#68707C] mt-0.5">#F3F1EC</p>
+            <p class="text-[11px] text-[#4B525C] mt-1">Sidebar &amp; table head</p>
+          </div>
+        </div>
+
+        <div class="border border-[#E6E4DD] rounded-lg overflow-hidden">
+          <div class="h-16 bg-[#FFFFFF] border-b border-[#E6E4DD]"></div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-[#141619]">Crisp Surface</p>
+            <p class="text-[11px] font-mono text-[#68707C] mt-0.5">#FFFFFF</p>
+            <p class="text-[11px] text-[#4B525C] mt-1">Cards &amp; tables</p>
+          </div>
+        </div>
+
+        <div class="border border-[#E6E4DD] rounded-lg overflow-hidden">
+          <div class="h-16 bg-[#141619] border-b border-[#E6E4DD] flex items-end p-2">
+            <span class="text-[10px] font-mono text-white">16.2:1 AAA</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-[#141619]">Primary Ink</p>
+            <p class="text-[11px] font-mono text-[#68707C] mt-0.5">#141619</p>
+            <p class="text-[11px] text-[#4B525C] mt-1">Headings &amp; data</p>
+          </div>
+        </div>
+
+        <div class="border border-[#E6E4DD] rounded-lg overflow-hidden">
+          <div class="h-16 bg-[#0F766E] border-b border-[#E6E4DD] flex items-end p-2">
+            <span class="text-[10px] font-mono text-white">5.4:1 AA</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-[#141619]">Hospitality Teal</p>
+            <p class="text-[11px] font-mono text-[#68707C] mt-0.5">#0F766E</p>
+            <p class="text-[11px] text-[#4B525C] mt-1">Primary CTA (&lt;5%)</p>
+          </div>
+        </div>
+
+        <div class="border border-[#E6E4DD] rounded-lg overflow-hidden">
+          <div class="h-16 bg-[#FFFBEB] border-b border-[#FDE68A] flex items-center justify-center">
+            <span class="text-xs font-semibold text-[#92400E]">Payment Due</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-[#141619]">Semantic Warn</p>
+            <p class="text-[11px] font-mono text-[#68707C] mt-0.5">#FFFBEB / #92400E</p>
+            <p class="text-[11px] text-[#4B525C] mt-1">Renewal alerts</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HALLMARK 8-STATE BUTTON MATRIX -->
+    <section class="bg-white border border-[#E6E4DD] rounded-xl p-7">
+      <div class="flex items-baseline justify-between border-b border-[#E6E4DD] pb-4 mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-[#141619]">2. Interactive Button System — All 8 States (`44px` Touch Floor)</h2>
+          <p class="text-xs text-[#68707C] mt-0.5">Per Hallmark <code class="font-mono text-[11px]">interaction-and-states.md</code>: every production control defines Default, Hover, Focus-Visible, Active, Disabled, Loading, Error, and Success</p>
+        </div>
+        <span class="text-xs font-mono text-[#4B525C] bg-[#F3F1EC] px-2.5 py-1 rounded-md">Height: 44px matched</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 1. Default -->
+        <div class="p-4 rounded-lg bg-[#FAF9F5] border border-[#E6E4DD] flex flex-col items-center justify-between gap-3">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#141619]">1. Default</span>
+            <span class="text-[11px] text-[#68707C]">At rest</span>
+          </div>
+          <button type="button" class="hg-btn bg-[#0F766E] text-white border-[#0D655E] shadow-sm w-full whitespace-nowrap">
+            Save Hostel
+          </button>
+        </div>
+
+        <!-- 2. Hover -->
+        <div class="p-4 rounded-lg bg-[#FAF9F5] border border-[#E6E4DD] flex flex-col items-center justify-between gap-3">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#141619]">2. Hover</span>
+            <span class="text-[11px] text-[#68707C]">Deepens + 1px lift</span>
+          </div>
+          <button type="button" class="hg-btn bg-[#0D655E] text-white border-[#0B534D] shadow-md -translate-y-[1px] w-full whitespace-nowrap">
+            Save Hostel
+          </button>
+        </div>
+
+        <!-- 3. Focus-Visible -->
+        <div class="p-4 rounded-lg bg-[#FAF9F5] border border-[#E6E4DD] flex flex-col items-center justify-between gap-3">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#141619]">3. Focus-Visible</span>
+            <span class="text-[11px] text-[#68707C]">2px ring, 2px offset</span>
+          </div>
+          <button type="button" class="hg-btn bg-[#0F766E] text-white !outline-[#0F766E] w-full whitespace-nowrap">
+            Save Hostel
+          </button>
+        </div>
+
+        <!-- 4. Active / Pressed -->
+        <div class="p-4 rounded-lg bg-[#FAF9F5] border border-[#E6E4DD] flex flex-col items-center justify-between gap-3">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#141619]">4. Active / Press</span>
+            <span class="text-[11px] text-[#68707C]">Tactile +1px press</span>
+          </div>
+          <button type="button" class="hg-btn bg-[#0B534D] text-white translate-y-[1px] shadow-none w-full whitespace-nowrap">
+            Save Hostel
+          </button>
+        </div>
+
+        <!-- 5. Disabled -->
+        <div class="p-4 rounded-lg bg-[#FAF9F5] border border-[#E6E4DD] flex flex-col items-center justify-between gap-3">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#141619]">5. Disabled</span>
+            <span class="text-[11px] text-[#68707C]">50% opacity + cursor</span>
+          </div>
+          <button type="button" disabled aria-disabled="true" class="hg-btn bg-[#0F766E] text-white opacity-50 cursor-not-allowed w-full whitespace-nowrap">
+            Save Hostel
+          </button>
+        </div>
+
+        <!-- 6. Loading -->
+        <div class="p-4 rounded-lg bg-[#FAF9F5] border border-[#E6E4DD] flex flex-col items-center justify-between gap-3">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#141619]">6. Loading</span>
+            <span class="text-[11px] text-[#68707C]">Inline spinner</span>
+          </div>
+          <button type="button" disabled class="hg-btn bg-[#0F766E] text-white w-full whitespace-nowrap">
+            <span class="spinner"></span>
+            <span>Saving...</span>
+          </button>
+        </div>
+
+        <!-- 7. Error -->
+        <div class="p-4 rounded-lg bg-[#FAF9F5] border border-[#E6E4DD] flex flex-col items-center justify-between gap-3">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#141619]">7. Error</span>
+            <span class="text-[11px] text-[#68707C]">Action failed</span>
+          </div>
+          <button type="button" class="hg-btn bg-[#DC2626] text-white w-full whitespace-nowrap">
+            <span>! Retry Save</span>
+          </button>
+        </div>
+
+        <!-- 8. Success -->
+        <div class="p-4 rounded-lg bg-[#FAF9F5] border border-[#E6E4DD] flex flex-col items-center justify-between gap-3">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#141619]">8. Success</span>
+            <span class="text-[11px] text-[#68707C]">Confirmed</span>
+          </div>
+          <button type="button" class="hg-btn bg-[#059669] text-white w-full whitespace-nowrap">
+            <span>✓ Hostel Saved</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HALLMARK 8-STATE INPUT FIELD MATRIX (ZERO LAYOUT SHIFT) -->
+    <section class="bg-white border border-[#E6E4DD] rounded-xl p-7">
+      <div class="flex items-baseline justify-between border-b border-[#E6E4DD] pb-4 mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-[#141619]">3. Form Input System — All 8 States (Constant `1px` Border, Zero Layout Shift)</h2>
+          <p class="text-xs text-[#68707C] mt-0.5">Labels always above inputs; helper text reserves 1 line height and swaps cleanly to error message without jumping</p>
+        </div>
+        <span class="text-xs font-mono text-[#4B525C] bg-[#F3F1EC] px-2.5 py-1 rounded-md">Border: 1px solid always</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 1. Default -->
+        <div>
+          <label class="block text-xs font-semibold text-[#141619] mb-1.5">1. Default (Empty)</label>
+          <input type="text" placeholder="e.g., GreenView Residency" class="hg-input" />
+          <p class="mt-1.5 text-xs text-[#68707C]">Official property name on receipts.</p>
+        </div>
+
+        <!-- 2. Hover -->
+        <div>
+          <label class="block text-xs font-semibold text-[#141619] mb-1.5">2. Hover (Warm Paper Tint)</label>
+          <input type="text" placeholder="e.g., GreenView Residency" class="hg-input !bg-[#FAF9F5]" />
+          <p class="mt-1.5 text-xs text-[#68707C]">Subtle 4% surface shift on hover.</p>
+        </div>
+
+        <!-- 3. Focus-Visible -->
+        <div>
+          <label class="block text-xs font-semibold text-[#141619] mb-1.5">3. Focus-Visible (No Shift)</label>
+          <input type="text" value="Ashoka Scholars Hall" class="hg-input !border-[#141619] !outline-[#0F766E]" />
+          <p class="mt-1.5 text-xs text-[#68707C]">1px border + 2px Teal focus ring.</p>
+        </div>
+
+        <!-- 4. Filled -->
+        <div>
+          <label class="block text-xs font-semibold text-[#141619] mb-1.5">4. Filled / Active Value</label>
+          <input type="text" value="St. Xavier's North Campus" class="hg-input" />
+          <p class="mt-1.5 text-xs text-[#68707C]">Value carries the visual weight.</p>
+        </div>
+
+        <!-- 5. Disabled -->
+        <div>
+          <label class="block text-xs font-semibold text-[#141619] mb-1.5">5. Disabled (Read-Only ID)</label>
+          <input type="text" value="HG-BLR-01" disabled aria-disabled="true" class="hg-input font-mono !bg-[#F3F1EC] opacity-55 cursor-not-allowed" />
+          <p class="mt-1.5 text-xs text-[#68707C]">Auto-assigned property code.</p>
+        </div>
+
+        <!-- 6. Loading / Checking -->
+        <div>
+          <label class="block text-xs font-semibold text-[#141619] mb-1.5">6. Async Checking</label>
+          <div class="relative">
+            <input type="text" value="sunrise-delhi.hostelgrid.in" class="hg-input" />
+            <span class="spinner text-[#0F766E] absolute right-3 top-3.5"></span>
+          </div>
+          <p class="mt-1.5 text-xs text-[#0F766E] font-medium">Checking subdomain availability...</p>
+        </div>
+
+        <!-- 7. Error (Helper Replaced, Not Stacked) -->
+        <div>
+          <label class="block text-xs font-semibold text-[#141619] mb-1.5">7. Validation Error</label>
+          <div class="relative">
+            <input type="email" value="rajesh.warden@" aria-invalid="true" class="hg-input !border-[#DC2626] !bg-[#FEF2F2]" />
+            <span class="text-[#DC2626] font-bold text-xs absolute right-3 top-3">⚠</span>
+          </div>
+          <p class="mt-1.5 text-xs text-[#DC2626] font-medium">Enter a complete email (e.g., name@domain.in).</p>
+        </div>
+
+        <!-- 8. Success / Verified -->
+        <div>
+          <label class="block text-xs font-semibold text-[#141619] mb-1.5">8. Verified Input</label>
+          <div class="relative">
+            <input type="text" value="+91 98450 11204" class="hg-input !border-[#059669]" />
+            <span class="text-[#059669] font-bold text-xs absolute right-3 top-3">✓</span>
+          </div>
+          <p class="mt-1.5 text-xs text-[#065F46] font-medium">Mobile number verified via OTP.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HUMAN-FIRST COPYWRITING COMPARISON (BEFORE VS AFTER) -->
+    <section class="bg-white border border-[#E6E4DD] rounded-xl p-7">
+      <div class="border-b border-[#E6E4DD] pb-4 mb-6">
+        <h2 class="text-lg font-bold text-[#141619]">4. Human-First Copywriting &amp; Badge Standards (Anthropic <code class="font-mono text-sm">frontend-design</code> Rule)</h2>
+        <p class="text-xs text-[#68707C] mt-0.5">Write from the hostel administrator's perspective — never expose database enum names or cryptographic hashes in the UI</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rejected Slop -->
+        <div class="p-5 rounded-xl bg-[#FEF2F2]/60 border border-[#FECACA]">
+          <span class="text-xs font-bold text-[#991B1B] uppercase tracking-wider">✕ Rejected AI-Slop / Backend Jargon</span>
+          <ul class="mt-3 space-y-2 text-xs text-[#7F1D1D] font-mono">
+            <li>• Header badge: <code>HMAC Verified: GENESIS #1..#1,482 VALID</code></li>
+            <li>• Status pill: <code>EXPIRED_READ_ONLY</code> / <code>PG17 RLS: ACTIVE</code></li>
+            <li>• Section header: <code>SECTION A: TENANT_PROVISIONING_PAYLOAD</code></li>
+            <li>• Layout: 6 cramped dark KPI cards + permanent 10-field side form</li>
+          </ul>
+        </div>
+
+        <!-- Approved Human-First UI -->
+        <div class="p-5 rounded-xl bg-[#ECFDF5]/60 border border-[#A7F3D0]">
+          <span class="text-xs font-bold text-[#065F46] uppercase tracking-wider">✓ Approved Human-First HostelGrid UI</span>
+          <ul class="mt-3 space-y-2 text-xs text-[#065F46]">
+            <li>• Header: Clean Page Title + Search + <strong>+ Add New Hostel</strong> button</li>
+            <li>• Status pills: <strong>Active · Pro Plan</strong> / <strong>Payment Due · View Only</strong></li>
+            <li>• Section header: <strong>Hostels &amp; Properties</strong> / <strong>Assign Chief Warden</strong></li>
+            <li>• Layout: Unified 4-metric summary strip + full-width table + slide-over modal</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

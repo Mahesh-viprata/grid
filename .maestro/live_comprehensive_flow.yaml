@@ -1,0 +1,117 @@
+appId: com.hostelgrid.hostelgrid
+name: Comprehensive Live Verification Flow
+---
+- launchApp:
+    clearState: false
+
+# -----------------------------------------------------------------------------
+# 1. Dashboard Entry
+# -----------------------------------------------------------------------------
+- tapOn:
+    point: "10%,96%" # Home / Dashboard
+- assertVisible: ".*HostelGrid.*"
+- takeScreenshot: "live_full_01_dashboard"
+
+# -----------------------------------------------------------------------------
+# 2. Incident Diary: Tab Order & Logging Infraction
+# -----------------------------------------------------------------------------
+- tapOn:
+    point: "70%,96%" # Incidents tab
+- assertVisible: ".*1. User Logs.*"
+- takeScreenshot: "live_full_02_user_logs_primary"
+
+# Switch to Incident Logs
+- tapOn: ".*2. Incident Logs.*"
+- assertVisible: ".*Incident Diary.*"
+- takeScreenshot: "live_full_03_incident_logs_monthly"
+
+# Tap Log button to log an incident with fine
+- tapOn: ".*Log.*"
+- assertVisible: ".*Category.*"
+- takeScreenshot: "live_full_04_log_incident_modal"
+
+# Fill incident details
+- tapOn: ".*Select Resident.*"
+- runFlow:
+    when:
+      visible: ".*Vikram Patel.*"
+    commands:
+      - tapOn: ".*Vikram Patel.*"
+
+# Enter fine amount
+- runFlow:
+    when:
+      visible: ".*Fine Amount.*"
+    commands:
+      - tapOn: ".*Fine Amount.*"
+      - inputText: "500"
+      - hideKeyboard
+
+# Save incident
+- scrollUntilVisible:
+    element: ".*Save Incident.*"
+    direction: DOWN
+- tapOn: ".*Save Incident.*"
+- takeScreenshot: "live_full_05_incident_logged_open"
+
+# Verify Open status and Start Progress
+- runFlow:
+    when:
+      visible: ".*Start Progress.*"
+    commands:
+      - tapOn: ".*Start Progress.*"
+      - takeScreenshot: "live_full_06_incident_in_progress"
+
+# Resolve incident (which waives fine)
+- runFlow:
+    when:
+      visible: ".*Mark Resolved.*"
+    commands:
+      - tapOn: ".*Mark Resolved.*"
+      - takeScreenshot: "live_full_07_resolve_dialog"
+      - tapOn: ".*Resolve.*"
+      - takeScreenshot: "live_full_08_incident_resolved_closed"
+
+# -----------------------------------------------------------------------------
+# 3. Vacating Pipeline & Checkout Settlement (Verify Fine Waived)
+# -----------------------------------------------------------------------------
+- tapOn:
+    point: "10%,96%" # Dashboard
+- assertVisible: ".*HostelGrid.*"
+
+- runFlow:
+    when:
+      visible: ".*Exit Pipeline.*"
+    commands:
+      - tapOn: ".*Exit Pipeline.*"
+      - takeScreenshot: "live_full_09_vacating_pipeline"
+      - runFlow:
+          when:
+            visible: ".*Complete Vacate.*"
+          commands:
+            - tapOn: ".*Complete Vacate.*"
+            - takeScreenshot: "live_full_10_checkout_ledger"
+            - back
+      - back
+
+# -----------------------------------------------------------------------------
+# 4. Bed Matrix Guided Lifecycle Check
+# -----------------------------------------------------------------------------
+- tapOn:
+    point: "30%,96%" # Bed Matrix
+- assertVisible: ".*Room.*"
+- takeScreenshot: "live_full_11_bed_matrix"
+
+# Tap Vacating Bed 101-B to check profile and status
+- runFlow:
+    when:
+      visible: ".*101-B.*"
+    commands:
+      - tapOn: ".*101-B.*"
+      - takeScreenshot: "live_full_12_bed_101b_vacating_sheet"
+      - back
+
+# Return to Dashboard
+- tapOn:
+    point: "10%,96%" # Dashboard
+- takeScreenshot: "live_full_13_dashboard_complete"

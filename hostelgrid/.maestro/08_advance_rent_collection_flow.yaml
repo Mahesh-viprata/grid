@@ -1,0 +1,49 @@
+appId: com.hostelgrid.hostelgrid
+name: Advance Rent Collection & Sequential Paid Till Flow
+---
+- launchApp:
+    clearState: false
+
+- tapOn: ".*Bed Matrix.*"
+- assertVisible: ".*Floor.*"
+
+# Open Bed 102-A (which has resident Sai, 0 balance due)
+- tapOn: ".*102-A.*"
+- takeScreenshot: "maestro_02_bed_details_sheet"
+
+# Tap Collect Rent on 0 pending dues resident
+- tapOn: ".*Collect Rent.*"
+- takeScreenshot: "maestro_03_collect_advance_dialog"
+
+# Verify Advance Collection indicators
+- assertVisible: ".*Advance Rent.*"
+- assertVisible: ".*Billing cycle:.*"
+- assertVisible: ".*New Paid Till:.*"
+
+# Confirm 1st advance payment (alert box is compact and non-scrolling)
+- assertVisible: ".*Confirm Payment.*"
+- tapOn: ".*Confirm Payment.*"
+- takeScreenshot: "maestro_04_payment_confirmed"
+
+# Re-open Bed 102-A to verify Paid Till updated
+- tapOn: ".*102-A.*"
+- takeScreenshot: "maestro_05_paid_till_updated"
+- assertVisible: ".*Paid Till.*"
+
+# Second Collection (Sequential cycle)
+- tapOn: ".*Collect Rent.*"
+- takeScreenshot: "maestro_06_second_collection_dialog"
+
+# Verify previous paid through badge is visible in 2nd cycle
+- assertVisible: ".*Past cycles settled.*"
+- assertVisible: ".*New Paid Till:.*"
+
+# Confirm Second Payment directly
+- assertVisible: ".*Confirm Payment.*"
+- tapOn: ".*Confirm Payment.*"
+- takeScreenshot: "maestro_07_second_payment_confirmed"
+
+# Final check: re-open bed and assert Paid Till advanced
+- tapOn: ".*102-A.*"
+- takeScreenshot: "maestro_08_second_paid_till_advanced"
+- assertVisible: ".*Paid Till.*"

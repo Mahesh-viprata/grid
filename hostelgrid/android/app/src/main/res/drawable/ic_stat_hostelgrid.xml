@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Monochrome HostelGrid architectural H-bed mark for Android status bar -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,4 C3,3.45 3.45,3 4,3 L8,3 C8.55,3 9,3.45 9,4 L9,10 L15,10 L15,4 C15,3.45 15.45,3 16,3 L20,3 C20.55,3 21,3.45 21,4 L21,20 C21,20.55 20.55,21 20,21 L16,21 C15.45,21 15,20.55 15,20 L15,17 L9,17 L9,20 C9,20.55 8.55,21 8,21 L4,21 C3.45,21 3,20.55 3,20 Z M5,6 L5,8 L7,8 L7,6 Z M5,10 L5,12 L7,12 L7,10 Z M5,14 L5,16 L7,16 L7,14 Z M17,6 L17,8 L19,8 L19,6 Z M17,10 L17,12 L19,12 L19,10 Z M17,14 L17,16 L19,16 L19,14 Z M9,12 L9,15 L15,15 L15,12 Z" />
+</vector>

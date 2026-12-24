@@ -1,0 +1,65 @@
+{
+  "projectId": "2159360321430801388",
+  "title": "HostelGrid Super Admin Portal (Warm Daylight Light-First v2.2)",
+  "designSystem": ".stitch/DESIGN.md",
+  "theme": "light-first-warm-daylight",
+  "deviceType": "DESKTOP",
+  "screens": {
+    "hostels_and_properties": {
+      "title": "Hostels & Properties Directory",
+      "width": 1440,
+      "height": 900,
+      "htmlFile": "wireframes/hostels-and-properties.html",
+      "imageFile": "wireframes/screenshots/01-hostels-and-properties.png"
+    },
+    "users_management": {
+      "title": "Users (Owners, Wardens & Staff) Management",
+      "width": 1440,
+      "height": 900,
+      "htmlFile": "wireframes/users-management.html",
+      "imageFile": "wireframes/screenshots/02-users-management.png"
+    },
+    "groups_and_roles": {
+      "title": "Permission Groups & Custom Roles",
+      "width": 1440,
+      "height": 900,
+      "htmlFile": "wireframes/groups-and-roles.html",
+      "imageFile": "wireframes/screenshots/03-groups-and-roles.png"
+    },
+    "role_permissions": {
+      "title": "3-Tier Granular Role Permissions Matrix",
+      "width": 1440,
+      "height": 900,
+      "htmlFile": "wireframes/role-permissions.html",
+      "imageFile": "wireframes/screenshots/04-role-permissions.png"
+    },
+    "subscriptions_and_billing": {
+      "title": "Subscriptions, Trial & Free Plan Billing Suite",
+      "width": 1440,
+      "height": 900,
+      "htmlFile": "wireframes/subscriptions-and-billing.html",
+      "imageFile": "wireframes/screenshots/05-subscriptions-and-billing.png"
+    },
+    "activity_and_sessions": {
+      "title": "Activity Log & Active Sessions Monitor",
+      "width": 1440,
+      "height": 900,
+      "htmlFile": "wireframes/activity-and-sessions.html",
+      "imageFile": "wireframes/screenshots/06-activity-and-sessions.png"
+    },
+    "login": {
+      "title": "Super Admin 2-Step Sign-In & Verification",
+      "width": 1440,
+      "height": 900,
+      "htmlFile": "wireframes/login.html",
+      "imageFile": "wireframes/screenshots/07-login-2step.png"
+    },
+    "component_showcase": {
+      "title": "Hallmark 8-State Component Showcase",
+      "width": 1440,
+      "height": 900,
+      "htmlFile": "wireframes/component-showcase.html",
+      "imageFile": "wireframes/screenshots/08-component-showcase.png"
+    }
+  }
+}

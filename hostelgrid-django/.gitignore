@@ -1,0 +1,36 @@
+# ==============================================================================
+# File: .gitignore
+# Project: HostelGrid Django 6.1 Backend
+# Purpose: Excludes .env secrets, __pycache__, virtual environments, local SQLite
+#          test DBs, staticfiles build artifacts, and media uploads from Git.
+# ==============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.env.local
+.env.prod
+.env.*.local
+.venv/
+venv/
+myenv/
+ENV/
+
+# Django stuff
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+
+# Celery / Tasks
+celerybeat-schedule*
+
+# Secrets & keys
+*.pem
+*.key

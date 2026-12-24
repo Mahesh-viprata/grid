@@ -1,0 +1,120 @@
+appId: com.hostelgrid.hostelgrid
+name: Live Verification of Bed Status, Vacating Checkout, and Incident Monthly Logs
+---
+- launchApp:
+    clearState: false
+
+# -----------------------------------------------------------------------------
+# 1. Dashboard Entry
+# -----------------------------------------------------------------------------
+- assertVisible: ".*HostelGrid.*"
+- takeScreenshot: "live_01_dashboard"
+
+# -----------------------------------------------------------------------------
+# 2. Incidents Diary: User Logs Default Tab & Monthly Incident Logs
+# -----------------------------------------------------------------------------
+- tapOn: ".*Incidents.*"
+
+# Verify User Logs is the active primary tab by default
+- assertVisible: ".*User Logs.*"
+- takeScreenshot: "live_02_incidents_user_logs_default"
+
+# Switch to Incident Logs (secondary tab)
+- tapOn: ".*Incident Logs.*"
+- assertVisible: ".*Infractions.*"
+- takeScreenshot: "live_03_incident_logs_monthly"
+
+# Test Month filtering if multiple chips exist
+- runFlow:
+    when:
+      visible: ".*All.*"
+    commands:
+      - tapOn: ".*All.*"
+      - takeScreenshot: "live_04_incident_logs_all_months"
+
+# Test Status filtering
+- runFlow:
+    when:
+      visible: ".*Open.*"
+    commands:
+      - tapOn: ".*Open.*"
+      - takeScreenshot: "live_05_incident_logs_open_filter"
+
+# Test Incident Status Action if an incident card is visible
+- runFlow:
+    when:
+      visible: ".*Start Progress.*"
+    commands:
+      - tapOn: ".*Start Progress.*"
+      - takeScreenshot: "live_06_incident_in_progress"
+
+- runFlow:
+    when:
+      visible: ".*Mark Resolved.*"
+    commands:
+      - tapOn: ".*Mark Resolved.*"
+      - runFlow:
+          when:
+            visible: ".*Resolve.*"
+          commands:
+            - tapOn: ".*Resolve.*"
+      - takeScreenshot: "live_07_incident_marked_resolved"
+
+# -----------------------------------------------------------------------------
+# 3. Bed Matrix Lifecycle
+# -----------------------------------------------------------------------------
+- tapOn: ".*Bed Matrix.*"
+- assertVisible: ".*Room.*"
+- takeScreenshot: "live_08_bed_matrix"
+
+# Tap an occupied bed to view guarded details bottomsheet
+- runFlow:
+    when:
+      visible: ".*101-A.*"
+    commands:
+      - tapOn: ".*101-A.*"
+      - takeScreenshot: "live_09_occupied_bed_sheet"
+      - back
+
+# Tap a vacant bed to verify Admit Walk-in
+- runFlow:
+    when:
+      visible: ".*Vacant.*"
+    commands:
+      - tapOn:
+          text: ".*Vacant.*"
+          index: 0
+      - takeScreenshot: "live_10_vacant_bed_sheet"
+      - back
+
+# -----------------------------------------------------------------------------
+# 4. Vacating Pipeline & Checkout Settlement
+# -----------------------------------------------------------------------------
+- tapOn: ".*Dashboard.*"
+- assertVisible: ".*HostelGrid.*"
+
+- runFlow:
+    when:
+      visible: ".*Notice Pipeline.*"
+    commands:
+      - tapOn: ".*Notice Pipeline.*"
+      - takeScreenshot: "live_11_vacating_pipeline"
+      - runFlow:
+          when:
+            visible: ".*Complete Vacate.*"
+          commands:
+            - tapOn: ".*Complete Vacate.*"
+            - takeScreenshot: "live_12_checkout_settlement_ledger"
+            - back
+      - runFlow:
+          when:
+            visible: ".*Instant Checkout.*"
+          commands:
+            - tapOn: ".*Instant Checkout.*"
+            - takeScreenshot: "live_12_instant_checkout_ledger"
+            - back
+      - back
+
+# Final return to dashboard
+- tapOn: ".*Dashboard.*"
+- takeScreenshot: "live_13_flow_complete"

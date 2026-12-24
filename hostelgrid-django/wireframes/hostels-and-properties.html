@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostels &amp; Properties — HostelGrid Super Admin Suite</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/hallmark-light.css" />
+</head>
+
+<body data-page="hostels" class="min-h-screen flex flex-col">
+  <div class="flex flex-1 min-h-screen">
+    <!-- ======================================================================
+         LEFT NAVIGATION SIDEBAR — Working Links to All Tab HTML Files
+         ====================================================================== -->
+    <aside class="w-64 bg-[#F3F1EC] border-r border-[#E6E4DD] flex flex-col justify-between shrink-0 select-none">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-[#E6E4DD]">
+          <a href="hostels-and-properties.html" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#0F766E] text-white flex items-center justify-center font-display font-bold text-base shadow-sm">
+              H
+            </div>
+            <div>
+              <span class="font-display font-semibold text-[16px] text-[#141619] tracking-tight block leading-none">
+                HostelGrid
+              </span>
+              <span class="text-[11px] text-[#68707C] font-medium block mt-1">
+                Property Admin Suite
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="p-3 space-y-1" aria-label="Super Admin Navigation">
+          <a href="hostels-and-properties.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold bg-white text-[#141619] shadow-sm border border-[#E6E4DD]">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+              <span>Hostels &amp; Properties</span>
+            </span>
+            <span id="nav-count-hostels" class="text-xs font-mono text-[#68707C] bg-[#F3F1EC] px-2 py-0.5 rounded-full">6</span>
+          </a>
+
+          <a href="users-management.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Users Management</span>
+            </span>
+            <span id="nav-count-users" class="text-xs font-mono text-[#68707C]">12</span>
+          </a>
+
+          <a href="groups-and-roles.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Groups &amp; Roles</span>
+            </span>
+            <span id="nav-count-groups" class="text-xs font-mono text-[#68707C]">7</span>
+          </a>
+
+          <a href="role-permissions.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Permissions Matrix</span>
+            </span>
+            <span id="nav-count-permissions" class="text-xs font-mono text-[#68707C]">24</span>
+          </a>
+
+          <a href="subscriptions-and-billing.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Subscriptions &amp; Billing</span>
+            </span>
+            <span id="nav-count-subscriptions" class="text-xs font-mono font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full">2 Due</span>
+          </a>
+
+          <a href="activity-and-sessions.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+            <span class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-transparent"></span>
+              <span>Activity &amp; Sessions</span>
+            </span>
+            <span id="nav-count-activity" class="text-xs font-mono text-[#68707C]">5</span>
+          </a>
+
+          <div class="pt-4 mt-4 border-t border-[#E6E4DD] space-y-1">
+            <p class="px-3 text-[11px] font-semibold text-[#68707C] mb-1.5">Design System &amp; Auth</p>
+            <a href="component-showcase.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-[#0F766E] bg-white/80 hover:bg-white border border-[#99F6E4] transition-colors">
+              <span>8-State UI Component Sheet</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="login.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#4B525C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+              <span>Sign-In &amp; 2-Step Auth</span>
+              <span>&rarr;</span>
+            </a>
+            <button type="button" onclick="window.resetAllSampleData()" class="w-full text-left flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#68707C] hover:bg-[#EAE7DF]/60 hover:text-[#141619] transition-colors">
+              <span>Reset Sample CRUD Data</span>
+              <span>&#8635;</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Signed-in Super Admin Profile Footer -->
+      <div class="p-3 border-t border-[#E6E4DD] bg-[#EFECE5]">
+        <div class="flex items-center justify-between px-2 py-1.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-[#141619] text-white flex items-center justify-center text-xs font-semibold shrink-0">
+              AM
+            </div>
+            <div class="truncate">
+              <p class="text-xs font-semibold text-[#141619] truncate">Arjun Mehta</p>
+              <p class="text-[11px] text-[#68707C] truncate">Super Admin</p>
+            </div>
+          </div>
+          <a href="login.html" class="text-xs font-medium text-[#4B525C] hover:text-[#141619] px-2 py-1 rounded hover:bg-black/5">
+            Sign out
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN CONTENT AREA — Tab 1: Hostels & Properties (Full CRUD)
+         ====================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Clean Header -->
+      <header class="h-16 bg-[#FAF9F5] border-b border-[#E6E4DD] px-8 flex items-center justify-between shrink-0">
+        <div>
+          <h1 class="text-lg font-bold text-[#141619] tracking-tight leading-tight">Hostels &amp; Properties</h1>
+          <p class="text-xs text-[#68707C]">Register hostels, assign Chief Wardens, and manage subscription status (Full CRUD)</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative w-80">
+            <svg class="w-4 h-4 text-[#68707C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input id="hostels-search-input" type="search" placeholder="Search hostel, city, or warden..." aria-label="Search hostels" class="hg-input pl-9" />
+          </div>
+
+          <button type="button" onclick="window.openAddHostelModal()" class="hg-btn hg-btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add New Hostel</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-8 py-7 pb-12 max-w-[1440px] w-full mx-auto space-y-7">
+        <!-- 1. UNIFIED 4-METRIC SUMMARY STRIP -->
+        <section aria-label="Portfolio Summary" class="bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E6E4DD]">
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Total Registered Hostels</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-hostels-total" class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">6</span>
+              <span class="hg-badge hg-badge-success">+2 this month</span>
+            </div>
+            <p id="kpi-hostels-sub" class="mt-1.5 text-xs text-[#68707C]">4 standalone · 2 college campuses</p>
+          </div>
+
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Active Student Residents</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-residents-total" class="text-3xl font-bold text-[#141619] tabular-nums tracking-tight">1,444</span>
+              <span id="kpi-residents-pct" class="text-xs font-mono font-medium text-[#4B525C] tabular-nums">93.5% full</span>
+            </div>
+            <p id="kpi-residents-sub" class="mt-1.5 text-xs text-[#68707C]">Across 1,544 total beds</p>
+          </div>
+
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Monthly Subscription Revenue</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-revenue-total" class="text-3xl font-bold text-[#141619] font-mono tabular-nums tracking-tight">₹1,50,000</span>
+              <span id="kpi-revenue-paid" class="text-xs font-semibold text-[#0F766E]">4 of 6 active</span>
+            </div>
+            <p class="mt-1.5 text-xs text-[#68707C]">Next billing cycle on 1 Nov 2026</p>
+          </div>
+
+          <div class="p-5 hg-kpi-item">
+            <p class="text-xs font-semibold text-[#68707C]">Attention Needed</p>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+              <span id="kpi-due-total" class="text-3xl font-bold text-amber-700 tabular-nums tracking-tight">2</span>
+              <span class="hg-badge hg-badge-warning">Payment Due</span>
+            </div>
+            <p class="mt-1.5 text-xs text-[#68707C]">Hostels in view-only mode until renewed</p>
+          </div>
+        </section>
+
+        <!-- 2. HOSTELS & CAMPUSES DIRECTORY TABLE -->
+        <section class="bg-white border border-[#E6E4DD] rounded-xl shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#E6E4DD] flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-1 bg-[#F3F1EC] p-1 rounded-lg border border-[#E6E4DD]">
+              <button type="button" data-hostel-tab="All" onclick="window.setHostelFilter('All')" id="tab-label-all" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#141619] shadow-sm">All Hostels (8)</button>
+              <button type="button" data-hostel-tab="Standalone Hostel" onclick="window.setHostelFilter('Standalone Hostel')" id="tab-label-standalone" class="px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">Standalone (6)</button>
+              <button type="button" data-hostel-tab="College Campus" onclick="window.setHostelFilter('College Campus')" id="tab-label-campus" class="px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">Campuses (2)</button>
+              <button type="button" data-hostel-tab="Trial Plan" onclick="window.setHostelFilter('Trial Plan')" id="tab-label-trial" class="px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">Trial Plans (2)</button>
+              <button type="button" data-hostel-tab="Free Plan" onclick="window.setHostelFilter('Free Plan')" id="tab-label-free" class="px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">Free Plan ₹0 (2)</button>
+              <button type="button" data-hostel-tab="Payment Due" onclick="window.setHostelFilter('Payment Due')" id="tab-label-due" class="px-3 py-1.5 rounded-md text-xs font-medium text-[#4B525C] hover:text-[#141619]">Due / Ended (2)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="hostels-date-from" class="text-xs font-semibold text-[#141619]">Date Filter:</label>
+              <input id="hostels-date-from" type="date" aria-label="Filter from start date" class="hg-input !w-36 !h-8 !text-xs font-mono" />
+              <span class="text-xs text-[#68707C]">to</span>
+              <input id="hostels-date-to" type="date" aria-label="Filter to end date" class="hg-input !w-36 !h-8 !text-xs font-mono" />
+              <button type="button" onclick="window.clearHostelDateFilters()" class="hg-btn hg-btn-secondary hg-btn-sm">Clear</button>
+              <a href="subscriptions-and-billing.html" class="hg-btn hg-btn-secondary hg-btn-sm">Trials &amp; Billing &rarr;</a>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#FAF9F5] border-b border-[#E6E4DD] text-[12px] font-semibold text-[#68707C] whitespace-nowrap">
+                  <th class="py-3 pl-6 pr-3">Hostel &amp; Location</th>
+                  <th class="py-3 px-3">Property Type</th>
+                  <th class="py-3 px-3">Assigned Warden</th>
+                  <th class="py-3 px-3">Bed Occupancy</th>
+                  <th class="py-3 px-3">Plan, Trial Dates &amp; Granted Tier</th>
+                  <th class="py-3 pl-3 pr-6 text-right">Actions (Read / Edit / Delete)</th>
+                </tr>
+              </thead>
+              <tbody id="hostels-table-body" class="divide-y divide-[#E6E4DD] text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. QUICK ACCESS TO USERS, GROUPS & PERMISSIONS -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <a href="users-management.html" class="bg-white border border-[#E6E4DD] hover:border-[#0F766E] rounded-xl p-5 shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] transition-all group">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-[#141619] group-hover:text-[#0F766E]">Users Management</h2>
+              <span class="text-xs font-semibold text-[#0F766E]">&rarr;</span>
+            </div>
+            <p class="text-xs text-[#68707C] mt-1.5 leading-relaxed">Create, edit, suspend, or delete Super Admins, Enterprise Owners, Chief Wardens, Staff, and Residents, plus configure per-user overrides.</p>
+          </a>
+
+          <a href="groups-and-roles.html" class="bg-white border border-[#E6E4DD] hover:border-[#0F766E] rounded-xl p-5 shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] transition-all group">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-[#141619] group-hover:text-[#0F766E]">Groups &amp; Roles</h2>
+              <span class="text-xs font-semibold text-[#0F766E]">&rarr;</span>
+            </div>
+            <p class="text-xs text-[#68707C] mt-1.5 leading-relaxed">Organize staff into functional departments (Finance, Onboarding Ops, Customer Support, Chief Wardens) and clone or customize role groups.</p>
+          </a>
+
+          <a href="role-permissions.html" class="bg-white border border-[#E6E4DD] hover:border-[#0F766E] rounded-xl p-5 shadow-[0_2px_8px_-4px_rgba(20,22,25,0.05)] transition-all group">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-[#141619] group-hover:text-[#0F766E]">Permissions Matrix &amp; Simulator</h2>
+              <span class="text-xs font-semibold text-[#0F766E]">&rarr;</span>
+            </div>
+            <p class="text-xs text-[#68707C] mt-1.5 leading-relaxed">Toggle 24 granular capabilities across 6 domain modules and test effective user permissions in real time.</p>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: ADD / EDIT HOSTEL PROPERTY (Supports Paid, Timed Trial & ₹0 Free Plan)
+       ======================================================================== -->
+  <dialog id="hostel-modal" class="m-0 ml-auto h-screen max-h-screen w-full max-w-xl bg-white border-l border-[#E6E4DD] p-0 shadow-2xl text-[#141619]">
+    <form id="hostel-form" onsubmit="window.saveHostelForm(event)" class="hg-modal-panel h-full flex flex-col justify-between">
+      <input type="hidden" id="hostel-edit-id" value="" />
+      <div>
+        <div class="px-6 py-5 border-b border-[#E6E4DD] flex items-center justify-between">
+          <div>
+            <h2 id="hostel-modal-title" class="text-base font-bold text-[#141619]">Register New Hostel or Campus</h2>
+            <p class="text-xs text-[#68707C] mt-0.5">Configure capacity, warden, and Paid, Trial (7/14/30d auto-dates), or Free (₹0) plan</p>
+          </div>
+          <button type="button" onclick="window.closeModalWithGsap('hostel-modal')" class="text-sm text-[#68707C] hover:text-[#141619] px-2 py-1 rounded">Close</button>
+        </div>
+
+        <div class="p-6 space-y-4 overflow-y-auto max-h-[calc(100vh-140px)]">
+          <div>
+            <label for="hostel-name" class="block text-xs font-semibold text-[#141619] mb-1.5">Hostel or Campus Name</label>
+            <input id="hostel-name" type="text" required placeholder="e.g., Kaveri Student Residency" class="hg-input" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="hostel-type" class="block text-xs font-semibold text-[#141619] mb-1.5">Property Type</label>
+              <select id="hostel-type" class="hg-input">
+                <option value="Standalone Hostel">Standalone Hostel</option>
+                <option value="College Campus">College Campus</option>
+              </select>
+            </div>
+            <div>
+              <label for="hostel-city" class="block text-xs font-semibold text-[#141619] mb-1.5">City &amp; Area</label>
+              <input id="hostel-city" type="text" required placeholder="e.g., Indiranagar, Bengaluru" class="hg-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="hostel-occupied" class="block text-xs font-semibold text-[#141619] mb-1.5">Occupied Beds</label>
+              <input id="hostel-occupied" type="number" min="0" value="0" required class="hg-input font-mono" />
+            </div>
+            <div>
+              <label for="hostel-beds" class="block text-xs font-semibold text-[#141619] mb-1.5">Total Bed Capacity</label>
+              <input id="hostel-beds" type="number" min="1" value="100" required class="hg-input font-mono" />
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#E6E4DD] grid grid-cols-2 gap-4">
+            <div>
+              <label for="hostel-warden" class="block text-xs font-semibold text-[#141619] mb-1.5">Chief Warden Name</label>
+              <input id="hostel-warden" type="text" required placeholder="e.g., Vikram Singh" class="hg-input" />
+            </div>
+            <div>
+              <label for="hostel-phone" class="block text-xs font-semibold text-[#141619] mb-1.5">Warden Mobile Number</label>
+              <input id="hostel-phone" type="tel" required placeholder="+91 98450 00000" class="hg-input font-mono" />
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#E6E4DD] grid grid-cols-3 gap-3">
+            <div>
+              <label for="hostel-plan" class="block text-xs font-semibold text-[#141619] mb-1.5">Subscription Plan</label>
+              <select id="hostel-plan" onchange="window.syncHostelModalPrice()" class="hg-input font-semibold">
+                <option value="Trial Plan">Trial Plan (₹0 · 7/14/30d)</option>
+                <option value="Free Plan">Free Plan (₹0 · Specify Tier)</option>
+                <option value="Starter / Standard Plan">Starter / Standard (₹499/mo)</option>
+                <option value="Growth / Pro Plan" selected>Growth / Pro (₹999/mo)</option>
+                <option value="Enterprise / Chain Plan">Enterprise / Chain (₹1,999/mo)</option>
+              </select>
+            </div>
+            <div>
+              <label for="hostel-fee" class="block text-xs font-semibold text-[#141619] mb-1.5">Monthly Fee (₹ excl. GST)</label>
+              <input id="hostel-fee" type="number" min="0" value="999" required class="hg-input font-mono" />
+            </div>
+            <div>
+              <label for="hostel-status" class="block text-xs font-semibold text-[#141619] mb-1.5">Account Status</label>
+              <select id="hostel-status" class="hg-input">
+                <option value="Active">Active</option>
+                <option value="Trial Active">Trial Active</option>
+                <option value="Trial Ended">Trial Ended (Completed)</option>
+                <option value="Free Active">Free Active (₹0)</option>
+                <option value="Payment Due">Payment Due</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- DYNAMIC BOX A: WHICH PLAN IS GIVEN FREE / TRIALED (Shown when Plan = Free Plan or Trial Plan) -->
+          <div id="hostel-granted-tier-box" class="hidden p-3.5 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="hostel-granted-tier" id="hostel-granted-tier-label" class="block text-xs font-bold text-[#0F766E]">
+                Which Plan Are We Giving Free? (Granted Feature Tier)
+              </label>
+              <span class="hg-badge hg-badge-teal">₹0 Payable</span>
+            </div>
+            <select id="hostel-granted-tier" onchange="window.syncHostelGrantedTierBeds()" class="hg-input bg-white font-semibold">
+              <option value="Starter / Standard Plan">Starter / Standard Plan (Up to 25 Beds · 1 Admin)</option>
+              <option value="Growth / Pro Plan" selected>Growth / Pro Plan (Up to 100 Beds · 3 Staff)</option>
+              <option value="Enterprise / Chain Plan">Enterprise / Chain Plan (Unlimited Beds · Multi-Hostel)</option>
+            </select>
+          </div>
+
+          <!-- DYNAMIC BOX B: TIMED TRIAL DAYS (7, 14, 30 Days) & AUTO START/END DATES -->
+          <div id="hostel-trial-box" class="hidden p-3.5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[#92400E]">Trial Days Period &amp; Auto Start/End Dates</span>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" onclick="window.setHostelTrialDaysPreset(7)" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-[#FDE68A] text-[#92400E]">7d</button>
+                <button type="button" onclick="window.setHostelTrialDaysPreset(14)" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-[#FDE68A] text-[#92400E]">14d</button>
+                <button type="button" onclick="window.setHostelTrialDaysPreset(30)" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-white border border-[#FDE68A] text-[#92400E]">30d</button>
+                <button type="button" onclick="window.increaseHostelTrialDaysBy(7)" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46]">+7d</button>
+                <button type="button" onclick="window.increaseHostelTrialDaysBy(14)" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46]">+14d</button>
+                <button type="button" onclick="window.increaseHostelTrialDaysBy(30)" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46]">+30d</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label for="hostel-trial-days" class="block text-[11px] font-semibold text-[#141619] mb-1">Days Period</label>
+                <input id="hostel-trial-days" type="number" min="1" max="365" value="14" oninput="window.onHostelTrialDaysChanged()" class="hg-input font-mono bg-white font-bold" />
+              </div>
+              <div>
+                <label for="hostel-start-date" class="block text-[11px] font-semibold text-[#141619] mb-1">Start Date (Auto)</label>
+                <input id="hostel-start-date" type="date" value="2026-10-16" onchange="window.onHostelTrialStartChanged()" class="hg-input font-mono bg-white" />
+              </div>
+              <div>
+                <label for="hostel-end-date" class="block text-[11px] font-semibold text-[#141619] mb-1">End Date (Auto)</label>
+                <input id="hostel-end-date" type="date" value="2026-10-30" onchange="window.onHostelTrialEndChanged()" class="hg-input font-mono bg-white" />
+              </div>
+            </div>
+            <p id="hostel-trial-summary" class="text-[11px] font-medium text-[#92400E]"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#FAF9F5] border-t border-[#E6E4DD] flex items-center justify-end gap-3">
+        <button type="button" onclick="window.closeModalWithGsap('hostel-modal')" class="hg-btn hg-btn-secondary">Cancel</button>
+        <button id="hostel-submit-btn" type="submit" class="hg-btn hg-btn-primary">Register &amp; Send Warden Invite</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data/hostelgrid_dataset.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# ==============================================================================
+# File: docker-compose.prod.yml
+# Project: HostelGrid Django 6.1 Backend
+# Purpose: Hostinger VPS (8GB RAM / 100GB NVMe) production stack with resource
+#          limits for Postgres 17, Redis 8, Gunicorn, Worker, Nginx, and
+#          Cloudflare Zero Trust Tunnel (cloudflared).
+# ==============================================================================

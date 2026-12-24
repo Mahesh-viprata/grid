@@ -1,0 +1,11 @@
+# Template for production Android release keystore signing.
+# DO NOT commit real secrets or production passwords to version control!
+# Copy this file to 'key.properties' in this directory (android/key.properties)
+# and fill in your actual keystore details.
+#
+# 'key.properties' and '*.keystore' are strictly ignored by .gitignore.
+
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=upload-keystore.jks

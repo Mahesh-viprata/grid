@@ -1,0 +1,37 @@
+{
+  "gate": "GATE 5: App Testing (10 Core Resident Scenarios ➔ Scale to 25–30) & UX Audit",
+  "phase": 5,
+  "phaseDescription": "Phase 5 — App Testing: 10 Core Resident Scenarios ➔ Scale to 25–30 & UX Audit",
+  "passed": false,
+  "status": "VERIFIED_ON_HARDWARE_READY_FOR_CAPTAIN_APPROVAL",
+  "signedBy": null,
+  "timestamp": "2026-10-06T18:45:00Z",
+  "gitCommit": "7e6a3372715f117601d5cbc2fa97f334c8c4a657",
+  "targetDevice": "Samsung Galaxy R9ZY80SVP7W (Android 12, 720x1600)",
+  "deliverables": [
+    "docs/phase-5.md",
+    "docs/evidence/phase5_app_testing_and_ux_audit_evidence.md",
+    "hostelgrid/docs/evidence/phase5_app_testing_and_ux_audit_evidence.md",
+    ".maestro/phase5_resident_scenarios_and_audit_flow.yaml",
+    "docs/evidence/p5_01_dashboard_admitted_resident.png",
+    "docs/evidence/p5_02_bed_matrix_overview.png",
+    "docs/evidence/p5_03_bed_matrix_room102_full.png",
+    "docs/evidence/p5_04_dashboard_with_all_states.png",
+    "docs/evidence/p5_05_scaled_dashboard_kpis.png",
+    "docs/evidence/p5_06_dues_breach_dual_threshold.png",
+    "docs/evidence/p5_07_dues_collected_and_ptp.png",
+    "docs/evidence/p5_08_incidents_logged.png",
+    "docs/evidence/p5_09_vacating_pipeline_turnover_projection.png",
+    "docs/evidence/p5_10_checkout_settlement_sheet_live.png",
+    "docs/evidence/p5_11_vacating_pipeline_after_checkout.png",
+    "docs/evidence/p5_12_bed_102a_freed_and_103a_hold.png",
+    "docs/evidence/p5_13_settings_hub.png"
+  ],
+  "verificationSummary": {
+    "scenariosTested": "10 Core Resident Scenarios (10/10 Passed)",
+    "unitAndWidgetTests": "18 passed / 18 total (100%)",
+    "staticAnalysis": "0 issues found",
+    "uxAuditFindings": 5,
+    "physicalScreenshotsCaptured": 13
+  }
+}

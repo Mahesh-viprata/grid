@@ -1,0 +1,74 @@
+appId: com.hostelgrid.hostelgrid
+---
+# Phase 5: Maestro E2E Flow — 10 Core Resident Scenarios & Functional Audit
+
+# Step 1: Launch and verify Dashboard KPIs
+- launchApp:
+    clearState: false
+
+- assertVisible: ".*Sri Balaji.*"
+- takeScreenshot: "p5_maestro_01_dashboard"
+
+# Step 2: Navigate to Bed Matrix and verify Floor 1 inventory & Roommate Fit
+- tapOn:
+    text: "Bed Matrix"
+
+- assertVisible: ".*Floor 1.*"
+- assertVisible: ".*101.*"
+- assertVisible: ".*102.*"
+- takeScreenshot: "p5_maestro_02_bed_matrix"
+
+# Step 3: Check Room 102 details & verify occupancy
+- tapOn:
+    text: ".*102-B.*"
+
+- runFlow:
+    when:
+      visible: ".*Roommate Fit.*"
+    commands:
+      - assertVisible: ".*Roommate Fit.*"
+
+- back
+
+# Step 4: Verify Advance Hold on Bed 103-A
+- assertVisible: ".*103-A.*"
+- takeScreenshot: "p5_maestro_03_advance_hold"
+
+# Step 5: Navigate to Dues & Collections and assert 🚨 Breach chip
+- tapOn:
+    text: "Dues"
+
+- assertVisible: ".*Breach / Lockout.*"
+- tapOn:
+    text: ".*Breach / Lockout.*"
+- takeScreenshot: "p5_maestro_04_dues_breach"
+
+# Step 6: Verify Promise to Pay (PTP) and collections
+- tapOn:
+    text: ".*All.*"
+- assertVisible: ".*PTP.*"
+- takeScreenshot: "p5_maestro_05_dues_all"
+
+# Step 7: Navigate to Vacating Pipeline & Turnover Projection
+- tapOn:
+    text: "Dashboard"
+
+- runFlow:
+    when:
+      visible: ".*Notice Pipeline.*"
+    commands:
+      - tapOn:
+          text: ".*Notice Pipeline.*"
+      - assertVisible: "Turnover Projection"
+      - assertVisible: ".*Next 7 Days.*"
+      - assertVisible: ".*Next 15 Days.*"
+      - assertVisible: ".*Next 30 Days.*"
+      - takeScreenshot: "p5_maestro_06_turnover_projection"
+      - back
+
+# Step 8: Open Settings Hub and verify Automation & Security Deposit rules
+- tapOn:
+    text: "Settings"
+
+- assertVisible: ".*Settings.*"
+- takeScreenshot: "p5_maestro_07_settings_hub"
