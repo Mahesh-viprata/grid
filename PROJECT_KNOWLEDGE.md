@@ -2,7 +2,7 @@
 
 > **Purpose:** Single, code-verified onboarding and operational reference for humans and AI agents working on HostelGrid (`hostelGrid`).  
 > **Rule:** Update the relevant section and append a row to [§12. Living Change Log](#12-living-change-log--update-protocol) whenever features, routes, database tables, keys, policies, dependencies, or architectural decisions change.  
-> **Last Verified Against Code:** `2026-12-23` · **Branch:** `mahesh` (`31fca82`) · **App Version:** `1.0.0+2` (`versionCode: 2`)
+> **Last Verified Against Code:** `2026-12-24` · **Branch:** `version_1.1.1` · **Release Guide:** `VERSION_1.1.1_IMPLEMENTATION.md` · **App Version:** `1.0.0+2` (`versionCode: 2`)
 
 ---
 
@@ -41,6 +41,7 @@ flowchart LR
 | `CLAUDE.md` / `AGENTS.md` | Engineering operating contract & multi-host portable path rules. |
 | `PROJECT_KNOWLEDGE.md` | **This file** — code-verified living architecture & change log. |
 | `RELEASE_NOTES.md` | Current Play Store `1.0.0+2` release notes & changelog. |
+| `VERSION_1.1.1_IMPLEMENTATION.md` | Full technical & feature documentation for branch `version_1.1.1` (v6 UI + Waves A–F). |
 | `hostelgrid/` | Production Flutter app (`lib/`, `test/`, `android/`, `ios/`, `assets/`, `.maestro/`). |
 | `hostelgrid-django/` | Comment-only Django 6.1 scaffold (`apps/`, `core/`, `deploy/`), two competing backend plans (`plans/`), and a working Node ESM Super Admin mock app (`wireframes/`). |
 | `web-theme-refernce/` | Marketing website source (`static-site-builder-main/static-site-builder-main/`), synced legal markdown (`privacy-policy.md`, `terms-of-service.md`), and branding references. |
